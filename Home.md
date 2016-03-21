@@ -1,1 +1,2 @@
-Welcome to the sqlparse wiki!
+LALR grammar based SQL Parser
+
