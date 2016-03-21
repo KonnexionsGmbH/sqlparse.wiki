@@ -12,9 +12,7 @@
 </map>
 
 ´´´´
-
-    `sql_list ::= ( ( cursor_def | manipulative_statement | procedure_call | schema | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) ( 'GOTO' name_label | 'CONTINUE' ) ) ';' ( name_label ';' )? )+`
-
+sql_list ::= ( ( cursor_def | manipulative_statement | procedure_call | schema | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) ( 'GOTO' name_label | 'CONTINUE' ) ) ';' ( name_label ';' )? )+
 ´´´´
 
 </p>
