@@ -11,9 +11,11 @@
 <area shape="rect" coords="697,49,789,81" href="#name_label" title="name_label">
 </map>
 
-´´´´
-sql_list ::= ( ( cursor_def | manipulative_statement | procedure_call | schema | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) ( 'GOTO' name_label | 'CONTINUE' ) ) ';' ( name_label ';' )? )+
-´´´´
+````sql
+
+    sql_list ::= ( ( cursor_def | manipulative_statement | procedure_call | schema | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) ( 'GOTO' name_label | 'CONTINUE' ) ) ';' ( name_label ';' )? )+
+
+````
 
 </p>
 no references
@@ -29,12 +31,12 @@ no references
 <area shape="rect" coords="591,33,715,65" href="#order_by_clause" title="order_by_clause">
 </map>
 
-´´´´
+````sql
 
     cursor_def
              ::= 'DECLARE' 'NAME_OF_CURSOR' 'CURSOR' 'FOR' query_exp order_by_clause?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -52,12 +54,12 @@ referenced by:
 <area shape="rect" coords="193,45,303,77" href="#ordering_spec" title="ordering_spec">
 </map>
 
-´´´´
+````sql
 
     order_by_clause
              ::= 'ORDER' 'BY' ordering_spec ( ',' ordering_spec )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -76,12 +78,12 @@ referenced by:
 <area shape="rect" coords="49,45,137,77" href="#scalar_exp" title="scalar_exp">
 </map>
 
-´´´´
+````sql
 
     ordering_spec
              ::= scalar_exp ( 'ASC' | 'DESC' )? ( ',' scalar_exp ( 'ASC' | 'DESC' )? )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -99,12 +101,12 @@ referenced by:
 <area shape="rect" coords="49,165,141,197" href="#query_term" title="query_term">
 </map>
 
-´´´´
+````sql
 
     query_exp
              ::= query_term ( ( 'ALL'? 'UNION' | 'INTERSECT' | 'MINUS' ) query_term )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -135,13 +137,13 @@ referenced by:
 <area shape="rect" coords="95,45,181,77" href="#query_exp" title="query_exp">
 </map>
 
-´´´´
+````sql
 
     query_term
              ::= query_spec
                | '(' query_exp ')'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -160,12 +162,12 @@ referenced by:
 <area shape="rect" coords="219,1,307,33" href="#scalar_exp" title="scalar_exp">
 </map>
 
-´´´´
+````sql
 
     scalar_exp
              ::= scalar_sub_exp '||' scalar_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -194,12 +196,12 @@ referenced by:
 <area shape="rect" coords="459,143,541,175" href="#table_exp" title="table_exp">
 </map>
 
-´´´´
+````sql
 
     query_spec
              ::= 'SELECT' 'HINT'? ( 'ALL' | 'DISTINCT' )? select_field_commalist ( 'INTO' target_commalist ( 'IN' 'NAME' )? )? table_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -220,12 +222,12 @@ referenced by:
 <area shape="rect" coords="415,121,589,153" href="#name_indicator_variable" title="name_indicator_variable">
 </map>
 
-´´´´
+````sql
 
     target_commalist
              ::= ( 'NAME' | name_host_variable ( 'INDICATOR'? name_indicator_variable )? ) ( ',' ( 'NAME' | name_host_variable ( 'INDICATOR'? name_indicator_variable )? ) )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -252,7 +254,7 @@ referenced by:
 <area shape="rect" coords="287,353,405,385" href="#scalar_sub_exp" title="scalar_sub_exp">
 </map>
 
-´´´´
+````sql
 
     scalar_sub_exp
              ::= atom
@@ -264,7 +266,7 @@ referenced by:
                | '(' scalar_sub_exp ')'
                | scalar_sub_exp ( '+' | '-' | '*' | '/' | 'div' ) scalar_sub_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -279,13 +281,13 @@ referenced by:
 
 ![](diagram/literal.png)
 
-´´´´
+````sql
 
     literal  ::= '%STRING%'
                | '%INTNUMN%'
                | '%APPROXNUM%'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -308,13 +310,13 @@ referenced by:
 <area shape="rect" coords="49,109,103,141" href="#literal" title="literal">
 </map>
 
-´´´´
+````sql
 
     atom     ::= name_host_variable ( 'INDICATOR'? name_indicator_variable )?
                | literal
                | 'USER'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -330,13 +332,13 @@ referenced by:
 
 ![](diagram/column_ref.png)
 
-´´´´
+````sql
 
     column_ref
              ::= '%JSON%'
                | 'NAME' ( '(' '+' ')' | '.' ( '*' | '%JSON%' | 'NAME' ( '(' '+' ')' | '.' ( '*' | '%JSON%' | 'NAME' ) )? ) )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -360,14 +362,14 @@ referenced by:
 <area shape="rect" coords="517,319,585,351" href="#fun_arg" title="fun_arg">
 </map>
 
-´´´´
+````sql
 
     function_ref
              ::= 'AMMSC' '(' ( '*' | 'DISTINCT' column_ref | 'ALL'? scalar_exp ) ')'
                | 'FUNS' ( '(' fun_arg ( ',' fun_arg )* ')' )?
                | 'NAME' ( '.' 'NAME' ( '.' 'NAME' )? )? '(' fun_arg ( ',' fun_arg )* ')'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -392,12 +394,12 @@ referenced by:
 <area shape="rect" coords="69,241,195,273" href="#search_condition" title="search_condition">
 </map>
 
-´´´´
+````sql
 
     select_field_commalist
              ::= ( '*' | case_when_exp ( 'AS'? name_alias )? | scalar_opt_as_exp | search_condition ) ( ',' ( '*' | case_when_exp ( 'AS'? name_alias )? | scalar_opt_as_exp | search_condition ) )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -424,13 +426,13 @@ referenced by:
 <area shape="rect" coords="919,99,1059,131" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
 </map>
 
-´´´´
+````sql
 
     case_when_exp
              ::= '(' case_when_exp ')'
                | 'CASE' scalar_opt_as_exp? ( 'WHEN' search_condition 'THEN' scalar_opt_as_exp )+ ( 'ELSE' scalar_opt_as_exp )? 'END'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -452,12 +454,12 @@ referenced by:
 <area shape="rect" coords="797,65,889,97" href="#name_alias" title="name_alias">
 </map>
 
-´´´´
+````sql
 
     scalar_opt_as_exp
              ::= scalar_exp ( 'AS'? name_alias )? ( '%COMPARISON%' scalar_exp ( 'AS'? name_alias )? )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -487,12 +489,12 @@ referenced by:
 <area shape="rect" coords="735,219,859,251" href="#order_by_clause" title="order_by_clause">
 </map>
 
-´´´´
+````sql
 
     table_exp
              ::= 'FROM' ( table_ref | join_clause | '(' join_clause ')' ) ( ',' ( table_ref | join_clause | '(' join_clause ')' ) )* ( 'WHERE' search_condition )? hierarchical_query_clause? ( 'GROUP' 'BY' column_ref_commalist )? ( 'HAVING' search_condition )? order_by_clause?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -512,12 +514,12 @@ referenced by:
 <area shape="rect" coords="115,133,205,165" href="#join_clause" title="join_clause">
 </map>
 
-´´´´
+````sql
 
     from_commalist
              ::= ( table_ref | join_clause | '(' join_clause ')' ) ( ',' ( table_ref | join_clause | '(' join_clause ')' ) )*
 
-´´´´
+````
 
 </p>
 no references
@@ -535,13 +537,13 @@ no references
 <area shape="rect" coords="661,77,787,109" href="#search_condition" title="search_condition">
 </map>
 
-´´´´
+````sql
 
     hierarchical_query_clause
              ::= 'START' 'WITH' search_condition 'CONNECT' 'BY' 'NOCYCLE'? search_condition
                | 'CONNECT' 'BY' 'NOCYCLE'? search_condition 'START' 'WITH' search_condition
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -563,7 +565,7 @@ referenced by:
 <area shape="rect" coords="49,177,127,209" href="#predicate" title="predicate">
 </map>
 
-´´´´
+````sql
 
     search_condition
              ::= search_condition ( 'OR' | 'AND' ) search_condition
@@ -571,7 +573,7 @@ referenced by:
                | '(' search_condition ')'
                | predicate
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -600,12 +602,12 @@ referenced by:
 <area shape="rect" coords="69,89,163,121" href="#function_ref" title="function_ref">
 </map>
 
-´´´´
+````sql
 
     column_ref_commalist
              ::= ( column_ref | function_ref ) ( ',' ( column_ref | function_ref ) )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -633,7 +635,7 @@ referenced by:
 <area shape="rect" coords="195,661,287,693" href="#name_alias" title="name_alias">
 </map>
 
-´´´´
+````sql
 
     fun_arg  ::= '(' fun_arg ')'
                | function_ref
@@ -645,7 +647,7 @@ referenced by:
                | query_exp
                | fun_arg 'AS' name_alias
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -667,14 +669,14 @@ referenced by:
 <area shape="rect" coords="49,153,101,185" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     table_ref
              ::= table
                | '(' query_exp ')' ( 'AS'? name_alias )?
                | table 'NAME'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -695,12 +697,12 @@ referenced by:
 <area shape="rect" coords="495,33,587,65" href="#name_alias" title="name_alias">
 </map>
 
-´´´´
+````sql
 
     table    ::= ( name_schema '.' )? name_table ( 'AS'? name_alias )?
                | 'STRING'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -739,12 +741,12 @@ referenced by:
 <area shape="rect" coords="537,1,621,33" href="#outer_join" title="outer_join">
 </map>
 
-´´´´
+````sql
 
     join_clause
              ::= ( table range_variable? | '(' query_exp ')' ( 'AS'? name_alias )? ) ( inner_cross_join | outer_join )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -767,12 +769,12 @@ referenced by:
 <area shape="rect" coords="461,219,621,251" href="#select_field_commalist" title="select_field_commalist">
 </map>
 
-´´´´
+````sql
 
     inner_cross_join
              ::= 'INNER'? 'JOIN' ( table | '(' query_exp ')' ( 'AS'? name_alias )? ) ( 'ON' search_condition | 'USING' '(' select_field_commalist ')' )
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -796,12 +798,12 @@ referenced by:
 <area shape="rect" coords="483,413,643,445" href="#select_field_commalist" title="select_field_commalist">
 </map>
 
-´´´´
+````sql
 
     outer_join
              ::= ( 'NATURAL' | query_partition_clause 'NATURAL'? )? ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'? 'JOIN' ( table | '(' query_exp ')' ( 'AS'? name_alias )? ) query_partition_clause? ( 'ON' search_condition | 'USING' '(' select_field_commalist ')' )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -820,12 +822,12 @@ referenced by:
 <area shape="rect" coords="269,45,427,77" href="#scalar_exp_commalist" title="scalar_exp_commalist">
 </map>
 
-´´´´
+````sql
 
     query_partition_clause
              ::= 'PARTITION' 'BY' ( scalar_exp_commalist | '(' scalar_exp_commalist ')' )
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -849,7 +851,7 @@ referenced by:
 <area shape="rect" coords="49,265,161,297" href="#existence_test" title="existence_test">
 </map>
 
-´´´´
+````sql
 
     predicate
              ::= comparison_predicate
@@ -860,7 +862,7 @@ referenced by:
                | all_or_anyin_predicate
                | existence_test
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -884,7 +886,7 @@ referenced by:
 <area shape="rect" coords="291,133,377,165" href="#query_exp" title="query_exp">
 </map>
 
-´´´´
+````sql
 
     comparison_predicate
              ::= scalar_opt_as_exp
@@ -892,7 +894,7 @@ referenced by:
                | scalar_exp 'COMPARISON' 'PRIOR' scalar_exp
                | scalar_exp 'COMPARISON' query_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -912,12 +914,12 @@ referenced by:
 <area shape="rect" coords="525,1,613,33" href="#scalar_exp" title="scalar_exp">
 </map>
 
-´´´´
+````sql
 
     between_predicate
              ::= scalar_exp 'NOT'? 'BETWEEN' scalar_exp 'AND' scalar_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -937,12 +939,12 @@ referenced by:
 <area shape="rect" coords="535,33,587,65" href="#atom" title="atom">
 </map>
 
-´´´´
+````sql
 
     like_predicate
              ::= scalar_exp 'NOT'? 'LIKE' scalar_exp ( 'ESCAPE' atom )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -960,12 +962,12 @@ referenced by:
 <area shape="rect" coords="29,1,117,33" href="#scalar_exp" title="scalar_exp">
 </map>
 
-´´´´
+````sql
 
     test_for_null
              ::= scalar_exp 'IS' 'NOT'? 'NULLX'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -987,13 +989,13 @@ referenced by:
 <area shape="rect" coords="213,89,371,121" href="#scalar_exp_commalist" title="scalar_exp_commalist">
 </map>
 
-´´´´
+````sql
 
     in_predicate
              ::= scalar_exp 'NOT'? 'IN' '(' ( query_exp | scalar_exp_commalist ) ')'
                | scalar_exp 'IN' scalar_exp_commalist
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1011,12 +1013,12 @@ referenced by:
 <area shape="rect" coords="49,45,189,77" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
 </map>
 
-´´´´
+````sql
 
     scalar_exp_commalist
              ::= scalar_opt_as_exp ( ',' scalar_opt_as_exp )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1036,12 +1038,12 @@ referenced by:
 <area shape="rect" coords="389,1,475,33" href="#query_exp" title="query_exp">
 </map>
 
-´´´´
+````sql
 
     all_or_anyin_predicate
              ::= scalar_exp 'COMPARISON' ( 'ANY' | 'ALL' | 'SOME' ) query_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1059,12 +1061,12 @@ referenced by:
 <area shape="rect" coords="117,1,203,33" href="#query_exp" title="query_exp">
 </map>
 
-´´´´
+````sql
 
     existence_test
              ::= 'EXISTS' query_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1105,7 +1107,7 @@ referenced by:
 <area shape="rect" coords="49,1013,139,1045" href="#revoke_def" title="revoke_def">
 </map>
 
-´´´´
+````sql
 
     manipulative_statement
              ::= close_statement
@@ -1133,7 +1135,7 @@ referenced by:
                | grant_def
                | revoke_def
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1152,12 +1154,12 @@ referenced by:
 <area shape="rect" coords="111,1,213,33" href="#name_cursor" title="name_cursor">
 </map>
 
-´´´´
+````sql
 
     close_statement
              ::= CLOSE name_cursor
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1171,12 +1173,12 @@ referenced by:
 
 ![](diagram/commit_statement.png)
 
-´´´´
+````sql
 
     commit_statement
              ::= 'COMMIT' 'WORK'?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1198,12 +1200,12 @@ referenced by:
 <area shape="rect" coords="473,163,633,195" href="#select_field_commalist" title="select_field_commalist">
 </map>
 
-´´´´
+````sql
 
     delete_statement_positioned
              ::= 'DELETE' 'FROM' table ( 'WHERE' 'CURRENT' 'OF' name_cursor | ( 'WHERE' search_condition )? ) ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1222,12 +1224,12 @@ referenced by:
 <area shape="rect" coords="307,1,435,33" href="#target_commalist" title="target_commalist">
 </map>
 
-´´´´
+````sql
 
     fetch_statement
              ::= 'FETCH' name_cursor 'INTO' target_commalist
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1250,12 +1252,12 @@ referenced by:
 <area shape="rect" coords="457,345,617,377" href="#select_field_commalist" title="select_field_commalist">
 </map>
 
-´´´´
+````sql
 
     insert_statement
              ::= 'INSERT' 'INTO' table ( '(' ( name_column | 'STRING' ) ( ',' ( name_column | 'STRING' ) )* ')' )? ( 'VALUES' '(' scalar_opt_as_exp ( ',' scalar_opt_as_exp )* ')' | query_spec ) ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1274,12 +1276,12 @@ referenced by:
 <area shape="rect" coords="103,1,205,33" href="#name_cursor" title="name_cursor">
 </map>
 
-´´´´
+````sql
 
     open_statement
              ::= OPEN name_cursor
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1293,12 +1295,12 @@ referenced by:
 
 ![](diagram/rollback_statement.png)
 
-´´´´
+````sql
 
     rollback_statement
              ::= 'ROLLBACK' 'WORK'?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1316,12 +1318,12 @@ referenced by:
 <area shape="rect" coords="29,1,115,33" href="#query_exp" title="query_exp">
 </map>
 
-´´´´
+````sql
 
     select_statement
              ::= query_exp
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1345,12 +1347,12 @@ referenced by:
 <area shape="rect" coords="553,301,713,333" href="#select_field_commalist" title="select_field_commalist">
 </map>
 
-´´´´
+````sql
 
     update_statement_positioned
              ::= 'UPDATE' table 'SET' ( name_column | 'STRING' ) 'COMPARISON' scalar_opt_as_exp ( ',' ( name_column | 'STRING' ) 'COMPARISON' scalar_opt_as_exp )* ( 'WHERE' 'CURRENT' 'OF' name_cursor | ( 'WHERE' search_condition )? ) ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1368,12 +1370,12 @@ referenced by:
 <area shape="rect" coords="195,1,281,33" href="#name_role" title="name_role">
 </map>
 
-´´´´
+````sql
 
     create_role_def
              ::= 'CREATE' 'ROLE' name_role
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1391,12 +1393,12 @@ referenced by:
 <area shape="rect" coords="183,1,269,33" href="#name_role" title="name_role">
 </map>
 
-´´´´
+````sql
 
     drop_role_def
              ::= 'DROP' 'ROLE' name_role
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1414,12 +1416,12 @@ referenced by:
 <area shape="rect" coords="391,45,443,77" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     drop_table_def
              ::= 'DROP' 'TABLE' ( 'IF' 'EXISTS' )? table ( ',' table )* ( 'RESTRICT' | 'CASCADE' )
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1439,12 +1441,12 @@ referenced by:
 <area shape="rect" coords="637,1,689,33" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     drop_index_def
              ::= 'DROP' 'INDEX' ( ( name_schema '.' )? name_index )? 'FROM' table
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1472,12 +1474,12 @@ referenced by:
 <area shape="rect" coords="429,939,515,971" href="#name_role" title="name_role">
 </map>
 
-´´´´
+````sql
 
     alter_user_def
              ::= 'ALTER' 'USER' ( name_user ( ',' name_user )* ( 'GRANT' | 'REVOKE' ) 'CONNECT' 'THROUGH' ( 'ENTERPRISE' 'USERS' | ( 'WITH' ( 'NO' 'ROLES' | 'ROLE' ( 'ALL' 'EXCEPT' )? name_role ( ',' name_role )* ) )? ) | name_user ( ( 'IDENTIFIED' ( 'BY' password | ( 'EXTERNALLY' | 'GLOBALLY' ) ( 'AS' name_external )? ) | ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' name_tablespace | 'QUOTA' ( 'UNLIMITED' | 'INTNUM' name_unit? ) 'ON' name_tablespace | 'PROFILE' name_profile | 'DEFAULT' 'ROLE' ( 'ALL' ( 'EXCEPT' name_role ( ',' name_role )* )? | 'NONE' | name_role ( ',' name_role )* ) )+ | ( 'ACCOUNT' ( 'LOCK' | 'UNLOCK' ) | 'PASSWORD' 'EXPIRE' ) ) )
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1495,12 +1497,12 @@ referenced by:
 <area shape="rect" coords="183,1,273,33" href="#name_user" title="name_user">
 </map>
 
-´´´´
+````sql
 
     drop_user_def
              ::= 'DROP' 'USER' name_user 'CASCADE'?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1519,12 +1521,12 @@ referenced by:
 <area shape="rect" coords="599,1,651,33" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     truncate_table
              ::= 'TRUNCATE' 'TABLE' ( ( 'NAME' '.' )? name_schema '.' )? table ( ( 'PRESERVE' | 'PURGE' ) 'MATERIALIZED' 'VIEW' 'LOG' )? ( ( 'DROP' | 'REUSE' ) 'STORAGE' )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1544,12 +1546,12 @@ referenced by:
 <area shape="rect" coords="593,1,733,33" href="#grantee_commalist" title="grantee_commalist">
 </map>
 
-´´´´
+````sql
 
     grant_def
              ::= 'GRANT' system_privilege_list? ( 'ON' obj_clause )? 'TO' grantee_commalist ( 'WITH' ( 'GRANT' | 'HIERARCHY' | 'NAME' ) 'OPTION' )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1563,13 +1565,13 @@ referenced by:
 
 ![](diagram/system_privilege_list.png)
 
-´´´´
+````sql
 
     system_privilege_list
              ::= 'ALL' 'PRIVILEGES'?
                | ( 'DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | 'NAME' ( 'NAME' ( 'NAME' ( 'NAME' 'NAME'? )? )? )? ) ( ',' ( 'DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | 'NAME' ( 'NAME' ( 'NAME' ( 'NAME' 'NAME'? )? )? )? ) )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1590,14 +1592,14 @@ referenced by:
 <area shape="rect" coords="275,89,327,121" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     obj_clause
              ::= table
                | 'DIRECTORY' name_directory
                | 'JAVA' ( 'SOURCE' | 'RESOURCE' ) table
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1618,12 +1620,12 @@ referenced by:
 <area shape="rect" coords="417,93,541,125" href="#name_password" title="name_password">
 </map>
 
-´´´´
+````sql
 
     grantee_commalist
              ::= ( 'PUBLIC' | ( name_user | name_role ) ( 'IDENTIFIED' 'BY' name_password )? )+
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1644,12 +1646,12 @@ referenced by:
 <area shape="rect" coords="621,1,761,33" href="#grantee_commalist" title="grantee_commalist">
 </map>
 
-´´´´
+````sql
 
     revoke_def
              ::= 'REVOKE' system_privilege_list? ( 'ON' obj_clause )? 'FROM' grantee_commalist ( 'CASCADE' 'CONSTRAINS' | 'FORCE' )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1670,13 +1672,13 @@ referenced by:
 <area shape="rect" coords="123,187,217,219" href="#function_ref" title="function_ref">
 </map>
 
-´´´´
+````sql
 
     procedure_call
              ::= 'DECLARE'? 'BEGIN' ( function_ref ( ';' function_ref )* | ( procedure_call ';' ( name_label ';' )? )+ ) 'END'
                | 'CALL' function_ref
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1700,11 +1702,11 @@ referenced by:
 <area shape="rect" coords="539,193,615,225" href="#view_def" title="view_def">
 </map>
 
-´´´´
+````sql
 
     schema   ::= 'CREATE' 'SCHEMA' 'AUTHORIZATION' name_user ( 'CREATE' 'ROLE' name_role | create_table_def | create_index_def | create_user_def | view_def )+?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1723,12 +1725,12 @@ referenced by:
 <area shape="rect" coords="677,45,827,77" href="#base_table_element" title="base_table_element">
 </map>
 
-´´´´
+````sql
 
     create_table_def
              ::= 'CREATE' ( 'LOCAL' | 'CLUSTER' | 'SCHEMA' )? ( 'SET' | 'ORDERED_SET' | 'BAG' | 'NAME' )? 'TABLE' table '(' ( base_table_element ( ',' base_table_element )* )? ')'
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1749,12 +1751,12 @@ referenced by:
 <area shape="rect" coords="777,1,829,33" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     create_index_def
              ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' ( ( name_schema '.' )? name_index )? 'ON' table ( '(' ( 'NAME' | 'JSON' ) ( '|' ( 'NAME' | 'JSON' ) )* ')' )? ( 'NORM_WITH' 'STRING' )? ( 'FILTER_WITH' 'STRING' )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1779,12 +1781,12 @@ referenced by:
 <area shape="rect" coords="371,379,473,411" href="#name_profile" title="name_profile">
 </map>
 
-´´´´
+````sql
 
     create_user_def
              ::= 'CREATE' 'USER' name_user 'IDENTIFIED' ( 'BY' password | ( 'EXTERNALLY' | 'GLOBALLY' ) ( 'AS' name_user )? ) ( ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' name_tablespace | 'QUOTA' ( 'UNLIMITED' | 'INTNUM' name_unit? ) 'ON' table | 'PROFILE' name_profile )*?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1804,12 +1806,12 @@ referenced by:
 <area shape="rect" coords="107,155,199,187" href="#query_spec" title="query_spec">
 </map>
 
-´´´´
+````sql
 
     view_def ::= 'CREATE' 'VIEW' table ( ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* )?
                | 'AS' query_spec ( 'WITH' 'CHECK' 'OPTION' )?
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1829,13 +1831,13 @@ referenced by:
 <area shape="rect" coords="49,45,199,77" href="#table_constraint_def" title="table_constraint_def">
 </map>
 
-´´´´
+````sql
 
     base_table_element
              ::= column_def
                | table_constraint_def
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1856,12 +1858,12 @@ referenced by:
 <area shape="rect" coords="413,651,465,683" href="#table" title="table">
 </map>
 
-´´´´
+````sql
 
     column_def
              ::= ( 'NAME' | 'STRING' ) ( 'STRING' | 'NAME' ( '(' '-'? 'INTNUM' ( ',' '-'? 'INTNUM' )? ')' )? ) ( 'NOT' 'NULLX' ( 'UNIQUE' | 'PRIMARY' 'KEY' )? | 'DEFAULT' ( function_ref | literal | 'NAME' | 'NULLX' | 'USER' ) | 'CHECK' '(' search_condition ')' | 'REFERENCES' table ( '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')' )? )*
 
-´´´´
+````
 
 </p>
 referenced by:
@@ -1880,14 +1882,14 @@ referenced by:
 <area shape="rect" coords="179,287,305,319" href="#search_condition" title="search_condition">
 </map>
 
-´´´´
+````sql
 
     table_constraint_def
              ::= ( 'UNIQUE' | 'PRIMARY' 'KEY' ) '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')'
                | 'FOREIGN' 'KEY' '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')' 'REFERENCES' table ( '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')' )?
                | 'CHECK' '(' search_condition ')'
 
-´´´´
+````
 
 </p>
 referenced by:
