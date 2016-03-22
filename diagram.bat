@@ -30,5 +30,5 @@ ECHO ------------------------------------------
 REM Converting the HTML document to MD format
 %pandoc_home%\pandoc.exe "%HOME_SQLPARSE.WIKI%\Railroad Diagram.html" -o "%HOME_SQLPARSE.WIKI%\Railroad Diagram.md" --parse-raw
 
-REM Converting the HTML document to MD format
+REM Replacing HTML spcific features by Markup features
 %sed_home%\sed.exe --in-place -f "%HOME_SQLPARSE.WIKI%\diagram.sed" "%HOME_SQLPARSE.WIKI%\Railroad Diagram.md"
