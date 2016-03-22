@@ -179,14 +179,15 @@
       </p>
       
       <p>no references</p><br><p style="font-size: 14px; font-weight:bold"><a name="cursor_def">cursor_def:</a></p>
-      <img border="0" src="diagram/cursor_def.png" height="68" width="764" usemap="#cursor_def.map"><map name="cursor_def.map">
-         <area shape="rect" coords="465,1,551,33" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="591,33,715,65" href="#order_by_clause" title="order_by_clause"></map>
+      <img border="0" src="diagram/cursor_def.png" height="68" width="714" usemap="#cursor_def.map"><map name="cursor_def.map">
+         <area shape="rect" coords="129,1,231,33" href="#name_cursor" title="name_cursor">
+         <area shape="rect" coords="415,1,501,33" href="#query_exp" title="query_exp">
+         <area shape="rect" coords="541,33,665,65" href="#order_by_clause" title="order_by_clause"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#cursor_def" title="cursor_def" shape="rect">cursor_def</a>
-         ::= 'DECLARE' 'NAME_OF_CURSOR' 'CURSOR' 'FOR' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> <a href="#order_by_clause" title="order_by_clause" shape="rect">order_by_clause</a>?</pre></div>
+         ::= 'DECLARE' <a href="#name_cursor" title="name_cursor" shape="rect">name_cursor</a> 'CURSOR' 'FOR' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> <a href="#order_by_clause" title="order_by_clause" shape="rect">order_by_clause</a>?</pre></div>
          
       </p>
       

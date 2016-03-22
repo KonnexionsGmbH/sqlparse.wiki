@@ -48,7 +48,7 @@ ordering_spec_commalist -> ordering_spec
 ordering_spec_commalist -> ordering_spec_commalist ',' ordering_spec
 ----------------------------------------------------------------------------- */
 
-cursor_def ::= 'DECLARE' 'NAME_OF_CURSOR'
+cursor_def ::= 'DECLARE' name_cursor
                'CURSOR' 'FOR' query_exp (order_by_clause)?
 
 order_by_clause ::= 'ORDER' 'BY' ordering_spec (',' ordering_spec)*

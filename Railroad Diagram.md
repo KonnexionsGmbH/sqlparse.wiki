@@ -21,20 +21,20 @@
 no references
 
 
-
 ## cursor\_def: ##
 
 ![](diagram/cursor_def.png)
 
 <map name="cursor_def.map">
-<area shape="rect" coords="465,1,551,33" href="#query_exp" title="query_exp">
-<area shape="rect" coords="591,33,715,65" href="#order_by_clause" title="order_by_clause">
+<area shape="rect" coords="129,1,231,33" href="#name_cursor" title="name_cursor">
+<area shape="rect" coords="415,1,501,33" href="#query_exp" title="query_exp">
+<area shape="rect" coords="541,33,665,65" href="#order_by_clause" title="order_by_clause">
 </map>
 
 ````sql
 
     cursor_def
-             ::= 'DECLARE' 'NAME_OF_CURSOR' 'CURSOR' 'FOR' query_exp order_by_clause?
+             ::= 'DECLARE' name_cursor 'CURSOR' 'FOR' query_exp order_by_clause?
 
 ````
 
@@ -44,7 +44,6 @@ referenced by:
 -   [sql\_list](#sql_list "sql_list")
 
 </p>
-
 
 ## order\_by\_clause: ##
 
@@ -69,7 +68,6 @@ referenced by:
 
 </p>
 
-
 ## ordering\_spec: ##
 
 ![](diagram/ordering_spec.png)
@@ -91,7 +89,6 @@ referenced by:
 -   [order\_by\_clause](#order_by_clause "order_by_clause")
 
 </p>
-
 
 ## query\_exp: ##
 
@@ -127,7 +124,6 @@ referenced by:
 
 </p>
 
-
 ## query\_term: ##
 
 ![](diagram/query_term.png)
@@ -151,7 +147,6 @@ referenced by:
 -   [query\_exp](#query_exp "query_exp")
 
 </p>
-
 
 ## scalar\_exp: ##
 
@@ -185,7 +180,6 @@ referenced by:
 
 </p>
 
-
 ## query\_spec: ##
 
 ![](diagram/query_spec.png)
@@ -212,7 +206,6 @@ referenced by:
 
 </p>
 
-
 ## target\_commalist: ##
 
 ![](diagram/target_commalist.png)
@@ -236,7 +229,6 @@ referenced by:
 -   [query\_spec](#query_spec "query_spec")
 
 </p>
-
 
 ## scalar\_sub\_exp: ##
 
@@ -276,7 +268,6 @@ referenced by:
 
 </p>
 
-
 ## literal: ##
 
 ![](diagram/literal.png)
@@ -298,7 +289,6 @@ referenced by:
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
 </p>
-
 
 ## atom: ##
 
@@ -327,7 +317,6 @@ referenced by:
 
 </p>
 
-
 ## column\_ref: ##
 
 ![](diagram/column_ref.png)
@@ -349,7 +338,6 @@ referenced by:
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
 </p>
-
 
 ## function\_ref: ##
 
@@ -382,7 +370,6 @@ referenced by:
 
 </p>
 
-
 ## select\_field\_commalist: ##
 
 ![](diagram/select_field_commalist.png)
@@ -413,7 +400,6 @@ referenced by:
 
 </p>
 
-
 ## case\_when\_exp: ##
 
 ![](diagram/case_when_exp.png)
@@ -441,7 +427,6 @@ referenced by:
 -   [select\_field\_commalist](#select_field_commalist "select_field_commalist")
 
 </p>
-
 
 ## scalar\_opt\_as\_exp: ##
 
@@ -473,7 +458,6 @@ referenced by:
 
 </p>
 
-
 ## table\_exp: ##
 
 ![](diagram/table_exp.png)
@@ -503,7 +487,6 @@ referenced by:
 
 </p>
 
-
 ## from\_commalist: ##
 
 ![](diagram/from_commalist.png)
@@ -523,7 +506,6 @@ referenced by:
 
 </p>
 no references
-
 
 
 ## hierarchical\_query\_clause: ##
@@ -551,7 +533,6 @@ referenced by:
 -   [table\_exp](#table_exp "table_exp")
 
 </p>
-
 
 ## search\_condition: ##
 
@@ -592,7 +573,6 @@ referenced by:
 
 </p>
 
-
 ## column\_ref\_commalist: ##
 
 ![](diagram/column_ref_commalist.png)
@@ -615,7 +595,6 @@ referenced by:
 -   [table\_exp](#table_exp "table_exp")
 
 </p>
-
 
 ## fun\_arg: ##
 
@@ -657,7 +636,6 @@ referenced by:
 
 </p>
 
-
 ## table\_ref: ##
 
 ![](diagram/table_ref.png)
@@ -685,7 +663,6 @@ referenced by:
 -   [table\_exp](#table_exp "table_exp")
 
 </p>
-
 
 ## table: ##
 
@@ -727,7 +704,6 @@ referenced by:
 
 </p>
 
-
 ## join\_clause: ##
 
 ![](diagram/join_clause.png)
@@ -756,7 +732,6 @@ referenced by:
 
 </p>
 
-
 ## inner\_cross\_join: ##
 
 ![](diagram/inner_cross_join.png)
@@ -782,7 +757,6 @@ referenced by:
 -   [join\_clause](#join_clause "join_clause")
 
 </p>
-
 
 ## outer\_join: ##
 
@@ -812,7 +786,6 @@ referenced by:
 
 </p>
 
-
 ## query\_partition\_clause: ##
 
 ![](diagram/query_partition_clause.png)
@@ -835,7 +808,6 @@ referenced by:
 -   [outer\_join](#outer_join "outer_join")
 
 </p>
-
 
 ## predicate: ##
 
@@ -871,7 +843,6 @@ referenced by:
 
 </p>
 
-
 ## comparison\_predicate: ##
 
 ![](diagram/comparison_predicate.png)
@@ -903,7 +874,6 @@ referenced by:
 
 </p>
 
-
 ## between\_predicate: ##
 
 ![](diagram/between_predicate.png)
@@ -927,7 +897,6 @@ referenced by:
 -   [predicate](#predicate "predicate")
 
 </p>
-
 
 ## like\_predicate: ##
 
@@ -953,7 +922,6 @@ referenced by:
 
 </p>
 
-
 ## test\_for\_null: ##
 
 ![](diagram/test_for_null.png)
@@ -975,7 +943,6 @@ referenced by:
 -   [predicate](#predicate "predicate")
 
 </p>
-
 
 ## in\_predicate: ##
 
@@ -1004,7 +971,6 @@ referenced by:
 
 </p>
 
-
 ## scalar\_exp\_commalist: ##
 
 ![](diagram/scalar_exp_commalist.png)
@@ -1027,7 +993,6 @@ referenced by:
 -   [query\_partition\_clause](#query_partition_clause "query_partition_clause")
 
 </p>
-
 
 ## all\_or\_anyin\_predicate: ##
 
@@ -1052,7 +1017,6 @@ referenced by:
 
 </p>
 
-
 ## existence\_test: ##
 
 ![](diagram/existence_test.png)
@@ -1074,7 +1038,6 @@ referenced by:
 -   [predicate](#predicate "predicate")
 
 </p>
-
 
 ## manipulative\_statement: ##
 
@@ -1144,7 +1107,6 @@ referenced by:
 
 </p>
 
-
 ## close\_statement: ##
 
 ![](diagram/close_statement.png)
@@ -1168,7 +1130,6 @@ referenced by:
 
 </p>
 
-
 ## commit\_statement: ##
 
 ![](diagram/commit_statement.png)
@@ -1186,7 +1147,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## delete\_statement\_positioned: ##
 
@@ -1214,7 +1174,6 @@ referenced by:
 
 </p>
 
-
 ## fetch\_statement: ##
 
 ![](diagram/fetch_statement.png)
@@ -1237,7 +1196,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## insert\_statement: ##
 
@@ -1266,7 +1224,6 @@ referenced by:
 
 </p>
 
-
 ## open\_statement: ##
 
 ![](diagram/open_statement.png)
@@ -1290,7 +1247,6 @@ referenced by:
 
 </p>
 
-
 ## rollback\_statement: ##
 
 ![](diagram/rollback_statement.png)
@@ -1308,7 +1264,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## select\_statement: ##
 
@@ -1331,7 +1286,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## update\_statement\_positioned: ##
 
@@ -1361,7 +1315,6 @@ referenced by:
 
 </p>
 
-
 ## create\_role\_def: ##
 
 ![](diagram/create_role_def.png)
@@ -1383,7 +1336,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## drop\_role\_def: ##
 
@@ -1407,7 +1359,6 @@ referenced by:
 
 </p>
 
-
 ## drop\_table\_def: ##
 
 ![](diagram/drop_table_def.png)
@@ -1429,7 +1380,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## drop\_index\_def: ##
 
@@ -1454,7 +1404,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## alter\_user\_def: ##
 
@@ -1488,7 +1437,6 @@ referenced by:
 
 </p>
 
-
 ## drop\_user\_def: ##
 
 ![](diagram/drop_user_def.png)
@@ -1510,7 +1458,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## truncate\_table: ##
 
@@ -1534,7 +1481,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## grant\_def: ##
 
@@ -1560,7 +1506,6 @@ referenced by:
 
 </p>
 
-
 ## system\_privilege\_list: ##
 
 ![](diagram/system_privilege_list.png)
@@ -1580,7 +1525,6 @@ referenced by:
 -   [revoke\_def](#revoke_def "revoke_def")
 
 </p>
-
 
 ## obj\_clause: ##
 
@@ -1609,7 +1553,6 @@ referenced by:
 
 </p>
 
-
 ## grantee\_commalist: ##
 
 ![](diagram/grantee_commalist.png)
@@ -1635,7 +1578,6 @@ referenced by:
 
 </p>
 
-
 ## revoke\_def: ##
 
 ![](diagram/revoke_def.png)
@@ -1659,7 +1601,6 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 </p>
-
 
 ## procedure\_call: ##
 
@@ -1688,7 +1629,6 @@ referenced by:
 
 </p>
 
-
 ## schema: ##
 
 ![](diagram/schema.png)
@@ -1715,7 +1655,6 @@ referenced by:
 
 </p>
 
-
 ## create\_table\_def: ##
 
 ![](diagram/create_table_def.png)
@@ -1739,7 +1678,6 @@ referenced by:
 -   [schema](#schema "schema")
 
 </p>
-
 
 ## create\_index\_def: ##
 
@@ -1765,7 +1703,6 @@ referenced by:
 -   [schema](#schema "schema")
 
 </p>
-
 
 ## create\_user\_def: ##
 
@@ -1796,7 +1733,6 @@ referenced by:
 
 </p>
 
-
 ## view\_def: ##
 
 ![](diagram/view_def.png)
@@ -1821,7 +1757,6 @@ referenced by:
 
 </p>
 
-
 ## base\_table\_element: ##
 
 ![](diagram/base_table_element.png)
@@ -1845,7 +1780,6 @@ referenced by:
 -   [create\_table\_def](#create_table_def "create_table_def")
 
 </p>
-
 
 ## column\_def: ##
 
@@ -1872,7 +1806,6 @@ referenced by:
 
 </p>
 
-
 ## table\_constraint\_def: ##
 
 ![](diagram/table_constraint_def.png)
@@ -1898,7 +1831,6 @@ referenced by:
 
 </p>
 
-
 ------------------------------------------------------------------------
 
   --- ----------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
@@ -1906,3 +1838,4 @@ referenced by:
   --- ----------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
 
 </p>
+
