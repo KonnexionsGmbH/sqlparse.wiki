@@ -3,3 +3,4 @@ s/^\[\(.*\)\]()/## \1 ##/
 s/{width="[0-9]*" height="[0-9]*"}//
 s/<div class="ebnf">/````sql/
 s/<\/div>/````/
+s/{.signature}<\/nobr>/<\/nobr>/
