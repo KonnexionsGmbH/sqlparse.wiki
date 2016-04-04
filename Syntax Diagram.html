@@ -268,8 +268,6 @@
             
             <li><a href="#inner_cross_join" title="inner_cross_join">inner_cross_join</a></li>
             
-            <li><a href="#join_clause" title="join_clause">join_clause</a></li>
-            
             <li><a href="#outer_join" title="outer_join">outer_join</a></li>
             
             <li><a href="#query_term" title="query_term">query_term</a></li>
@@ -368,13 +366,14 @@
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="target_commalist">target_commalist:</a></p>
       <img border="0" src="diagram/target_commalist.png" height="188" width="678" usemap="#target_commalist.map"><map name="target_commalist.map">
+         <area shape="rect" coords="69,45,175,77" href="#name_column" title="name_column">
          <area shape="rect" coords="69,89,217,121" href="#name_host_variable" title="name_host_variable">
          <area shape="rect" coords="415,121,589,153" href="#name_indicator_variable" title="name_indicator_variable"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#target_commalist" title="target_commalist" shape="rect">target_commalist</a>
-         ::= ( 'NAME' | <a href="#name_host_variable" title="name_host_variable" shape="rect">name_host_variable</a> ( 'INDICATOR'? <a href="#name_indicator_variable" title="name_indicator_variable" shape="rect">name_indicator_variable</a> )? ) ( ',' ( 'NAME' | <a href="#name_host_variable" title="name_host_variable" shape="rect">name_host_variable</a> ( 'INDICATOR'? <a href="#name_indicator_variable" title="name_indicator_variable" shape="rect">name_indicator_variable</a> )? ) )*</pre></div>
+         ::= ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | <a href="#name_host_variable" title="name_host_variable" shape="rect">name_host_variable</a> ( 'INDICATOR'? <a href="#name_indicator_variable" title="name_indicator_variable" shape="rect">name_indicator_variable</a> )? ) ( ',' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | <a href="#name_host_variable" title="name_host_variable" shape="rect">name_host_variable</a> ( 'INDICATOR'? <a href="#name_indicator_variable" title="name_indicator_variable" shape="rect">name_indicator_variable</a> )? ) )*</pre></div>
          
       </p>
       
@@ -476,13 +475,16 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="column_ref">column_ref:</a></p>
-      <img border="0" src="diagram/column_ref.png" height="408" width="588">
+      <img border="0" src="diagram/column_ref.png" height="408" width="704" usemap="#column_ref.map"><map name="column_ref.map">
+         <area shape="rect" coords="49,45,155,77" href="#name_column" title="name_column">
+         <area shape="rect" coords="259,209,365,241" href="#name_column" title="name_column">
+         <area shape="rect" coords="469,373,575,405" href="#name_column" title="name_column"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#column_ref" title="column_ref" shape="rect">column_ref</a>
          ::= '%JSON%'
-           | 'NAME' ( '(' '+' ')' | '.' ( '*' | '%JSON%' | 'NAME' ( '(' '+' ')' | '.' ( '*' | '%JSON%' | 'NAME' ) )? ) )?</pre></div>
+           | <a href="#name_column" title="name_column" shape="rect">name_column</a> ( '(' '+' ')' | '.' ( '*' | '%JSON%' | <a href="#name_column" title="name_column" shape="rect">name_column</a> ( '(' '+' ')' | '.' ( '*' | '%JSON%' | <a href="#name_column" title="name_column" shape="rect">name_column</a> ) )? ) )?</pre></div>
          
       </p>
       
@@ -501,18 +503,21 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="function_ref">function_ref:</a></p>
-      <img border="0" src="diagram/function_ref.png" height="418" width="700" usemap="#function_ref.map"><map name="function_ref.map">
+      <img border="0" src="diagram/function_ref.png" height="386" width="864" usemap="#function_ref.map"><map name="function_ref.map">
          <area shape="rect" coords="309,45,397,77" href="#column_ref" title="column_ref">
          <area shape="rect" coords="307,89,395,121" href="#scalar_exp" title="scalar_exp">
          <area shape="rect" coords="211,209,279,241" href="#fun_arg" title="fun_arg">
-         <area shape="rect" coords="517,319,585,351" href="#fun_arg" title="fun_arg"></map>
+         <area shape="rect" coords="69,351,179,383" href="#name_schema" title="name_schema">
+         <area shape="rect" coords="283,351,399,383" href="#name_package" title="name_package">
+         <area shape="rect" coords="483,319,595,351" href="#name_function" title="name_function">
+         <area shape="rect" coords="681,319,749,351" href="#fun_arg" title="fun_arg"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#function_ref" title="function_ref" shape="rect">function_ref</a>
          ::= 'AMMSC' '(' ( '*' | 'DISTINCT' <a href="#column_ref" title="column_ref" shape="rect">column_ref</a> | 'ALL'? <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> ) ')'
            | 'FUNS' ( '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ',' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )* ')' )?
-           | 'NAME' ( '.' 'NAME' ( '.' 'NAME' )? )? '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ',' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )* ')'</pre></div>
+           | ( <a href="#name_schema" title="name_schema" shape="rect">name_schema</a> '.' )? ( <a href="#name_package" title="name_package" shape="rect">name_package</a> '.' )? <a href="#name_function" title="name_function" shape="rect">name_function</a> '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ',' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )* ')'</pre></div>
          
       </p>
       
@@ -789,18 +794,17 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="table_ref">table_ref:</a></p>
-      <img border="0" src="diagram/table_ref.png" height="188" width="526" usemap="#table_ref.map"><map name="table_ref.map">
+      <img border="0" src="diagram/table_ref.png" height="176" width="526" usemap="#table_ref.map"><map name="table_ref.map">
          <area shape="rect" coords="49,1,101,33" href="#table" title="table">
-         <area shape="rect" coords="95,45,181,77" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="365,77,457,109" href="#name_alias" title="name_alias">
-         <area shape="rect" coords="49,153,101,185" href="#table" title="table"></map>
+         <area shape="rect" coords="141,33,255,65" href="#range_variable" title="range_variable">
+         <area shape="rect" coords="95,77,181,109" href="#query_exp" title="query_exp">
+         <area shape="rect" coords="365,109,457,141" href="#name_alias" title="name_alias"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#table_ref" title="table_ref" shape="rect">table_ref</a>
-         ::= <a href="#table" title="table" shape="rect">table</a>
-           | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )?
-           | <a href="#table" title="table" shape="rect">table</a> 'NAME'</pre></div>
+         ::= <a href="#table" title="table" shape="rect">table</a> <a href="#range_variable" title="range_variable" shape="rect">range_variable</a>?
+           | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )?</pre></div>
          
       </p>
       
@@ -809,6 +813,8 @@
          <ul>
             
             <li><a href="#from_commalist" title="from_commalist">from_commalist</a></li>
+            
+            <li><a href="#join_clause" title="join_clause">join_clause</a></li>
             
             <li><a href="#table_exp" title="table_exp">table_exp</a></li>
             
@@ -849,8 +855,6 @@
             
             <li><a href="#insert_statement" title="insert_statement">insert_statement</a></li>
             
-            <li><a href="#join_clause" title="join_clause">join_clause</a></li>
-            
             <li><a href="#obj_clause" title="obj_clause">obj_clause</a></li>
             
             <li><a href="#outer_join" title="outer_join">outer_join</a></li>
@@ -868,18 +872,15 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="join_clause">join_clause:</a></p>
-      <img border="0" src="diagram/join_clause.png" height="254" width="710" usemap="#join_clause.map"><map name="join_clause.map">
-         <area shape="rect" coords="49,79,101,111" href="#table" title="table">
-         <area shape="rect" coords="141,111,255,143" href="#range_variable" title="range_variable">
-         <area shape="rect" coords="95,155,181,187" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="365,187,457,219" href="#name_alias" title="name_alias">
-         <area shape="rect" coords="537,45,661,77" href="#inner_cross_join" title="inner_cross_join">
-         <area shape="rect" coords="537,1,621,33" href="#outer_join" title="outer_join"></map>
+      <img border="0" src="diagram/join_clause.png" height="114" width="318" usemap="#join_clause.map"><map name="join_clause.map">
+         <area shape="rect" coords="29,79,105,111" href="#table_ref" title="table_ref">
+         <area shape="rect" coords="145,45,269,77" href="#inner_cross_join" title="inner_cross_join">
+         <area shape="rect" coords="145,1,229,33" href="#outer_join" title="outer_join"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#join_clause" title="join_clause" shape="rect">join_clause</a>
-         ::= ( <a href="#table" title="table" shape="rect">table</a> <a href="#range_variable" title="range_variable" shape="rect">range_variable</a>? | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )? ) ( <a href="#inner_cross_join" title="inner_cross_join" shape="rect">inner_cross_join</a> | <a href="#outer_join" title="outer_join" shape="rect">outer_join</a> )*</pre></div>
+         ::= <a href="#table_ref" title="table_ref" shape="rect">table_ref</a> ( <a href="#inner_cross_join" title="inner_cross_join" shape="rect">inner_cross_join</a> | <a href="#outer_join" title="outer_join" shape="rect">outer_join</a> )*</pre></div>
          
       </p>
       
@@ -917,19 +918,19 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="outer_join">outer_join:</a></p>
-      <img border="0" src="diagram/outer_join.png" height="448" width="738" usemap="#outer_join.map"><map name="outer_join.map">
-         <area shape="rect" coords="49,77,213,109" href="#query_partition_clause" title="query_partition_clause">
-         <area shape="rect" coords="43,175,95,207" href="#table" title="table">
-         <area shape="rect" coords="89,219,175,251" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="359,251,451,283" href="#name_alias" title="name_alias">
-         <area shape="rect" coords="531,207,695,239" href="#query_partition_clause" title="query_partition_clause">
-         <area shape="rect" coords="413,369,539,401" href="#search_condition" title="search_condition">
-         <area shape="rect" coords="483,413,643,445" href="#select_field_commalist" title="select_field_commalist"></map>
+      <img border="0" src="diagram/outer_join.png" height="254" width="958" usemap="#outer_join.map"><map name="outer_join.map">
+         <area shape="rect" coords="49,33,213,65" href="#query_partition_clause" title="query_partition_clause">
+         <area shape="rect" coords="737,1,789,33" href="#table" title="table">
+         <area shape="rect" coords="783,45,869,77" href="#query_exp" title="query_exp">
+         <area shape="rect" coords="197,175,289,207" href="#name_alias" title="name_alias">
+         <area shape="rect" coords="349,175,513,207" href="#query_partition_clause" title="query_partition_clause">
+         <area shape="rect" coords="633,175,759,207" href="#search_condition" title="search_condition">
+         <area shape="rect" coords="703,219,863,251" href="#select_field_commalist" title="select_field_commalist"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#outer_join" title="outer_join" shape="rect">outer_join</a>
-         ::= ( 'NATURAL' | <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a> 'NATURAL'? )? ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'? 'JOIN' ( <a href="#table" title="table" shape="rect">table</a> | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )? ) <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? ( 'ON' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> | 'USING' '(' <a href="#select_field_commalist" title="select_field_commalist" shape="rect">select_field_commalist</a> ')' )?</pre></div>
+         ::= <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? 'NATURAL'? ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'? 'JOIN' ( <a href="#table" title="table" shape="rect">table</a> | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ) ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )? <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? ( 'ON' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> | 'USING' '(' <a href="#select_field_commalist" title="select_field_commalist" shape="rect">select_field_commalist</a> ')' )?</pre></div>
          
       </p>
       
@@ -1585,13 +1586,13 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="system_privilege_list">system_privilege_list:</a></p>
-      <img border="0" src="diagram/system_privilege_list.png" height="504" width="708">
+      <img border="0" src="diagram/system_privilege_list.png" height="376" width="466">
       
       <p>
          
          <div class="ebnf"><pre><a href="#system_privilege_list" title="system_privilege_list" shape="rect">system_privilege_list</a>
          ::= 'ALL' 'PRIVILEGES'?
-           | ( 'DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | 'NAME' ( 'NAME' ( 'NAME' ( 'NAME' 'NAME'? )? )? )? ) ( ',' ( 'DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | 'NAME' ( 'NAME' ( 'NAME' ( 'NAME' 'NAME'? )? )? )? ) )*</pre></div>
+           | ( 'DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | 'name_system_privilege_token (1 bis 5)' ) ( ',' ( 'DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | 'name_system_privilege_token (1 bis 5)' ) )*</pre></div>
          
       </p>
       
@@ -1724,13 +1725,14 @@
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="create_table_def">create_table_def:</a></p>
       <img border="0" src="diagram/create_table_def.png" height="244" width="942" usemap="#create_table_def.map"><map name="create_table_def.map">
+         <area shape="rect" coords="279,209,387,241" href="#name_module" title="name_module">
          <area shape="rect" coords="519,45,571,77" href="#table" title="table">
          <area shape="rect" coords="677,45,827,77" href="#base_table_element" title="base_table_element"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#create_table_def" title="create_table_def" shape="rect">create_table_def</a>
-         ::= 'CREATE' ( 'LOCAL' | 'CLUSTER' | 'SCHEMA' )? ( 'SET' | 'ORDERED_SET' | 'BAG' | 'NAME' )? 'TABLE' <a href="#table" title="table" shape="rect">table</a> '(' ( <a href="#base_table_element" title="base_table_element" shape="rect">base_table_element</a> ( ',' <a href="#base_table_element" title="base_table_element" shape="rect">base_table_element</a> )* )? ')'</pre></div>
+         ::= 'CREATE' ( 'LOCAL' | 'CLUSTER' | 'SCHEMA' )? ( 'SET' | 'ORDERED_SET' | 'BAG' | <a href="#name_module" title="name_module" shape="rect">name_module</a> )? 'TABLE' <a href="#table" title="table" shape="rect">table</a> '(' ( <a href="#base_table_element" title="base_table_element" shape="rect">base_table_element</a> ( ',' <a href="#base_table_element" title="base_table_element" shape="rect">base_table_element</a> )* )? ')'</pre></div>
          
       </p>
       
@@ -1745,15 +1747,16 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="create_index_def">create_index_def:</a></p>
-      <img border="0" src="diagram/create_index_def.png" height="370" width="852" usemap="#create_index_def.map"><map name="create_index_def.map">
-         <area shape="rect" coords="387,65,497,97" href="#name_schema" title="name_schema">
-         <area shape="rect" coords="581,33,677,65" href="#name_index" title="name_index">
-         <area shape="rect" coords="777,1,829,33" href="#table" title="table"></map>
+      <img border="0" src="diagram/create_index_def.png" height="370" width="896" usemap="#create_index_def.map"><map name="create_index_def.map">
+         <area shape="rect" coords="389,65,499,97" href="#name_schema" title="name_schema">
+         <area shape="rect" coords="583,33,679,65" href="#name_index" title="name_index">
+         <area shape="rect" coords="779,1,831,33" href="#table" title="table">
+         <area shape="rect" coords="129,275,235,307" href="#name_column" title="name_column"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#create_index_def" title="create_index_def" shape="rect">create_index_def</a>
-         ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' ( ( <a href="#name_schema" title="name_schema" shape="rect">name_schema</a> '.' )? <a href="#name_index" title="name_index" shape="rect">name_index</a> )? 'ON' <a href="#table" title="table" shape="rect">table</a> ( '(' ( 'NAME' | 'JSON' ) ( '|' ( 'NAME' | 'JSON' ) )* ')' )? ( 'NORM_WITH' 'STRING' )? ( 'FILTER_WITH' 'STRING' )?</pre></div>
+         ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' ( ( <a href="#name_schema" title="name_schema" shape="rect">name_schema</a> '.' )? <a href="#name_index" title="name_index" shape="rect">name_index</a> )? 'ON' <a href="#table" title="table" shape="rect">table</a> ( '(' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'JSON' ) ( '|' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'JSON' ) )* ')' )? ( 'NORM_WITH' 'STRING' )? ( 'FILTER_WITH' 'STRING' )?</pre></div>
          
       </p>
       
@@ -1795,13 +1798,14 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="view_def">view_def:</a></p>
-      <img border="0" src="diagram/view_def.png" height="222" width="544" usemap="#view_def.map"><map name="view_def.map">
+      <img border="0" src="diagram/view_def.png" height="222" width="562" usemap="#view_def.map"><map name="view_def.map">
          <area shape="rect" coords="215,45,267,77" href="#table" title="table">
+         <area shape="rect" coords="347,45,453,77" href="#name_column" title="name_column">
          <area shape="rect" coords="107,155,199,187" href="#query_spec" title="query_spec"></map>
       
       <p>
          
-         <div class="ebnf"><pre><a href="#view_def" title="view_def" shape="rect">view_def</a> ::= 'CREATE' 'VIEW' <a href="#table" title="table" shape="rect">table</a> ( ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* )?
+         <div class="ebnf"><pre><a href="#view_def" title="view_def" shape="rect">view_def</a> ::= 'CREATE' 'VIEW' <a href="#table" title="table" shape="rect">table</a> ( ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) ( ',' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) )* )?
            | 'AS' <a href="#query_spec" title="query_spec" shape="rect">query_spec</a> ( 'WITH' 'CHECK' 'OPTION' )?</pre></div>
          
       </p>
@@ -1838,16 +1842,20 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="column_def">column_def:</a></p>
-      <img border="0" src="diagram/column_def.png" height="762" width="858" usemap="#column_def.map"><map name="column_def.map">
-         <area shape="rect" coords="407,343,501,375" href="#function_ref" title="function_ref">
-         <area shape="rect" coords="407,387,461,419" href="#literal" title="literal">
-         <area shape="rect" coords="417,563,543,595" href="#search_condition" title="search_condition">
-         <area shape="rect" coords="413,651,465,683" href="#table" title="table"></map>
+      <img border="0" src="diagram/column_def.png" height="762" width="962" usemap="#column_def.map"><map name="column_def.map">
+         <area shape="rect" coords="49,1,155,33" href="#name_column" title="name_column">
+         <area shape="rect" coords="215,45,343,77" href="#name_data_type" title="name_data_type">
+         <area shape="rect" coords="477,343,571,375" href="#function_ref" title="function_ref">
+         <area shape="rect" coords="477,387,531,419" href="#literal" title="literal">
+         <area shape="rect" coords="477,431,589,463" href="#name_variable" title="name_variable">
+         <area shape="rect" coords="487,563,613,595" href="#search_condition" title="search_condition">
+         <area shape="rect" coords="483,651,535,683" href="#table" title="table">
+         <area shape="rect" coords="661,651,767,683" href="#name_column" title="name_column"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#column_def" title="column_def" shape="rect">column_def</a>
-         ::= ( 'NAME' | 'STRING' ) ( 'STRING' | 'NAME' ( '(' '-'? 'INTNUM' ( ',' '-'? 'INTNUM' )? ')' )? ) ( 'NOT' 'NULLX' ( 'UNIQUE' | 'PRIMARY' 'KEY' )? | 'DEFAULT' ( <a href="#function_ref" title="function_ref" shape="rect">function_ref</a> | <a href="#literal" title="literal" shape="rect">literal</a> | 'NAME' | 'NULLX' | 'USER' ) | 'CHECK' '(' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> ')' | 'REFERENCES' <a href="#table" title="table" shape="rect">table</a> ( '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')' )? )*</pre></div>
+         ::= ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) ( 'STRING' | <a href="#name_data_type" title="name_data_type" shape="rect">name_data_type</a> ( '(' '-'? 'INTNUM' ( ',' '-'? 'INTNUM' )? ')' )? ) ( 'NOT' 'NULLX' ( 'UNIQUE' | 'PRIMARY' 'KEY' )? | 'DEFAULT' ( <a href="#function_ref" title="function_ref" shape="rect">function_ref</a> | <a href="#literal" title="literal" shape="rect">literal</a> | <a href="#name_variable" title="name_variable" shape="rect">name_variable</a> | 'NULLX' | 'USER' ) | 'CHECK' '(' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> ')' | 'REFERENCES' <a href="#table" title="table" shape="rect">table</a> ( '(' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) ( ',' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) )* ')' )? )*</pre></div>
          
       </p>
       
@@ -1860,15 +1868,18 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="table_constraint_def">table_constraint_def:</a></p>
-      <img border="0" src="diagram/table_constraint_def.png" height="322" width="1012" usemap="#table_constraint_def.map"><map name="table_constraint_def.map">
-         <area shape="rect" coords="607,177,659,209" href="#table" title="table">
+      <img border="0" src="diagram/table_constraint_def.png" height="322" width="1080" usemap="#table_constraint_def.map"><map name="table_constraint_def.map">
+         <area shape="rect" coords="343,45,449,77" href="#name_column" title="name_column">
+         <area shape="rect" coords="303,177,409,209" href="#name_column" title="name_column">
+         <area shape="rect" coords="641,177,693,209" href="#table" title="table">
+         <area shape="rect" coords="819,177,925,209" href="#name_column" title="name_column">
          <area shape="rect" coords="179,287,305,319" href="#search_condition" title="search_condition"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#table_constraint_def" title="table_constraint_def" shape="rect">table_constraint_def</a>
-         ::= ( 'UNIQUE' | 'PRIMARY' 'KEY' ) '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')'
-           | 'FOREIGN' 'KEY' '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')' 'REFERENCES' <a href="#table" title="table" shape="rect">table</a> ( '(' ( 'NAME' | 'STRING' ) ( ',' ( 'NAME' | 'STRING' ) )* ')' )?
+         ::= ( 'UNIQUE' | 'PRIMARY' 'KEY' ) '(' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) ( ',' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) )* ')'
+           | 'FOREIGN' 'KEY' '(' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) ( ',' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) )* ')' 'REFERENCES' <a href="#table" title="table" shape="rect">table</a> ( '(' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) ( ',' ( <a href="#name_column" title="name_column" shape="rect">name_column</a> | 'STRING' ) )* ')' )?
            | 'CHECK' '(' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> ')'</pre></div>
          
       </p>

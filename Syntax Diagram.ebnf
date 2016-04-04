@@ -169,8 +169,8 @@ query_spec ::= 'SELECT' 'HINT'?
                         ('INTO' target_commalist ('IN' 'NAME')?)?
                         table_exp
 
-target_commalist ::= (('NAME' | (name_host_variable ('INDICATOR'? name_indicator_variable)?)) (','
-                      ('NAME' | (name_host_variable ('INDICATOR'? name_indicator_variable)?)))*)
+target_commalist ::= ((name_column | (name_host_variable ('INDICATOR'? name_indicator_variable)?)) (','
+                      (name_column | (name_host_variable ('INDICATOR'? name_indicator_variable)?)))*)
 
 scalar_sub_exp ::= atom
                  | column_ref
@@ -185,14 +185,14 @@ literal ::= '%STRING%' | '%INTNUMN%' | '%APPROXNUM%'
 
 atom ::= (name_host_variable ('INDICATOR'? name_indicator_variable)?) | literal | 'USER'
 
-column_ref ::= '%JSON%' | 'NAME'
-               (('(' '+' ')' | ('.' ('*' | '%JSON%' | 'NAME'
-                   (('(' '+' ')' | ('.' ('*' | '%JSON%' | 'NAME'))))?
+column_ref ::= '%JSON%' | name_column
+               (('(' '+' ')' | ('.' ('*' | '%JSON%' | name_column
+                   (('(' '+' ')' | ('.' ('*' | '%JSON%' | name_column))))?
                ))))?
 
 function_ref ::= ('AMMSC' '(' ('*' | 'DISTINCT' column_ref | 'ALL'? scalar_exp) ')')
                | ('FUNS' ('(' fun_arg (',' fun_arg)* ')')?)
-	           | ('NAME' ('.' 'NAME' ('.' 'NAME' )?)? '(' fun_arg (',' fun_arg)* ')')
+	           | ((name_schema '.')? (name_package '.')? name_function '(' fun_arg (',' fun_arg)* ')')
 
 /* =============================================================================
 select_field_commalist -> case_when_opt_as_exp
@@ -345,9 +345,7 @@ table -> NAME '.' NAME NAME
 
 range_variable -> NAME
 
-
-join_clause ::= ((table range_variable?) | ('(' query_exp ')' ((AS)? NAME)?))
-                (inner_cross_join | outer_join) *
+join_clause -> table_ref join_list
 
 inner_cross_join -> INNER JOIN join_ref join_on_or_using_clause
 inner_cross_join -> JOIN join_ref join_on_or_using_clause
@@ -431,23 +429,20 @@ any_all_some -> SOME
 existence_test -> EXISTS subquery
 ----------------------------------------------------------------------------- */
 
-table_ref ::= table
-            | '(' query_exp ')' ('AS'? name_alias)?
-	        | table 'NAME'
+table_ref ::= (table range_variable?)
+	    | ('(' query_exp ')' ('AS'? name_alias)?)
 
 table ::= (name_schema '.')? name_table ('AS'? name_alias)?
         | 'STRING'
 
-join_clause ::= ((table range_variable?) | ('(' query_exp ')' ('AS'? name_alias)?))
-                (inner_cross_join | outer_join)*
+join_clause ::= table_ref (inner_cross_join | outer_join)*
 
 inner_cross_join ::= 'INNER'? 'JOIN' (table | '(' query_exp ')' ('AS'? name_alias)?)
                       ('ON' search_condition | 'USING' '(' select_field_commalist ')')
 
-outer_join ::= ('NATURAL' | (query_partition_clause 'NATURAL'?))?
-               (('FULL' | 'LEFT' | 'RIGHT') 'OUTER'?)
-               'JOIN' (table | '(' query_exp ')' ('AS'? name_alias)?)
-               (query_partition_clause)?
+outer_join ::= query_partition_clause? 'NATURAL'? (('FULL' | 'LEFT' | 'RIGHT') 'OUTER'?)
+               'JOIN' ((table | ('(' query_exp ')')) ('AS'? name_alias)?)
+               query_partition_clause?
                ('ON' search_condition | 'USING' '(' select_field_commalist ')')?
 
 query_partition_clause ::= 'PARTITION' 'BY' (scalar_exp_commalist | '(' scalar_exp_commalist ')')
@@ -655,6 +650,9 @@ assignment_commalist -> assignment
 assignment_commalist -> assignment_commalist ',' assignment
 
 assignment -> column COMPARISON scalar_opt_as_exp
+
+column -> NAME
+column -> STRING
 ----------------------------------------------------------------------------- */
 
 update_statement_positioned ::= 'UPDATE' table
@@ -879,8 +877,25 @@ grant_def ::= 'GRANT' system_privilege_list? ('ON' obj_clause)? 'TO' grantee_com
 
 system_privilege_list ::= (
                             ('ALL' 'PRIVILEGES'?)
-                          | (('DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | ('NAME' ('NAME' ('NAME' ('NAME' 'NAME'?)?)?)?))
-                            (',' ('DELETE' | 'DROP' | 'INSERT' | 'SELECT' | 'UPDATE' | ('NAME' ('NAME' ('NAME' ('NAME' 'NAME'?)?)?)?)))*)
+                          | (
+			     (
+			      'DELETE' 
+			    | 'DROP' 
+			    | 'INSERT' 
+			    | 'SELECT' 
+			    | 'UPDATE' 
+			    | 'name_system_privilege_token (1 bis 5)'
+			     )
+                             (',' (
+			           'DELETE' 
+				 | 'DROP' 
+				 | 'INSERT' 
+				 | 'SELECT' 
+				 | 'UPDATE' 
+				 | 'name_system_privilege_token (1 bis 5)'
+                                  )
+                            )*
+			   )
                           )
 
 obj_clause ::= table | ('DIRECTORY' name_directory) | ('JAVA' ('SOURCE' | 'RESOURCE') table)
@@ -1044,12 +1059,12 @@ opt_with_check_option -> '$empty'
 opt_with_check_option -> WITH CHECK OPTION
 ----------------------------------------------------------------------------- */
 
-create_table_def ::= 'CREATE' ('LOCAL' | 'CLUSTER' | 'SCHEMA')? ('SET' | 'ORDERED_SET' | 'BAG' | 'NAME')?
+create_table_def ::= 'CREATE' ('LOCAL' | 'CLUSTER' | 'SCHEMA')? ('SET' | 'ORDERED_SET' | 'BAG' | name_module)?
                      'TABLE' table '(' (base_table_element (',' base_table_element)*)? ')'
 
 create_index_def ::= 'CREATE' ('BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE')?
                      'INDEX' ((name_schema '.')? name_index)?
-                     'ON' table ('(' ('NAME' | 'JSON') ('|' ('NAME' | 'JSON'))* ')')?
+                     'ON' table ('(' (name_column | 'JSON') ('|' (name_column | 'JSON'))* ')')?
                      ('NORM_WITH' 'STRING')? ('FILTER_WITH' 'STRING')?
 
 create_user_def ::= 'CREATE' 'USER' name_user
@@ -1058,7 +1073,7 @@ create_user_def ::= 'CREATE' 'USER' name_user
                       | ('QUOTA' ('UNLIMITED' | ('INTNUM' name_unit?)) 'ON' table)
                       | ('PROFILE' name_profile)))*)?
 
-view_def ::= ('CREATE' 'VIEW' table (('NAME' | 'STRING') (',' ('NAME' | 'STRING'))*)?)
+view_def ::= ('CREATE' 'VIEW' table ((name_column | 'STRING') (',' (name_column | 'STRING'))*)?)
            | ('AS' query_spec ('WITH' 'CHECK' 'OPTION')?)
 
 /* =============================================================================
@@ -1100,15 +1115,15 @@ table_constraint_def -> CHECK '(' search_condition ')'
 
 base_table_element ::= column_def | table_constraint_def
 
-column_def ::= ('NAME' | 'STRING')
-               ('STRING' | ('NAME' ('(' '-'? 'INTNUM' (',' '-'? 'INTNUM')? ')')?))
+column_def ::= (name_column | 'STRING')
+               ('STRING' | (name_data_type ('(' '-'? 'INTNUM' (',' '-'? 'INTNUM')? ')')?))
                (('NOT' 'NULLX' ('UNIQUE' | ('PRIMARY' 'KEY'))?)
-              | ('DEFAULT' (function_ref | literal | 'NAME' | 'NULLX' | 'USER'))
+              | ('DEFAULT' (function_ref | literal | name_variable | 'NULLX' | 'USER'))
               | ('CHECK' '(' search_condition ')')
-              | ('REFERENCES' table ('(' ('NAME' | 'STRING') (',' ('NAME' | 'STRING'))* ')')?))*
+              | ('REFERENCES' table ('(' (name_column | 'STRING') (',' (name_column | 'STRING'))* ')')?))*
 
-table_constraint_def ::= (('UNIQUE' | ('PRIMARY' 'KEY')) '('  ('NAME' | 'STRING') (',' ('NAME' | 'STRING'))* ')')
-                       | ('FOREIGN' 'KEY' '(' ('NAME' | 'STRING') (',' ('NAME' | 'STRING'))* ')' 'REFERENCES' table ('(' ('NAME' | 'STRING') (',' ('NAME' | 'STRING'))*')')?)
+table_constraint_def ::= (('UNIQUE' | ('PRIMARY' 'KEY')) '('  (name_column | 'STRING') (',' (name_column | 'STRING'))* ')')
+                       | ('FOREIGN' 'KEY' '(' (name_column | 'STRING') (',' (name_column | 'STRING'))* ')' 'REFERENCES' table ('(' (name_column | 'STRING') (',' (name_column | 'STRING'))*')')?)
                        | ('CHECK' '(' search_condition')')
 
 /* ========================================================================== */
