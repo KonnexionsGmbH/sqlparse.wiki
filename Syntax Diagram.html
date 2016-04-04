@@ -501,18 +501,21 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="function_ref">function_ref:</a></p>
-      <img border="0" src="diagram/function_ref.png" height="418" width="700" usemap="#function_ref.map"><map name="function_ref.map">
+      <img border="0" src="diagram/function_ref.png" height="386" width="864" usemap="#function_ref.map"><map name="function_ref.map">
          <area shape="rect" coords="309,45,397,77" href="#column_ref" title="column_ref">
          <area shape="rect" coords="307,89,395,121" href="#scalar_exp" title="scalar_exp">
          <area shape="rect" coords="211,209,279,241" href="#fun_arg" title="fun_arg">
-         <area shape="rect" coords="517,319,585,351" href="#fun_arg" title="fun_arg"></map>
+         <area shape="rect" coords="69,351,179,383" href="#name_schema" title="name_schema">
+         <area shape="rect" coords="283,351,399,383" href="#name_package" title="name_package">
+         <area shape="rect" coords="483,319,595,351" href="#name_function" title="name_function">
+         <area shape="rect" coords="681,319,749,351" href="#fun_arg" title="fun_arg"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#function_ref" title="function_ref" shape="rect">function_ref</a>
          ::= 'AMMSC' '(' ( '*' | 'DISTINCT' <a href="#column_ref" title="column_ref" shape="rect">column_ref</a> | 'ALL'? <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> ) ')'
            | 'FUNS' ( '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ',' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )* ')' )?
-           | 'NAME' ( '.' 'NAME' ( '.' 'NAME' )? )? '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ',' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )* ')'</pre></div>
+           | ( <a href="#name_schema" title="name_schema" shape="rect">name_schema</a> '.' )? ( <a href="#name_package" title="name_package" shape="rect">name_package</a> '.' )? <a href="#name_function" title="name_function" shape="rect">name_function</a> '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ',' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )* ')'</pre></div>
          
       </p>
       
@@ -853,8 +856,6 @@
             
             <li><a href="#obj_clause" title="obj_clause">obj_clause</a></li>
             
-            <li><a href="#outer_join" title="outer_join">outer_join</a></li>
-            
             <li><a href="#table_constraint_def" title="table_constraint_def">table_constraint_def</a></li>
             
             <li><a href="#table_ref" title="table_ref">table_ref</a></li>
@@ -917,19 +918,19 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="outer_join">outer_join:</a></p>
-      <img border="0" src="diagram/outer_join.png" height="448" width="738" usemap="#outer_join.map"><map name="outer_join.map">
-         <area shape="rect" coords="49,77,213,109" href="#query_partition_clause" title="query_partition_clause">
-         <area shape="rect" coords="43,175,95,207" href="#table" title="table">
-         <area shape="rect" coords="89,219,175,251" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="359,251,451,283" href="#name_alias" title="name_alias">
-         <area shape="rect" coords="531,207,695,239" href="#query_partition_clause" title="query_partition_clause">
-         <area shape="rect" coords="413,369,539,401" href="#search_condition" title="search_condition">
-         <area shape="rect" coords="483,413,643,445" href="#select_field_commalist" title="select_field_commalist"></map>
+      <img border="0" src="diagram/outer_join.png" height="254" width="958" usemap="#outer_join.map"><map name="outer_join.map">
+         <area shape="rect" coords="49,33,213,65" href="#query_partition_clause" title="query_partition_clause">
+         <area shape="rect" coords="737,1,831,33" href="#name_table" title="name_table">
+         <area shape="rect" coords="783,45,869,77" href="#query_exp" title="query_exp">
+         <area shape="rect" coords="197,175,289,207" href="#name_alias" title="name_alias">
+         <area shape="rect" coords="349,175,513,207" href="#query_partition_clause" title="query_partition_clause">
+         <area shape="rect" coords="633,175,759,207" href="#search_condition" title="search_condition">
+         <area shape="rect" coords="703,219,863,251" href="#select_field_commalist" title="select_field_commalist"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#outer_join" title="outer_join" shape="rect">outer_join</a>
-         ::= ( 'NATURAL' | <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a> 'NATURAL'? )? ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'? 'JOIN' ( <a href="#table" title="table" shape="rect">table</a> | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )? ) <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? ( 'ON' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> | 'USING' '(' <a href="#select_field_commalist" title="select_field_commalist" shape="rect">select_field_commalist</a> ')' )?</pre></div>
+         ::= <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? 'NATURAL'? ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'? 'JOIN' ( <a href="#name_table" title="name_table" shape="rect">name_table</a> | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ) ( 'AS'? <a href="#name_alias" title="name_alias" shape="rect">name_alias</a> )? <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? ( 'ON' <a href="#search_condition" title="search_condition" shape="rect">search_condition</a> | 'USING' '(' <a href="#select_field_commalist" title="select_field_commalist" shape="rect">select_field_commalist</a> ')' )?</pre></div>
          
       </p>
       

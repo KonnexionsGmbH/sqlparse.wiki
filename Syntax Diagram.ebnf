@@ -192,7 +192,7 @@ column_ref ::= '%JSON%' | 'NAME'
 
 function_ref ::= ('AMMSC' '(' ('*' | 'DISTINCT' column_ref | 'ALL'? scalar_exp) ')')
                | ('FUNS' ('(' fun_arg (',' fun_arg)* ')')?)
-	           | ('NAME' ('.' 'NAME' ('.' 'NAME' )?)? '(' fun_arg (',' fun_arg)* ')')
+	           | ((name_schema '.')? (name_package '.')? name_function '(' fun_arg (',' fun_arg)* ')')
 
 /* =============================================================================
 select_field_commalist -> case_when_opt_as_exp
