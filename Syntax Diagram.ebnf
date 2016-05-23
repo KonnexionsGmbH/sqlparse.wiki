@@ -154,10 +154,15 @@ function_ref -> NAME '.' NAME '(' fun_args ')'
 function_ref -> NAME  '(' fun_args ')'
 function_ref -> FUNS
 function_ref -> FUNS  '(' fun_args ')'
-function_ref -> AMMSC '(' '*' ')'
-function_ref -> AMMSC '(' DISTINCT column_ref ')'
-function_ref -> AMMSC '(' ALL scalar_exp ')'
-function_ref -> AMMSC '(' scalar_exp ')'
+function_ref -> AMMSC1 '(' scalar_exp ')'
+function_ref -> AMMSC2 '(' scalar_exp ',' scalar_exp ')'
+function_ref -> AMMSC3 '(' DISTINCT scalar_exp ')'
+function_ref -> AMMSC3 '(' ALL scalar_exp ')'
+function_ref -> AMMSC3 '(' scalar_exp ')'
+function_ref -> AMMSC4 '(' '*' ')'
+function_ref -> AMMSC4 '(' DISTINCT scalar_exp ')'
+function_ref -> AMMSC4 '(' ALL scalar_exp ')'
+function_ref -> AMMSC4 '(' scalar_exp ')'
 
 fun_args -> fun_arg
 fun_args -> fun_arg ',' fun_args
@@ -190,10 +195,14 @@ column_ref ::= '%JSON%' | name_column
                    (('(' '+' ')' | ('.' ('*' | '%JSON%' | name_column))))?
                ))))?
 
-function_ref ::= ('AMMSC' '(' ('*' | 'DISTINCT' column_ref | 'ALL'? scalar_exp) ')')
-               | ('FUNS' ('(' fun_arg (',' fun_arg)* ')')?)
-	           | ((name_schema '.')? (name_package '.')? name_function '(' fun_arg (',' fun_arg)* ')')
-
+function_ref ::= ('MEDIAN' | 'STDDEV_POP' | 'STDDEV_SAMP' | 'VAR_SAMP') '(' scalar_exp ')'
+               | ('CORR' | 'COVAR_POP' | 'COVAR_SAMP' | 'REGR_AVGX' | 'REGR_AVGY' | 'REGR_COUNT' | 'REGR_INTERCEPT' | 'REGR_R2' | 'REGR_SLOPE' | 'REGR_SXX' | 'REGR_SXY' | 'REGR_SYY') '(' scalar_exp ',' scalar_exp ')'
+               | ('AVG' | 'MAX' | 'MIN' | 'STDDEV' | 'SUM' | 'VAR_POP' | 'VARIANCE') '(' ('ALL' | 'DISTINCT')? scalar_exp ')'
+               | 'COUNT' '(' ('*' | ('ALL' | 'DISTINCT')? scalar_exp) ')'
+               | 'FUNS' ('(' fun_arg (',' fun_arg)* ')')?
+               | (name_schema '.')? (name_package '.')? name_function '(' fun_arg (',' fun_arg)* ')'    
+    
+    
 /* =============================================================================
 select_field_commalist -> case_when_opt_as_exp
 select_field_commalist -> scalar_opt_as_exp

@@ -152,14 +152,13 @@ referenced by:
 ![](diagram/scalar_exp.png)
 
 <map name="scalar_exp.map">
-<area shape="rect" coords="29,1,147,33" href="#scalar_sub_exp" title="scalar_sub_exp">
-<area shape="rect" coords="219,1,307,33" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="69,17,187,49" href="#scalar_sub_exp" title="scalar_sub_exp">
 </map>
 
 ````sql
 
     scalar_exp
-             ::= scalar_sub_exp '||' scalar_exp
+             ::= ( scalar_sub_exp '||' )*
 
 ````
 
@@ -173,7 +172,6 @@ referenced by:
 -   [in\_predicate](#in_predicate "in_predicate")
 -   [like\_predicate](#like_predicate "like_predicate")
 -   [ordering\_spec](#ordering_spec "ordering_spec")
--   [scalar\_exp](#scalar_exp "scalar_exp")
 -   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
 -   [test\_for\_null](#test_for_null "test_for_null")
 
@@ -340,7 +338,6 @@ referenced by:
 
 -   [column\_ref\_commalist](#column_ref_commalist "column_ref_commalist")
 -   [fun\_arg](#fun_arg "fun_arg")
--   [function\_ref](#function_ref "function_ref")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
 </p>
@@ -350,21 +347,21 @@ referenced by:
 ![](diagram/function_ref.png)
 
 <map name="function_ref.map">
-<area shape="rect" coords="309,45,397,77" href="#column_ref" title="column_ref">
-<area shape="rect" coords="307,89,395,121" href="#scalar_exp" title="scalar_exp">
-<area shape="rect" coords="211,209,279,241" href="#fun_arg" title="fun_arg">
-<area shape="rect" coords="69,351,179,383" href="#name_schema" title="name_schema">
-<area shape="rect" coords="283,351,399,383" href="#name_package" title="name_package">
-<area shape="rect" coords="483,319,595,351" href="#name_function" title="name_function">
-<area shape="rect" coords="681,319,749,351" href="#fun_arg" title="fun_arg">
+<area shape="rect" coords="89,77,199,109" href="#name_schema" title="name_schema">
+<area shape="rect" coords="303,77,419,109" href="#name_package" title="name_package">
+<area shape="rect" coords="503,45,615,77" href="#name_function" title="name_function">
+<area shape="rect" coords="701,45,769,77" href="#fun_arg" title="fun_arg">
+<area shape="rect" coords="335,297,423,329" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="507,121,595,153" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="369,1177,457,1209" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="211,1341,279,1373" href="#fun_arg" title="fun_arg">
 </map>
 
 ````sql
 
     function_ref
-             ::= 'AMMSC' '(' ( '*' | 'DISTINCT' column_ref | 'ALL'? scalar_exp ) ')'
+             ::= ( ( ( 'MEDIAN' | 'STDDEV_POP' | 'STDDEV_SAMP' | 'VAR_SAMP' ) '(' | ( 'CORR' | 'COVAR_POP' | 'COVAR_SAMP' | 'REGR_AVGX' | 'REGR_AVGY' | 'REGR_COUNT' | 'REGR_INTERCEPT' | 'REGR_R2' | 'REGR_SLOPE' | 'REGR_SXX' | 'REGR_SXY' | 'REGR_SYY' ) '(' scalar_exp ',' | ( 'AVG' | 'MAX' | 'MIN' | 'STDDEV' | 'SUM' | 'VAR_POP' | 'VARIANCE' ) '(' ( 'ALL' | 'DISTINCT' )? ) scalar_exp | 'COUNT' '(' ( '*' | ( 'ALL' | 'DISTINCT' )? scalar_exp ) | ( name_schema '.' )? ( name_package '.' )? name_function '(' fun_arg ( ',' fun_arg )* ) ')'
                | 'FUNS' ( '(' fun_arg ( ',' fun_arg )* ')' )?
-               | ( name_schema '.' )? ( name_package '.' )? name_function '(' fun_arg ( ',' fun_arg )* ')'
 
 ````
 
@@ -414,11 +411,11 @@ referenced by:
 ![](diagram/case_when_exp.png)
 
 <map name="case_when_exp.map">
-<area shape="rect" coords="95,1,217,33" href="#case_when_exp" title="case_when_exp">
-<area shape="rect" coords="143,99,283,131" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
-<area shape="rect" coords="425,67,551,99" href="#search_condition" title="search_condition">
-<area shape="rect" coords="647,67,787,99" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
-<area shape="rect" coords="919,99,1059,131" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
+<area shape="rect" coords="143,49,283,81" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
+<area shape="rect" coords="425,17,551,49" href="#search_condition" title="search_condition">
+<area shape="rect" coords="647,17,787,49" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
+<area shape="rect" coords="919,49,1059,81" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
+<area shape="rect" coords="95,93,217,125" href="#case_when_exp" title="case_when_exp">
 </map>
 
 ````sql
@@ -523,16 +520,14 @@ no references
 
 <map name="hierarchical_query_clause.map">
 <area shape="rect" coords="209,1,335,33" href="#search_condition" title="search_condition">
-<area shape="rect" coords="661,1,787,33" href="#search_condition" title="search_condition">
 <area shape="rect" coords="355,77,481,109" href="#search_condition" title="search_condition">
-<area shape="rect" coords="661,77,787,109" href="#search_condition" title="search_condition">
+<area shape="rect" coords="681,1,807,33" href="#search_condition" title="search_condition">
 </map>
 
 ````sql
 
     hierarchical_query_clause
-             ::= 'START' 'WITH' search_condition 'CONNECT' 'BY' 'NOCYCLE'? search_condition
-               | 'CONNECT' 'BY' 'NOCYCLE'? search_condition 'START' 'WITH' search_condition
+             ::= ( 'START' 'WITH' search_condition 'CONNECT' 'BY' 'NOCYCLE'? | 'CONNECT' 'BY' 'NOCYCLE'? search_condition 'START' 'WITH' ) search_condition
 
 ````
 
@@ -548,9 +543,8 @@ referenced by:
 ![](diagram/search_condition.png)
 
 <map name="search_condition.map">
-<area shape="rect" coords="49,1,175,33" href="#search_condition" title="search_condition">
-<area shape="rect" coords="303,1,429,33" href="#search_condition" title="search_condition">
-<area shape="rect" coords="117,89,243,121" href="#search_condition" title="search_condition">
+<area shape="rect" coords="69,1,195,33" href="#search_condition" title="search_condition">
+<area shape="rect" coords="343,1,469,33" href="#search_condition" title="search_condition">
 <area shape="rect" coords="95,133,221,165" href="#search_condition" title="search_condition">
 <area shape="rect" coords="49,177,127,209" href="#predicate" title="predicate">
 </map>
@@ -558,8 +552,7 @@ referenced by:
 ````sql
 
     search_condition
-             ::= search_condition ( 'OR' | 'AND' ) search_condition
-               | 'NOT' search_condition
+             ::= ( search_condition ( 'OR' | 'AND' ) | 'NOT' ) search_condition
                | '(' search_condition ')'
                | predicate
 
@@ -614,13 +607,12 @@ referenced by:
 <area shape="rect" coords="49,45,143,77" href="#function_ref" title="function_ref">
 <area shape="rect" coords="49,89,137,121" href="#column_ref" title="column_ref">
 <area shape="rect" coords="49,133,117,165" href="#fun_arg" title="fun_arg">
-<area shape="rect" coords="311,133,379,165" href="#fun_arg" title="fun_arg">
-<area shape="rect" coords="159,441,227,473" href="#fun_arg" title="fun_arg">
-<area shape="rect" coords="159,485,213,517" href="#literal" title="literal">
-<area shape="rect" coords="49,573,101,605" href="#atom" title="atom">
-<area shape="rect" coords="49,617,135,649" href="#query_exp" title="query_exp">
-<area shape="rect" coords="49,661,117,693" href="#fun_arg" title="fun_arg">
-<area shape="rect" coords="195,661,287,693" href="#name_alias" title="name_alias">
+<area shape="rect" coords="331,133,399,165" href="#fun_arg" title="fun_arg">
+<area shape="rect" coords="215,441,307,473" href="#name_alias" title="name_alias">
+<area shape="rect" coords="159,485,227,517" href="#fun_arg" title="fun_arg">
+<area shape="rect" coords="159,529,213,561" href="#literal" title="literal">
+<area shape="rect" coords="49,617,101,649" href="#atom" title="atom">
+<area shape="rect" coords="49,661,135,693" href="#query_exp" title="query_exp">
 </map>
 
 ````sql
@@ -628,12 +620,11 @@ referenced by:
     fun_arg  ::= '(' fun_arg ')'
                | function_ref
                | column_ref
-               | fun_arg ( '+' | '-' | '*' | '/' | 'div' | '||' | 'COMPARISON' ) fun_arg
+               | fun_arg ( ( '+' | '-' | '*' | '/' | 'div' | '||' | 'COMPARISON' ) fun_arg | 'AS' name_alias )
                | ( '+' | '-' ) ( fun_arg | literal )
                | 'NULLX'
                | atom
                | query_exp
-               | fun_arg 'AS' name_alias
 
 ````
 
@@ -857,9 +848,8 @@ referenced by:
 <area shape="rect" coords="133,45,221,77" href="#scalar_exp" title="scalar_exp">
 <area shape="rect" coords="375,45,463,77" href="#scalar_exp" title="scalar_exp">
 <area shape="rect" coords="49,89,137,121" href="#scalar_exp" title="scalar_exp">
-<area shape="rect" coords="375,89,463,121" href="#scalar_exp" title="scalar_exp">
-<area shape="rect" coords="49,133,137,165" href="#scalar_exp" title="scalar_exp">
-<area shape="rect" coords="291,133,377,165" href="#query_exp" title="query_exp">
+<area shape="rect" coords="395,89,483,121" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="311,133,397,165" href="#query_exp" title="query_exp">
 </map>
 
 ````sql
@@ -867,8 +857,7 @@ referenced by:
     comparison_predicate
              ::= scalar_opt_as_exp
                | 'PRIOR' scalar_exp 'COMPARISON' scalar_exp
-               | scalar_exp 'COMPARISON' 'PRIOR' scalar_exp
-               | scalar_exp 'COMPARISON' query_exp
+               | scalar_exp 'COMPARISON' ( 'PRIOR' scalar_exp | query_exp )
 
 ````
 
@@ -954,18 +943,16 @@ referenced by:
 ![](diagram/in_predicate.png)
 
 <map name="in_predicate.map">
-<area shape="rect" coords="49,1,137,33" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="29,1,117,33" href="#scalar_exp" title="scalar_exp">
 <area shape="rect" coords="387,1,473,33" href="#query_exp" title="query_exp">
 <area shape="rect" coords="387,45,545,77" href="#scalar_exp_commalist" title="scalar_exp_commalist">
-<area shape="rect" coords="49,89,137,121" href="#scalar_exp" title="scalar_exp">
 <area shape="rect" coords="213,89,371,121" href="#scalar_exp_commalist" title="scalar_exp_commalist">
 </map>
 
 ````sql
 
     in_predicate
-             ::= scalar_exp 'NOT'? 'IN' '(' ( query_exp | scalar_exp_commalist ) ')'
-               | scalar_exp 'IN' scalar_exp_commalist
+             ::= scalar_exp ( 'NOT'? 'IN' '(' ( query_exp | scalar_exp_commalist ) ')' | 'IN' scalar_exp_commalist )
 
 ````
 
@@ -1159,16 +1146,16 @@ referenced by:
 
 <map name="delete_statement_positioned.map">
 <area shape="rect" coords="197,1,249,33" href="#table" title="table">
-<area shape="rect" coords="537,33,639,65" href="#name_cursor" title="name_cursor">
-<area shape="rect" coords="377,77,503,109" href="#search_condition" title="search_condition">
-<area shape="rect" coords="219,163,379,195" href="#select_field_commalist" title="select_field_commalist">
-<area shape="rect" coords="473,163,633,195" href="#select_field_commalist" title="select_field_commalist">
+<area shape="rect" coords="557,33,659,65" href="#name_cursor" title="name_cursor">
+<area shape="rect" coords="397,77,523,109" href="#search_condition" title="search_condition">
+<area shape="rect" coords="259,163,419,195" href="#select_field_commalist" title="select_field_commalist">
+<area shape="rect" coords="513,163,673,195" href="#select_field_commalist" title="select_field_commalist">
 </map>
 
 ````sql
 
     delete_statement_positioned
-             ::= 'DELETE' 'FROM' table ( 'WHERE' 'CURRENT' 'OF' name_cursor | ( 'WHERE' search_condition )? ) ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
+             ::= 'DELETE' 'FROM' table ( 'WHERE' ( 'CURRENT' 'OF' name_cursor | search_condition ) )? ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
 
 ````
 
@@ -1309,7 +1296,7 @@ referenced by:
 ````sql
 
     update_statement_positioned
-             ::= 'UPDATE' table 'SET' ( name_column | 'STRING' ) 'COMPARISON' scalar_opt_as_exp ( ',' ( name_column | 'STRING' ) 'COMPARISON' scalar_opt_as_exp )* ( 'WHERE' 'CURRENT' 'OF' name_cursor | ( 'WHERE' search_condition )? ) ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
+             ::= 'UPDATE' table 'SET' ( name_column | 'STRING' ) 'COMPARISON' scalar_opt_as_exp ( ',' ( name_column | 'STRING' ) 'COMPARISON' scalar_opt_as_exp )* ( 'WHERE' ( 'CURRENT' 'OF' name_cursor | search_condition ) )? ( ( 'RETURNING' | 'RETURN' ) select_field_commalist 'INTO' select_field_commalist )?
 
 ````
 
@@ -1415,23 +1402,22 @@ referenced by:
 ![](diagram/alter_user_def.png)
 
 <map name="alter_user_def.map">
-<area shape="rect" coords="63,111,153,143" href="#name_user" title="name_user">
-<area shape="rect" coords="947,243,1033,275" href="#name_role" title="name_role">
-<area shape="rect" coords="43,357,133,389" href="#name_user" title="name_user">
-<area shape="rect" coords="411,357,493,389" href="#password" title="password">
-<area shape="rect" coords="597,433,711,465" href="#name_external" title="name_external">
-<area shape="rect" coords="503,489,635,521" href="#name_tablespace" title="name_tablespace">
-<area shape="rect" coords="435,653,521,685" href="#name_unit" title="name_unit">
-<area shape="rect" coords="641,577,773,609" href="#name_tablespace" title="name_tablespace">
-<area shape="rect" coords="311,697,413,729" href="#name_profile" title="name_profile">
-<area shape="rect" coords="603,785,689,817" href="#name_role" title="name_role">
-<area shape="rect" coords="429,939,515,971" href="#name_role" title="name_role">
+<area shape="rect" coords="189,1,279,33" href="#name_user" title="name_user">
+<area shape="rect" coords="127,111,217,143" href="#name_user" title="name_user">
+<area shape="rect" coords="1031,111,1117,143" href="#name_role" title="name_role">
+<area shape="rect" coords="473,357,559,389" href="#name_role" title="name_role">
+<area shape="rect" coords="299,511,385,543" href="#name_role" title="name_role">
+<area shape="rect" coords="281,555,363,587" href="#password" title="password">
+<area shape="rect" coords="467,631,581,663" href="#name_external" title="name_external">
+<area shape="rect" coords="325,851,411,883" href="#name_unit" title="name_unit">
+<area shape="rect" coords="551,687,683,719" href="#name_tablespace" title="name_tablespace">
+<area shape="rect" coords="181,895,283,927" href="#name_profile" title="name_profile">
 </map>
 
 ````sql
 
     alter_user_def
-             ::= 'ALTER' 'USER' ( name_user ( ',' name_user )* ( 'GRANT' | 'REVOKE' ) 'CONNECT' 'THROUGH' ( 'ENTERPRISE' 'USERS' | ( 'WITH' ( 'NO' 'ROLES' | 'ROLE' ( 'ALL' 'EXCEPT' )? name_role ( ',' name_role )* ) )? ) | name_user ( ( 'IDENTIFIED' ( 'BY' password | ( 'EXTERNALLY' | 'GLOBALLY' ) ( 'AS' name_external )? ) | ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' name_tablespace | 'QUOTA' ( 'UNLIMITED' | 'INTNUM' name_unit? ) 'ON' name_tablespace | 'PROFILE' name_profile | 'DEFAULT' 'ROLE' ( 'ALL' ( 'EXCEPT' name_role ( ',' name_role )* )? | 'NONE' | name_role ( ',' name_role )* ) )+ | ( 'ACCOUNT' ( 'LOCK' | 'UNLOCK' ) | 'PASSWORD' 'EXPIRE' ) ) )
+             ::= 'ALTER' 'USER' name_user ( ( ',' name_user )* ( 'GRANT' | 'REVOKE' ) 'CONNECT' 'THROUGH' ( 'ENTERPRISE' 'USERS' | 'WITH' ( 'NO' 'ROLES' | 'ROLE' ( 'ALL' 'EXCEPT' )? name_role ( ',' name_role )* ) )? | ( 'IDENTIFIED' ( 'BY' password | ( 'EXTERNALLY' | 'GLOBALLY' ) ( 'AS' name_external )? ) | ( ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' | 'QUOTA' ( 'UNLIMITED' | 'INTNUM' name_unit? ) 'ON' ) name_tablespace | 'PROFILE' name_profile | 'DEFAULT' 'ROLE' ( 'ALL' ( 'EXCEPT' name_role ( ',' name_role )* )? | 'NONE' | name_role ( ',' name_role )* ) )+ | 'ACCOUNT' ( 'LOCK' | 'UNLOCK' ) | 'PASSWORD' 'EXPIRE' )
 
 ````
 
@@ -1536,17 +1522,15 @@ referenced by:
 ![](diagram/obj_clause.png)
 
 <map name="obj_clause.map">
-<area shape="rect" coords="49,1,101,33" href="#table" title="table">
-<area shape="rect" coords="169,45,287,77" href="#name_directory" title="name_directory">
-<area shape="rect" coords="275,89,327,121" href="#table" title="table">
+<area shape="rect" coords="315,1,367,33" href="#table" title="table">
+<area shape="rect" coords="169,121,287,153" href="#name_directory" title="name_directory">
 </map>
 
 ````sql
 
     obj_clause
-             ::= table
+             ::= ( 'JAVA' ( 'SOURCE' | 'RESOURCE' ) )? table
                | 'DIRECTORY' name_directory
-               | 'JAVA' ( 'SOURCE' | 'RESOURCE' ) table
 
 ````
 
@@ -1649,7 +1633,7 @@ referenced by:
 
 ````sql
 
-    schema   ::= 'CREATE' 'SCHEMA' 'AUTHORIZATION' name_user ( 'CREATE' 'ROLE' name_role | create_table_def | create_index_def | create_user_def | view_def )+?
+    schema   ::= 'CREATE' 'SCHEMA' 'AUTHORIZATION' name_user ( 'CREATE' 'ROLE' name_role | create_table_def | create_index_def | create_user_def | view_def )*
 
 ````
 
@@ -1728,7 +1712,7 @@ referenced by:
 ````sql
 
     create_user_def
-             ::= 'CREATE' 'USER' name_user 'IDENTIFIED' ( 'BY' password | ( 'EXTERNALLY' | 'GLOBALLY' ) ( 'AS' name_user )? ) ( ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' name_tablespace | 'QUOTA' ( 'UNLIMITED' | 'INTNUM' name_unit? ) 'ON' table | 'PROFILE' name_profile )*?
+             ::= 'CREATE' 'USER' name_user 'IDENTIFIED' ( 'BY' password | ( 'EXTERNALLY' | 'GLOBALLY' ) ( 'AS' name_user )? ) ( ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' name_tablespace | 'QUOTA' ( 'UNLIMITED' | 'INTNUM' name_unit? ) 'ON' table | 'PROFILE' name_profile )*
 
 ````
 
@@ -1796,12 +1780,12 @@ referenced by:
 <map name="column_def.map">
 <area shape="rect" coords="49,1,155,33" href="#name_column" title="name_column">
 <area shape="rect" coords="215,45,343,77" href="#name_data_type" title="name_data_type">
-<area shape="rect" coords="477,343,571,375" href="#function_ref" title="function_ref">
-<area shape="rect" coords="477,387,531,419" href="#literal" title="literal">
-<area shape="rect" coords="477,431,589,463" href="#name_variable" title="name_variable">
-<area shape="rect" coords="487,563,613,595" href="#search_condition" title="search_condition">
-<area shape="rect" coords="483,651,535,683" href="#table" title="table">
-<area shape="rect" coords="661,651,767,683" href="#name_column" title="name_column">
+<area shape="rect" coords="483,267,535,299" href="#table" title="table">
+<area shape="rect" coords="661,267,767,299" href="#name_column" title="name_column">
+<area shape="rect" coords="477,497,571,529" href="#function_ref" title="function_ref">
+<area shape="rect" coords="477,541,531,573" href="#literal" title="literal">
+<area shape="rect" coords="477,585,589,617" href="#name_variable" title="name_variable">
+<area shape="rect" coords="487,717,613,749" href="#search_condition" title="search_condition">
 </map>
 
 ````sql
@@ -1823,19 +1807,18 @@ referenced by:
 ![](diagram/table_constraint_def.png)
 
 <map name="table_constraint_def.map">
-<area shape="rect" coords="343,45,449,77" href="#name_column" title="name_column">
-<area shape="rect" coords="303,177,409,209" href="#name_column" title="name_column">
-<area shape="rect" coords="641,177,693,209" href="#table" title="table">
-<area shape="rect" coords="819,177,925,209" href="#name_column" title="name_column">
-<area shape="rect" coords="179,287,305,319" href="#search_condition" title="search_condition">
+<area shape="rect" coords="363,45,469,77" href="#name_column" title="name_column">
+<area shape="rect" coords="199,133,325,165" href="#search_condition" title="search_condition">
+<area shape="rect" coords="303,221,409,253" href="#name_column" title="name_column">
+<area shape="rect" coords="641,221,693,253" href="#table" title="table">
+<area shape="rect" coords="819,221,925,253" href="#name_column" title="name_column">
 </map>
 
 ````sql
 
     table_constraint_def
-             ::= ( 'UNIQUE' | 'PRIMARY' 'KEY' ) '(' ( name_column | 'STRING' ) ( ',' ( name_column | 'STRING' ) )* ')'
+             ::= ( ( 'UNIQUE' | 'PRIMARY' 'KEY' ) '(' ( name_column | 'STRING' ) ( ',' ( name_column | 'STRING' ) )* | 'CHECK' '(' search_condition ) ')'
                | 'FOREIGN' 'KEY' '(' ( name_column | 'STRING' ) ( ',' ( name_column | 'STRING' ) )* ')' 'REFERENCES' table ( '(' ( name_column | 'STRING' ) ( ',' ( name_column | 'STRING' ) )* ')' )?
-               | 'CHECK' '(' search_condition ')'
 
 ````
 
@@ -1849,7 +1832,7 @@ referenced by:
 ------------------------------------------------------------------------
 
   --- ----------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
-      <nobr class="signature">... generated by [Railroad Diagram Generator](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")</nobr>   [![](diagram/rr-1.43.1194.png)](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")
+      <nobr class="signature">... generated by [Railroad Diagram Generator](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")</nobr>   [![](diagram/rr-1.44.1240.png)](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")
   --- ----------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
 
 </p>
