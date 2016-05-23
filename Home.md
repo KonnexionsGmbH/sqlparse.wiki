@@ -1,2 +1,1 @@
-LALR grammar based SQL Parser
-
+# LALR grammar based SQL Parser #

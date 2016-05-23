@@ -18,6 +18,6 @@
 * [TRUNCATE](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/truncate.tst)
 * [UPDATE](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/update.tst)
 
-These test cases are also documentation of current support
+These test cases are also documentation of the current support.
 
 `SQL=<test> rebar eunit skip_deps=true` to run one specific <test>.tst file  from `test/` folder
