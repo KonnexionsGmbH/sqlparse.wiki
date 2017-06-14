@@ -1,22 +1,22 @@
 ### 1. Manual created Eunit tests ###
 
-* [ALTER](https://github.com/walter-weinmann/sqlparse/test/alter.tst)
-* [CREATE](https://github.com/walter-weinmann/sqlparse/test/create.tst)
-* [CURSOR Statements](https://github.com/walter-weinmann/sqlparse/test/cursor.tst)
-* [DELETE](https://github.com/walter-weinmann/sqlparse/test/delete.tst)
-* [DROP](https://github.com/walter-weinmann/sqlparse/test/drop.tst)
-* [GRANT](https://github.com/walter-weinmann/sqlparse/test/grants.tst)
-* [INDEX Statements](https://github.com/walter-weinmann/sqlparse/test/index.tst)
-* [INSERT](https://github.com/walter-weinmann/sqlparse/test/insert.tst)
-* [JSON Path](https://github.com/walter-weinmann/sqlparse/test/jsonpath.tst)
-* [Multiple Statements](https://github.com/walter-weinmann/sqlparse/test/multiple.tst)
-* [PL/SQL Conform Statements](https://github.com/walter-weinmann/sqlparse/test/plsql.tst)
-* [REVOKE](https://github.com/walter-weinmann/sqlparse/test/revoke.tst)
-* [ROLE Statements](https://github.com/walter-weinmann/sqlparse/test/role.tst)
-* [SELECT](https://github.com/walter-weinmann/sqlparse/test/select.tst)
-* [Transactional Statements](https://github.com/walter-weinmann/sqlparse/test/transaction.tst)
-* [TRUNCATE](https://github.com/walter-weinmann/sqlparse/test/truncate.tst)
-* [UPDATE](https://github.com/walter-weinmann/sqlparse/test/update.tst)
+* [ALTER](https://github.com/walter-weinmann/sqlparse/blob/master/test/alter.tst)
+* [CREATE](https://github.com/walter-weinmann/sqlparse/blob/master/test/create.tst)
+* [CURSOR Statements](https://github.com/walter-weinmann/sqlparse/blob/master/test/cursor.tst)
+* [DELETE](https://github.com/walter-weinmann/sqlparse/blob/master/test/delete.tst)
+* [DROP](https://github.com/walter-weinmann/sqlparse/blob/master/test/drop.tst)
+* [GRANT](https://github.com/walter-weinmann/sqlparse/blob/master/test/grants.tst)
+* [INDEX Statements](https://github.com/walter-weinmann/sqlparse/blob/master/test/index.tst)
+* [INSERT](https://github.com/walter-weinmann/sqlparse/blob/master/test/insert.tst)
+* [JSON Path](https://github.com/walter-weinmann/sqlparse/blob/master/test/jsonpath.tst)
+* [Multiple Statements](https://github.com/walter-weinmann/sqlparse/blob/master/test/multiple.tst)
+* [PL/SQL Conform Statements](https://github.com/walter-weinmann/sqlparse/blob/master/test/plsql.tst)
+* [REVOKE](https://github.com/walter-weinmann/sqlparse/blob/master/test/revoke.tst)
+* [ROLE Statements](https://github.com/walter-weinmann/sqlparse/blob/master/test/role.tst)
+* [SELECT](https://github.com/walter-weinmann/sqlparse/blob/master/test/select.tst)
+* [Transactional Statements](https://github.com/walter-weinmann/sqlparse/blob/master/test/transaction.tst)
+* [TRUNCATE](https://github.com/walter-weinmann/sqlparse/blob/master/test/truncate.tst)
+* [UPDATE](https://github.com/walter-weinmann/sqlparse/blob/master/test/update.tst)
 
 
 All the test cases are also documentation of the current support.
@@ -29,8 +29,8 @@ All the test cases are also documentation of the current support.
 level|type
 ---|---
 0|only errors
-1|test cypher
-2|parse tree of test cypher
-3|fold cypher
-4|parse tree of fold cypher
+1|test SQL
+2|parse tree of test SQL
+3|fold SQL
+4|parse tree of fold SQL
 5|unused
