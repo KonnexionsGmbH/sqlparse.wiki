@@ -5,11 +5,8 @@
 ````erlang
 1> {ok, {ParseTree, Tokens}} = sqlparse:parsetree_with_tokens("select * from table_1").
 2> ParseTree.
-[{{select,[{hints,<<>>},
-           {opt,<<>>},
-           {fields,[<<"*">>]},
-           {into,[]},
-           {from,[<<"table_1">>]},
+[{{select,[{fields,[[<<"*">>]]},
+           {from,[[<<"table_1">>]]},
            {where,{}},
            {'hierarchical query',{}},
            {'group by',[]},
