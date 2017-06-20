@@ -1,6 +1,6 @@
 # sqlparse - LALR grammar based SQL Parser
 
-[![Build Status](https://travis-ci.org/walter-weinmann/sqlparse.svg?branch=master)](https://travis-ci.org/walter-weinmann/sqlparse)
+[![Build Status](https://travis-ci.org/K2InformaticsGmbH/sqlparse.svg?branch=master)](https://travis-ci.org/K2InformaticsGmbH/sqlparse)
 
 The documentation consists of the following parts:
 

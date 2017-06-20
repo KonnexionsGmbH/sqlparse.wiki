@@ -401,7 +401,7 @@ referenced by:
 
 ````sql
 
-    JSON     ::= [A-Za-z0-9_\.]+ ( [:#\[{]+ | [\stnr]* [#\[{]+ ) [A-Za-z0-9_\.:()[#x5D{}#,|\-\+*/%stnr]*
+    JSON     ::= '|' [:{\[#] [^|]+ '|'
 
 ````
 
@@ -2085,16 +2085,18 @@ referenced by:
 
 <map name="outer_join.map">
 <area shape="rect" coords="49,33,203,65" href="#query_partition_clause" title="query_partition_clause">
-<area shape="rect" coords="387,1,503,33" href="#outer_join_type" title="outer_join_type">
-<area shape="rect" coords="595,1,661,33" href="#join_ref" title="join_ref">
-<area shape="rect" coords="701,33,855,65" href="#query_partition_clause" title="query_partition_clause">
-<area shape="rect" coords="681,119,849,151" href="#join_on_or_using_clause" title="join_on_or_using_clause">
+<area shape="rect" coords="263,33,337,65" href="#NATURAL" title="NATURAL">
+<area shape="rect" coords="377,1,493,33" href="#outer_join_type" title="outer_join_type">
+<area shape="rect" coords="513,1,561,33" href="#JOIN" title="JOIN">
+<area shape="rect" coords="581,1,647,33" href="#join_ref" title="join_ref">
+<area shape="rect" coords="687,33,841,65" href="#query_partition_clause" title="query_partition_clause">
+<area shape="rect" coords="667,119,835,151" href="#join_on_or_using_clause" title="join_on_or_using_clause">
 </map>
 
 ````sql
 
     outer_join
-             ::= query_partition_clause? 'NATURAL'? outer_join_type 'JOIN' join_ref query_partition_clause? join_on_or_using_clause?
+             ::= query_partition_clause? NATURAL? outer_join_type JOIN join_ref query_partition_clause? join_on_or_using_clause?
 
 ````
 
@@ -2441,13 +2443,13 @@ referenced by:
 <area shape="rect" coords="29,1,113,33" href="#scalar_exp" title="scalar_exp">
 <area shape="rect" coords="383,1,457,33" href="#subquery" title="subquery">
 <area shape="rect" coords="383,45,537,77" href="#scalar_exp_commalist" title="scalar_exp_commalist">
-<area shape="rect" coords="317,89,471,121" href="#scalar_exp_commalist" title="scalar_exp_commalist">
+<area shape="rect" coords="317,89,401,121" href="#scalar_exp" title="scalar_exp">
 </map>
 
 ````sql
 
     in_predicate
-             ::= scalar_exp 'NOT'? 'IN' ( '(' ( subquery | scalar_exp_commalist ) ')' | scalar_exp_commalist )
+             ::= scalar_exp 'NOT'? 'IN' ( '(' ( subquery | scalar_exp_commalist ) ')' | scalar_exp )
 
 ````
 
@@ -2883,17 +2885,18 @@ referenced by:
 <map name="column_ref.map">
 <area shape="rect" coords="69,33,123,65" href="#NAME" title="NAME">
 <area shape="rect" coords="207,65,261,97" href="#NAME" title="NAME">
-<area shape="rect" coords="385,1,437,33" href="#JSON" title="JSON">
-<area shape="rect" coords="385,45,439,77" href="#NAME" title="NAME">
-<area shape="rect" coords="49,121,103,153" href="#NAME" title="NAME">
-<area shape="rect" coords="187,153,241,185" href="#NAME" title="NAME">
+<area shape="rect" coords="321,1,373,33" href="#JSON" title="JSON">
+<area shape="rect" coords="49,109,103,141" href="#NAME" title="NAME">
+<area shape="rect" coords="207,141,261,173" href="#NAME" title="NAME">
+<area shape="rect" coords="345,173,399,205" href="#NAME" title="NAME">
+<area shape="rect" coords="207,249,261,281" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
     column_ref
-             ::= ( NAME '.' ( NAME '.' )? )? ( JSON | NAME ( '(' '+' ')' )? )
-               | NAME '.' ( NAME '.' )? '*'
+             ::= ( NAME ( '.' NAME )? )? JSON
+               | NAME ( ( '.' NAME ( '.' NAME )? )? ( '(' '+' ')' )? | '.' ( NAME '.' )? '*' )
 
 ````
 

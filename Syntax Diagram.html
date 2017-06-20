@@ -567,11 +567,11 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="JSON">JSON:</a></p>
-      <img border="0" src="diagram/JSON.png" height="1500" width="580">
+      <img border="0" src="diagram/JSON.png" height="228" width="336">
       
       <p>
          
-         <div class="ebnf"><pre><a href="#JSON" title="JSON" shape="rect">JSON</a>     ::= [A-Za-z0-9_\.]+ ( [:#\[{]+ | [\stnr]* [#\[{]+ ) [A-Za-z0-9_\.:()[#x5D{}#,|\-\+*/%stnr]*</pre></div>
+         <div class="ebnf"><pre><a href="#JSON" title="JSON" shape="rect">JSON</a>     ::= '|' [:{\[#] [^|]+ '|'</pre></div>
          
       </p>
       
@@ -2110,17 +2110,19 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="outer_join">outer_join:</a></p>
-      <img border="0" src="diagram/outer_join.png" height="154" width="898" usemap="#outer_join.map"><map name="outer_join.map">
+      <img border="0" src="diagram/outer_join.png" height="154" width="884" usemap="#outer_join.map"><map name="outer_join.map">
          <area shape="rect" coords="49,33,203,65" href="#query_partition_clause" title="query_partition_clause">
-         <area shape="rect" coords="387,1,503,33" href="#outer_join_type" title="outer_join_type">
-         <area shape="rect" coords="595,1,661,33" href="#join_ref" title="join_ref">
-         <area shape="rect" coords="701,33,855,65" href="#query_partition_clause" title="query_partition_clause">
-         <area shape="rect" coords="681,119,849,151" href="#join_on_or_using_clause" title="join_on_or_using_clause"></map>
+         <area shape="rect" coords="263,33,337,65" href="#NATURAL" title="NATURAL">
+         <area shape="rect" coords="377,1,493,33" href="#outer_join_type" title="outer_join_type">
+         <area shape="rect" coords="513,1,561,33" href="#JOIN" title="JOIN">
+         <area shape="rect" coords="581,1,647,33" href="#join_ref" title="join_ref">
+         <area shape="rect" coords="687,33,841,65" href="#query_partition_clause" title="query_partition_clause">
+         <area shape="rect" coords="667,119,835,151" href="#join_on_or_using_clause" title="join_on_or_using_clause"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#outer_join" title="outer_join" shape="rect">outer_join</a>
-         ::= <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? 'NATURAL'? <a href="#outer_join_type" title="outer_join_type" shape="rect">outer_join_type</a> 'JOIN' <a href="#join_ref" title="join_ref" shape="rect">join_ref</a> <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? <a href="#join_on_or_using_clause" title="join_on_or_using_clause" shape="rect">join_on_or_using_clause</a>?</pre></div>
+         ::= <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? <a href="#NATURAL" title="NATURAL" shape="rect">NATURAL</a>? <a href="#outer_join_type" title="outer_join_type" shape="rect">outer_join_type</a> <a href="#JOIN" title="JOIN" shape="rect">JOIN</a> <a href="#join_ref" title="join_ref" shape="rect">join_ref</a> <a href="#query_partition_clause" title="query_partition_clause" shape="rect">query_partition_clause</a>? <a href="#join_on_or_using_clause" title="join_on_or_using_clause" shape="rect">join_on_or_using_clause</a>?</pre></div>
          
       </p>
       
@@ -2440,12 +2442,12 @@
          <area shape="rect" coords="29,1,113,33" href="#scalar_exp" title="scalar_exp">
          <area shape="rect" coords="383,1,457,33" href="#subquery" title="subquery">
          <area shape="rect" coords="383,45,537,77" href="#scalar_exp_commalist" title="scalar_exp_commalist">
-         <area shape="rect" coords="317,89,471,121" href="#scalar_exp_commalist" title="scalar_exp_commalist"></map>
+         <area shape="rect" coords="317,89,401,121" href="#scalar_exp" title="scalar_exp"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#in_predicate" title="in_predicate" shape="rect">in_predicate</a>
-         ::= <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> 'NOT'? 'IN' ( '(' ( <a href="#subquery" title="subquery" shape="rect">subquery</a> | <a href="#scalar_exp_commalist" title="scalar_exp_commalist" shape="rect">scalar_exp_commalist</a> ) ')' | <a href="#scalar_exp_commalist" title="scalar_exp_commalist" shape="rect">scalar_exp_commalist</a> )</pre></div>
+         ::= <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> 'NOT'? 'IN' ( '(' ( <a href="#subquery" title="subquery" shape="rect">subquery</a> | <a href="#scalar_exp_commalist" title="scalar_exp_commalist" shape="rect">scalar_exp_commalist</a> ) ')' | <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> )</pre></div>
          
       </p>
       
@@ -2877,19 +2879,20 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="column_ref">column_ref:</a></p>
-      <img border="0" src="diagram/column_ref.png" height="188" width="690" usemap="#column_ref.map"><map name="column_ref.map">
+      <img border="0" src="diagram/column_ref.png" height="284" width="690" usemap="#column_ref.map"><map name="column_ref.map">
          <area shape="rect" coords="69,33,123,65" href="#NAME" title="NAME">
          <area shape="rect" coords="207,65,261,97" href="#NAME" title="NAME">
-         <area shape="rect" coords="385,1,437,33" href="#JSON" title="JSON">
-         <area shape="rect" coords="385,45,439,77" href="#NAME" title="NAME">
-         <area shape="rect" coords="49,121,103,153" href="#NAME" title="NAME">
-         <area shape="rect" coords="187,153,241,185" href="#NAME" title="NAME"></map>
+         <area shape="rect" coords="321,1,373,33" href="#JSON" title="JSON">
+         <area shape="rect" coords="49,109,103,141" href="#NAME" title="NAME">
+         <area shape="rect" coords="207,141,261,173" href="#NAME" title="NAME">
+         <area shape="rect" coords="345,173,399,205" href="#NAME" title="NAME">
+         <area shape="rect" coords="207,249,261,281" href="#NAME" title="NAME"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#column_ref" title="column_ref" shape="rect">column_ref</a>
-         ::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' )? )? ( <a href="#JSON" title="JSON" shape="rect">JSON</a> | <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '(' '+' ')' )? )
-           | <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' )? '*'</pre></div>
+         ::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? )? <a href="#JSON" title="JSON" shape="rect">JSON</a>
+           | <a href="#NAME" title="NAME" shape="rect">NAME</a> ( ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? )? ( '(' '+' ')' )? | '.' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' )? '*' )</pre></div>
          
       </p>
       
