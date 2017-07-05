@@ -76,7 +76,6 @@ referenced by:
 -   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
 -   [query\_spec](#query_spec "query_spec")
 -   [quota](#quota "quota")
--   [range\_variable](#range_variable "range_variable")
 -   [role\_list](#role_list "role_list")
 -   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
 -   [schema](#schema "schema")
@@ -2154,16 +2153,15 @@ referenced by:
 
 <map name="table_ref.map">
 <area shape="rect" coords="49,1,97,33" href="#table" title="table">
-<area shape="rect" coords="137,33,243,65" href="#range_variable" title="range_variable">
-<area shape="rect" coords="95,77,177,109" href="#query_exp" title="query_exp">
-<area shape="rect" coords="361,109,415,141" href="#NAME" title="NAME">
+<area shape="rect" coords="95,45,177,77" href="#query_exp" title="query_exp">
+<area shape="rect" coords="263,77,317,109" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
     table_ref
-             ::= table range_variable?
-               | '(' query_exp ')' ( 'AS'? NAME )?
+             ::= table
+               | '(' query_exp ')' NAME?
 
 ````
 
@@ -2182,13 +2180,13 @@ referenced by:
 <map name="join_ref.map">
 <area shape="rect" coords="49,1,97,33" href="#table" title="table">
 <area shape="rect" coords="95,45,177,77" href="#query_exp" title="query_exp">
-<area shape="rect" coords="361,77,415,109" href="#NAME" title="NAME">
+<area shape="rect" coords="263,77,317,109" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
     join_ref ::= table
-               | '(' query_exp ')' ( 'AS'? NAME )?
+               | '(' query_exp ')' NAME?
 
 ````
 
@@ -2845,14 +2843,13 @@ referenced by:
 <area shape="rect" coords="69,1,123,33" href="#NAME" title="NAME">
 <area shape="rect" coords="207,33,261,65" href="#NAME" title="NAME">
 <area shape="rect" coords="69,77,151,109" href="#parameter" title="parameter">
-<area shape="rect" coords="361,65,397,97" href="#AS" title="AS">
-<area shape="rect" coords="437,33,491,65" href="#NAME" title="NAME">
+<area shape="rect" coords="341,33,395,65" href="#NAME" title="NAME">
 <area shape="rect" coords="49,121,113,153" href="#STRING" title="STRING">
 </map>
 
 ````sql
 
-    table    ::= ( NAME ( '.' NAME )? | parameter ) ( AS? NAME )?
+    table    ::= ( NAME ( '.' NAME )? | parameter ) NAME?
                | STRING
 
 ````
@@ -3047,28 +3044,6 @@ referenced by:
 referenced by:
 
 -   [parameter](#parameter "parameter")
-
-</p>
-
-## range\_variable: ##
-
-![](diagram/range_variable.png)
-
-<map name="range_variable.map">
-<area shape="rect" coords="29,1,83,33" href="#NAME" title="NAME">
-</map>
-
-````sql
-
-    range_variable
-             ::= NAME
-
-````
-
-</p>
-referenced by:
-
--   [table\_ref](#table_ref "table_ref")
 
 </p>
 

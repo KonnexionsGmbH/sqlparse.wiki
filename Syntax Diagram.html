@@ -265,8 +265,6 @@
             
             <li><a href="#quota" title="quota">quota</a></li>
             
-            <li><a href="#range_variable" title="range_variable">range_variable</a></li>
-            
             <li><a href="#role_list" title="role_list">role_list</a></li>
             
             <li><a href="#scalar_opt_as_exp" title="scalar_opt_as_exp">scalar_opt_as_exp</a></li>
@@ -2173,17 +2171,16 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="table_ref">table_ref:</a></p>
-      <img border="0" src="diagram/table_ref.png" height="176" width="484" usemap="#table_ref.map"><map name="table_ref.map">
+      <img border="0" src="diagram/table_ref.png" height="112" width="386" usemap="#table_ref.map"><map name="table_ref.map">
          <area shape="rect" coords="49,1,97,33" href="#table" title="table">
-         <area shape="rect" coords="137,33,243,65" href="#range_variable" title="range_variable">
-         <area shape="rect" coords="95,77,177,109" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="361,109,415,141" href="#NAME" title="NAME"></map>
+         <area shape="rect" coords="95,45,177,77" href="#query_exp" title="query_exp">
+         <area shape="rect" coords="263,77,317,109" href="#NAME" title="NAME"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#table_ref" title="table_ref" shape="rect">table_ref</a>
-         ::= <a href="#table" title="table" shape="rect">table</a> <a href="#range_variable" title="range_variable" shape="rect">range_variable</a>?
-           | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#NAME" title="NAME" shape="rect">NAME</a> )?</pre></div>
+         ::= <a href="#table" title="table" shape="rect">table</a>
+           | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' <a href="#NAME" title="NAME" shape="rect">NAME</a>?</pre></div>
          
       </p>
       
@@ -2198,15 +2195,15 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="join_ref">join_ref:</a></p>
-      <img border="0" src="diagram/join_ref.png" height="144" width="484" usemap="#join_ref.map"><map name="join_ref.map">
+      <img border="0" src="diagram/join_ref.png" height="112" width="386" usemap="#join_ref.map"><map name="join_ref.map">
          <area shape="rect" coords="49,1,97,33" href="#table" title="table">
          <area shape="rect" coords="95,45,177,77" href="#query_exp" title="query_exp">
-         <area shape="rect" coords="361,77,415,109" href="#NAME" title="NAME"></map>
+         <area shape="rect" coords="263,77,317,109" href="#NAME" title="NAME"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#join_ref" title="join_ref" shape="rect">join_ref</a> ::= <a href="#table" title="table" shape="rect">table</a>
-           | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' ( 'AS'? <a href="#NAME" title="NAME" shape="rect">NAME</a> )?</pre></div>
+           | '(' <a href="#query_exp" title="query_exp" shape="rect">query_exp</a> ')' <a href="#NAME" title="NAME" shape="rect">NAME</a>?</pre></div>
          
       </p>
       
@@ -2827,17 +2824,16 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="table">table:</a></p>
-      <img border="0" src="diagram/table.png" height="156" width="560" usemap="#table.map"><map name="table.map">
+      <img border="0" src="diagram/table.png" height="156" width="464" usemap="#table.map"><map name="table.map">
          <area shape="rect" coords="69,1,123,33" href="#NAME" title="NAME">
          <area shape="rect" coords="207,33,261,65" href="#NAME" title="NAME">
          <area shape="rect" coords="69,77,151,109" href="#parameter" title="parameter">
-         <area shape="rect" coords="361,65,397,97" href="#AS" title="AS">
-         <area shape="rect" coords="437,33,491,65" href="#NAME" title="NAME">
+         <area shape="rect" coords="341,33,395,65" href="#NAME" title="NAME">
          <area shape="rect" coords="49,121,113,153" href="#STRING" title="STRING"></map>
       
       <p>
          
-         <div class="ebnf"><pre><a href="#table" title="table" shape="rect">table</a>    ::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? | <a href="#parameter" title="parameter" shape="rect">parameter</a> ) ( <a href="#AS" title="AS" shape="rect">AS</a>? <a href="#NAME" title="NAME" shape="rect">NAME</a> )?
+         <div class="ebnf"><pre><a href="#table" title="table" shape="rect">table</a>    ::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? | <a href="#parameter" title="parameter" shape="rect">parameter</a> ) <a href="#NAME" title="NAME" shape="rect">NAME</a>?
            | <a href="#STRING" title="STRING" shape="rect">STRING</a></pre></div>
          
       </p>
@@ -3040,25 +3036,6 @@
          <ul>
             
             <li><a href="#parameter" title="parameter">parameter</a></li>
-            
-         </ul>
-         
-      </p><br><p style="font-size: 14px; font-weight:bold"><a name="range_variable">range_variable:</a></p>
-      <img border="0" src="diagram/range_variable.png" height="36" width="112" usemap="#range_variable.map"><map name="range_variable.map">
-         <area shape="rect" coords="29,1,83,33" href="#NAME" title="NAME"></map>
-      
-      <p>
-         
-         <div class="ebnf"><pre><a href="#range_variable" title="range_variable" shape="rect">range_variable</a>
-         ::= <a href="#NAME" title="NAME" shape="rect">NAME</a></pre></div>
-         
-      </p>
-      
-      <p>referenced by:
-         
-         <ul>
-            
-            <li><a href="#table_ref" title="table_ref">table_ref</a></li>
             
          </ul>
          
