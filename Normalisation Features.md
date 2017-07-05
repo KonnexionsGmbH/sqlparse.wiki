@@ -115,52 +115,52 @@ scalar_sub_exp -> '(' scalar_sub_exp ')'
 
 #### Predicate negation
 
-###### is not null
+- `IS NOT NULL`
 
-```ebnf
-scalar_exp IS NOT NULL
-```
+    ```ebnf
+    scalar_exp IS NOT NULL
+    ```
+    
+    becomes:
+    
+    ```ebnf
+    NOT ( scalar_exp IS NULL )
+    ```
 
-becomes:
+- `NOT BETWEEN`
 
-```ebnf
-NOT ( scalar_exp IS NULL )
-```
+    ```ebnf
+    scalar_exp NOT BETWEEN scalar_exp AND scalar_exp
+    ```
+    
+    becomes:
+    
+    ```ebnf
+    NOT ( scalar_exp BETWEEN scalar_exp AND scalar_exp )
+    ```
 
-###### not between
+- `NOT IN`
 
-```ebnf
-scalar_exp NOT BETWEEN scalar_exp AND scalar_exp
-```
+    ```ebnf
+    scalar_exp NOT IN '(' subquery ')'
+    scalar_exp NOT IN '(' scalar_exp_commalist ')'
+    ```
 
-becomes:
+    becomes:
 
-```ebnf
-NOT ( scalar_exp BETWEEN scalar_exp AND scalar_exp )
-```
+    ```ebnf
+    NOT ( scalar_exp IN '(' subquery ')' )
+    NOT ( scalar_exp IN '(' scalar_exp_commalist ')' )
+    ```
 
-###### not in
+- `NOT LIKE`
 
-```ebnf
-scalar_exp NOT IN '(' subquery ')'
-scalar_exp NOT IN '(' scalar_exp_commalist ')'
-```
+    ```ebnf
+    scalar_exp NOT LIKE scalar_exp opt_escape
+    ```
 
-becomes:
+    becomes:
 
-```ebnf
-NOT ( scalar_exp IN '(' subquery ')' )
-NOT ( scalar_exp IN '(' scalar_exp_commalist ')' )
-```
-
-###### not like
-
-```ebnf
-scalar_exp NOT LIKE scalar_exp opt_escape
-```
-
-becomes:
-
-```ebnf
-NOT ( scalar_exp LIKE scalar_exp opt_escape )
-```
+    ```ebnf
+    NOT ( scalar_exp LIKE scalar_exp opt_escape )
+    ```
