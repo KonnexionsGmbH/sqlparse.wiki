@@ -756,8 +756,8 @@ referenced by:
 referenced by:
 
 -   [literal](#literal "literal")
--   [opt\_sgn\_num](#opt_sgn_num "opt_sgn_num")
 -   [quota](#quota "quota")
+-   [sgn\_num](#sgn_num "sgn_num")
 
 </p>
 
@@ -2914,15 +2914,15 @@ referenced by:
 <map name="data_type.map">
 <area shape="rect" coords="49,1,113,33" href="#STRING" title="STRING">
 <area shape="rect" coords="49,45,103,77" href="#NAME" title="NAME">
-<area shape="rect" coords="189,77,291,109" href="#opt_sgn_num" title="opt_sgn_num">
-<area shape="rect" coords="375,109,477,141" href="#opt_sgn_num" title="opt_sgn_num">
+<area shape="rect" coords="189,77,263,109" href="#sgn_num" title="sgn_num">
+<area shape="rect" coords="347,109,421,141" href="#sgn_num" title="sgn_num">
 </map>
 
 ````sql
 
     data_type
              ::= STRING
-               | NAME ( '(' opt_sgn_num ( ',' opt_sgn_num )? ')' )?
+               | NAME ( '(' sgn_num ( ',' sgn_num )? ')' )?
 
 ````
 
@@ -2933,18 +2933,17 @@ referenced by:
 
 </p>
 
-## opt\_sgn\_num: ##
+## sgn\_num: ##
 
-![](diagram/opt_sgn_num.png)
+![](diagram/sgn_num.png)
 
-<map name="opt_sgn_num.map">
+<map name="sgn_num.map">
 <area shape="rect" coords="115,1,181,33" href="#INTNUM" title="INTNUM">
 </map>
 
 ````sql
 
-    opt_sgn_num
-             ::= '-'? INTNUM
+    sgn_num  ::= '-'? INTNUM
 
 ````
 

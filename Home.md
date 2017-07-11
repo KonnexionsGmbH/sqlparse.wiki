@@ -4,9 +4,9 @@
 
 The documentation consists of the following parts:
 
-1. [Syntax Diagram:](https://github.com/walter-weinmann/sqlparse/wiki/Syntax-Diagram) shows the syntax diagrams fitting the implemented SQL language level.
-2. [Testing:](https://github.com/walter-weinmann/sqlparse/wiki/Testing) gives a general overview of the test facility.
-3. [Testing with Common Test:](https://github.com/walter-weinmann/sqlparse/wiki/Testing-with-Common-Test) gives a more detailed description of the usage of the applied Common Test environment.
-4. [Testing with Eunit:](https://github.com/walter-weinmann/sqlparse/wiki/Testing-with-EUnit) gives a more detailed description of the usage of the applied Eunit test environment.
-5. [Normalisation Features:](https://github.com/walter-weinmann/sqlparse/wiki/Normalisation-Features) gives a detailed description of the applied language normalisation features.
+1. [Syntax Diagram:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Syntax-Diagram) shows the syntax diagrams fitting the implemented SQL language level.
+2. [Testing:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing) gives a general overview of the test facility.
+3. [Testing with Common Test:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-Common-Test) gives a more detailed description of the usage of the applied Common Test environment.
+4. [Testing with Eunit:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-EUnit) gives a more detailed description of the usage of the applied Eunit test environment.
+5. [Normalisation Features:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Normalisation-Features) gives a detailed description of the applied language normalisation features.
 
