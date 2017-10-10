@@ -23,6 +23,7 @@ Remark: The new rule covers the Oracle definition of `NUMBER and Floating-Point 
 ```
 New: column_ref -> NAME     JSON
      column_ref -> NAME '.' NAME     JSON
+     column_ref -> NAME '.' NAME '.' NAME     JSON
  
 Old: column_ref -> NAME '.' JSON
      column_ref -> NAME '.' NAME '.' JSON
