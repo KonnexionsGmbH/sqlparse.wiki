@@ -9,4 +9,4 @@ The documentation consists of the following parts:
 3. [Testing with Common Test:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-Common-Test) gives a more detailed description of the usage of the applied Common Test environment.
 4. [Testing with Eunit:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-EUnit) gives a more detailed description of the usage of the applied Eunit test environment.
 5. [Normalisation Features:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Normalisation-Features) gives a detailed description of the applied language normalisation features.
-6. [Release Notes:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/RELEASE) details the corrections, changes or enhancements made to a specific version.
+6. [Release Notes:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Release-Notes) details the corrections, changes or enhancements made to a specific version.
