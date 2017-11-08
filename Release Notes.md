@@ -123,6 +123,16 @@ Old: ([A-Za-z0-9_\.]+([:#\[\{]+|([\s\t\n\r]*[#\[\{]+))[A-Za-z0-9_\.\:\(\)\[\]\{\
 
 Remark: JSONPath expressions are now delimited by a pair of vertical bars.
 
+- **NAME**
+
+```
+New: [A-Za-z][A-Za-z0-9_@\$~]*
+ 
+Old: [A-Za-z][A-Za-z0-9_@:#\$]*
+```
+
+Remark: May not contain any JSONPath specific characters due to jpparse integration. The character `~` is not included in the Oracle standard and the character `#` is missing from the Oracle standard.
+
 - **scalar_opt_as_exp**
 
 ```
