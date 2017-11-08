@@ -368,20 +368,18 @@ referenced by:
 ![](diagram/create_index_def.png)
 
 <map name="create_index_def.map">
-<area shape="rect" coords="369,33,461,65" href="#index_name" title="index_name">
-<area shape="rect" coords="561,1,609,33" href="#table" title="table">
-<area shape="rect" coords="109,247,163,279" href="#NAME" title="NAME">
-<area shape="rect" coords="109,291,161,323" href="#JSON" title="JSON">
-<area shape="rect" coords="309,247,363,279" href="#NAME" title="NAME">
-<area shape="rect" coords="263,291,315,323" href="#JSON" title="JSON">
-<area shape="rect" coords="655,279,719,311" href="#STRING" title="STRING">
-<area shape="rect" coords="649,409,713,441" href="#STRING" title="STRING">
+<area shape="rect" coords="369,77,461,109" href="#index_name" title="index_name">
+<area shape="rect" coords="561,45,609,77" href="#table" title="table">
+<area shape="rect" coords="715,45,769,77" href="#NAME" title="NAME">
+<area shape="rect" coords="809,77,861,109" href="#JSON" title="JSON">
+<area shape="rect" coords="619,295,683,327" href="#STRING" title="STRING">
+<area shape="rect" coords="877,295,941,327" href="#STRING" title="STRING">
 </map>
 
 ````sql
 
     create_index_def
-             ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' index_name? 'ON' table ( '(' ( NAME | JSON ) ( '|' NAME | JSON )* ')' )? ( 'NORM_WITH' STRING )? ( 'FILTER_WITH' STRING )?
+             ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' index_name? 'ON' table ( '(' NAME JSON? ( ',' NAME JSON? )* ')' )? ( 'NORM_WITH' STRING )? ( 'FILTER_WITH' STRING )?
 
 ````
 

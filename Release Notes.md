@@ -4,7 +4,7 @@
 
 ## Version 3.0.0
 
-Release Date: dd.mm.2017
+Release Date: 15.11.2017
 
 ### Grammar changes
 

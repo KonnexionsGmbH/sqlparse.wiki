@@ -535,20 +535,18 @@
          </ul>
          
       </p><br><p style="font-size: 14px; font-weight:bold"><a name="create_index_def">create_index_def:</a></p>
-      <img border="0" src="diagram/create_index_def.png" height="444" width="762" usemap="#create_index_def.map"><map name="create_index_def.map">
-         <area shape="rect" coords="369,33,461,65" href="#index_name" title="index_name">
-         <area shape="rect" coords="561,1,609,33" href="#table" title="table">
-         <area shape="rect" coords="109,247,163,279" href="#NAME" title="NAME">
-         <area shape="rect" coords="109,291,161,323" href="#JSON" title="JSON">
-         <area shape="rect" coords="309,247,363,279" href="#NAME" title="NAME">
-         <area shape="rect" coords="263,291,315,323" href="#JSON" title="JSON">
-         <area shape="rect" coords="655,279,719,311" href="#STRING" title="STRING">
-         <area shape="rect" coords="649,409,713,441" href="#STRING" title="STRING"></map>
+      <img border="0" src="diagram/create_index_def.png" height="330" width="990" usemap="#create_index_def.map"><map name="create_index_def.map">
+         <area shape="rect" coords="369,77,461,109" href="#index_name" title="index_name">
+         <area shape="rect" coords="561,45,609,77" href="#table" title="table">
+         <area shape="rect" coords="715,45,769,77" href="#NAME" title="NAME">
+         <area shape="rect" coords="809,77,861,109" href="#JSON" title="JSON">
+         <area shape="rect" coords="619,295,683,327" href="#STRING" title="STRING">
+         <area shape="rect" coords="877,295,941,327" href="#STRING" title="STRING"></map>
       
       <p>
          
          <div class="ebnf"><pre><a href="#create_index_def" title="create_index_def" shape="rect">create_index_def</a>
-         ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' <a href="#index_name" title="index_name" shape="rect">index_name</a>? 'ON' <a href="#table" title="table" shape="rect">table</a> ( '(' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> | <a href="#JSON" title="JSON" shape="rect">JSON</a> ) ( '|' <a href="#NAME" title="NAME" shape="rect">NAME</a> | <a href="#JSON" title="JSON" shape="rect">JSON</a> )* ')' )? ( 'NORM_WITH' <a href="#STRING" title="STRING" shape="rect">STRING</a> )? ( 'FILTER_WITH' <a href="#STRING" title="STRING" shape="rect">STRING</a> )?</pre></div>
+         ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' <a href="#index_name" title="index_name" shape="rect">index_name</a>? 'ON' <a href="#table" title="table" shape="rect">table</a> ( '(' <a href="#NAME" title="NAME" shape="rect">NAME</a> <a href="#JSON" title="JSON" shape="rect">JSON</a>? ( ',' <a href="#NAME" title="NAME" shape="rect">NAME</a> <a href="#JSON" title="JSON" shape="rect">JSON</a>? )* ')' )? ( 'NORM_WITH' <a href="#STRING" title="STRING" shape="rect">STRING</a> )? ( 'FILTER_WITH' <a href="#STRING" title="STRING" shape="rect">STRING</a> )?</pre></div>
          
       </p>
       
