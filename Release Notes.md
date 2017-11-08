@@ -42,7 +42,8 @@ New: column_ref -> NAME     JSON
      column_ref -> NAME '.' NAME     JSON
      column_ref -> NAME '.' NAME '.' NAME     JSON
  
-Old: column_ref -> NAME '.' JSON
+Old: column_ref -> JSON
+     column_ref -> NAME '.' JSON
      column_ref -> NAME '.' NAME '.' JSON
 ```
 
@@ -65,6 +66,27 @@ New: comparison_predicate ->       scalar_exp '='        PRIOR scalar_exp
 Old: comparison_predicate -> PRIOR scalar_exp COMPARISON scalar_exp
      comparison_predicate -> scalar_exp COMPARISON PRIOR scalar_exp
      comparison_predicate -> scalar_exp COMPARISON subquery
+```
+
+- **create_index_spec_column**
+
+```
+New: create_index_spec_column -> NAME
+     create_index_spec_column -> NAME JSON
+ 
+Old: n/a
+```
+
+- **create_index_spec_items**
+
+```
+New: create_index_spec_items -> create_index_spec_column
+     create_index_spec_items -> create_index_spec_column ',' create_index_spec_items
+ 
+Old: create_index_spec_items -> NAME
+     create_index_spec_items -> NAME '|' create_index_spec_items
+     create_index_spec_items -> JSON
+     create_index_spec_items -> JSON '|' create_index_spec_items
 ```
 
 - **drop_table_def**
