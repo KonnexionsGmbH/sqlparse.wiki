@@ -9,7 +9,7 @@ The main components in directory `test` are:
 - the **eunit** test file:
     - manually created eunit test cases, e.g. `alter.tst`.
 
-Furthermore, the following files have been adjusted:
+Furthermore, the following file has been adjusted:
 
 - `.travis.yml`: adds a `rebar3 ct` command.
 
