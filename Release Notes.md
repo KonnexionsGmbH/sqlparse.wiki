@@ -2,6 +2,24 @@
 
 # Release Notes
 
+## Version 3.1.0
+
+Release Date: dd.mm.2017
+
+
+### New features
+
+- **geas (Guess Erlang Application Scattering):** integration of the [geas tool](https://github.com/crownedgrouse/geas "geas") for automatic detection the runnable official Erlang release window.
+- **Script files:** all script files are now for both **Unix** and **Windows** available.
+
+### Modified features
+
+- **Test Data Generator:** 
+-- the scripts and the program code have been moved to the `test` **directory**,
+-- for performance reasons, the disk-based **term storage** `dets`has been replaced by the built-in term storage `ets`,
+-- the **performance** of the test data generation can now be further improved by increasing the size of the heap memory in the generator scripts `gen_tests`, `gen_tests_and_run`and `stress_test`,
+-- the **scope** of test data generation can now be determined using environment variables..
+
 ## Version 3.0.0
 
 Release Date: 15.11.2017
