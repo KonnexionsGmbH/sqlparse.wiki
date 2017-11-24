@@ -14,11 +14,11 @@ Release Date: dd.mm.2017
 
 ### Modified features
 
-- **Test Data Generator:** 
--- the scripts and the program code have been moved to the `test` **directory**,
--- for performance reasons, the disk-based **term storage** `dets`has been replaced by the built-in term storage `ets`,
--- the **performance** of the test data generation can now be further improved by increasing the size of the heap memory in the generator scripts `gen_tests`, `gen_tests_and_run`and `stress_test`,
--- the **scope** of test data generation can now be determined using environment variables..
+##### Test Data Generator: 
+- the scripts and the program code have been moved to the `test` **directory**,
+- for performance reasons, the disk-based **term storage** `dets`has been replaced by the built-in term storage `ets`,
+- the **performance** of the test data generation can now be further improved by increasing the size of the heap memory in the generator scripts `gen_tests`, `gen_tests_and_run`and `stress_test`,
+- the **scope** of test data generation can now be determined using environment variables..
 
 ## Version 3.0.0
 
