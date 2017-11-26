@@ -918,16 +918,16 @@ referenced by:
 ![](diagram/grant_def.png)
 
 <map name="grant_def.map">
-<area shape="rect" coords="115,45,259,77" href="#system_privilege_list" title="system_privilege_list">
-<area shape="rect" coords="299,77,405,109" href="#on_obj_clause" title="on_obj_clause">
-<area shape="rect" coords="523,45,589,77" href="#grantee" title="grantee">
-<area shape="rect" coords="649,77,779,109" href="#with_grant_option" title="with_grant_option">
+<area shape="rect" coords="135,77,279,109" href="#system_privilege_list" title="system_privilege_list">
+<area shape="rect" coords="339,77,445,109" href="#on_obj_clause" title="on_obj_clause">
+<area shape="rect" coords="563,45,629,77" href="#grantee" title="grantee">
+<area shape="rect" coords="689,77,819,109" href="#with_grant_option" title="with_grant_option">
 </map>
 
 ````sql
 
     grant_def
-             ::= 'GRANT' system_privilege_list on_obj_clause? 'TO' grantee ( ',' grantee )* with_grant_option?
+             ::= 'GRANT' system_privilege_list? on_obj_clause? 'TO' grantee ( ',' grantee )* with_grant_option?
 
 ````
 
