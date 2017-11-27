@@ -9,8 +9,8 @@ The main components in directory `test` are:
 - the **eunit** test files:
     - generated and manually created eunit test cases, e.g. `alter.tst`.
 - the **source code** of:
-    - the test data generator: `sqlparse_generator.erl`,
-    - the test driver: `sqlparse_test.erl`.
+    - the test data generator: `sqlparse_generator`,
+    - the test driver: `sqlparse_test`.
 - the **Unix** and **Windows** scripts to:
     - generate test data. `gen_tests`,
     - generate test data and to run the tests: `gen_tests_and_run`.
