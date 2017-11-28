@@ -4,10 +4,11 @@ All files related to **common test** (and **coverage analysis** and **eunit**) c
 The main components in directory `test` are:
 
 - the **common test** suites for:
-    - performance testing, e.g. `performance_x...x_SUITE.erl`,
-    - reliability testing, e.g. `reliability_x...x_SUITE.erl`.
+    - performance testing, e.g. `generated/ct/performance_x...x_SUITE.erl`,
+    - reliability testing, e.g. `generated/ct/reliability_x...x_SUITE.erl`.
 - the **eunit** test files:
-    - generated and manually created eunit test cases, e.g. `alter.tst`.
+    - manually created eunit test cases, e.g. `alter.tst`.
+    - generated reliability testing, e.g. `generated/eunit/reliability_x...x.tst`.
 - the **source code** of:
     - the test data generator: `sqlparse_generator`,
     - the test driver: `sqlparse_test`.
