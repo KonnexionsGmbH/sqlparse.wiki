@@ -69,7 +69,8 @@ referenced by:
 -   [extra](#extra "extra")
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [function\_ref](#function_ref "function_ref")
--   [grantee](#grantee "grantee")
+-   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
+-   [grantee\_revokee](#grantee_revokee "grantee_revokee")
 -   [identified](#identified "identified")
 -   [index\_name](#index_name "index_name")
 -   [join\_ref](#join_ref "join_ref")
@@ -427,6 +428,7 @@ referenced by:
 -   [column](#column "column")
 -   [create\_index\_def](#create_index_def "create_index_def")
 -   [data\_type](#data_type "data_type")
+-   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
 -   [literal](#literal "literal")
 -   [table](#table "table")
 
@@ -918,16 +920,19 @@ referenced by:
 ![](diagram/grant_def.png)
 
 <map name="grant_def.map">
-<area shape="rect" coords="135,77,279,109" href="#system_privilege_list" title="system_privilege_list">
-<area shape="rect" coords="339,77,445,109" href="#on_obj_clause" title="on_obj_clause">
-<area shape="rect" coords="563,45,629,77" href="#grantee" title="grantee">
-<area shape="rect" coords="689,77,819,109" href="#with_grant_option" title="with_grant_option">
+<area shape="rect" coords="83,155,197,187" href="#object_privilege" title="object_privilege">
+<area shape="rect" coords="261,67,367,99" href="#on_obj_clause" title="on_obj_clause">
+<area shape="rect" coords="465,67,613,99" href="#grantee_identified_by" title="grantee_identified_by">
+<area shape="rect" coords="485,155,607,187" href="#grantee_revokee" title="grantee_revokee">
+<area shape="rect" coords="83,287,203,319" href="#system_privilege" title="system_privilege">
+<area shape="rect" coords="341,199,489,231" href="#grantee_identified_by" title="grantee_identified_by">
+<area shape="rect" coords="361,287,483,319" href="#grantee_revokee" title="grantee_revokee">
 </map>
 
 ````sql
 
     grant_def
-             ::= 'GRANT' system_privilege_list? on_obj_clause? 'TO' grantee ( ',' grantee )* with_grant_option?
+             ::= 'GRANT' ( ( 'All' 'PRIVILEGES' | object_privilege ( ',' object_privilege )* ) on_obj_clause 'TO' ( grantee_identified_by | grantee_revokee ( ',' grantee_revokee )* ) ( 'WITH' ( 'GRANT' | 'HIERARCHY' ) 'OPTION' )? | ( 'All' 'PRIVILEGES' | system_privilege ( ',' system_privilege )* ) 'TO' ( grantee_identified_by | grantee_revokee ( ',' grantee_revokee )* ) ( 'WITH' ( 'ADMIN' | 'DELEGATE' ) 'OPTION' )? )
 
 ````
 
@@ -943,16 +948,17 @@ referenced by:
 ![](diagram/revoke_def.png)
 
 <map name="revoke_def.map">
-<area shape="rect" coords="123,45,267,77" href="#system_privilege_list" title="system_privilege_list">
-<area shape="rect" coords="307,77,413,109" href="#on_obj_clause" title="on_obj_clause">
-<area shape="rect" coords="551,45,617,77" href="#grantee" title="grantee">
-<area shape="rect" coords="677,77,817,109" href="#with_revoke_option" title="with_revoke_option">
+<area shape="rect" coords="83,199,197,231" href="#object_privilege" title="object_privilege">
+<area shape="rect" coords="261,111,367,143" href="#on_obj_clause" title="on_obj_clause">
+<area shape="rect" coords="485,111,607,143" href="#grantee_revokee" title="grantee_revokee">
+<area shape="rect" coords="83,375,203,407" href="#system_privilege" title="system_privilege">
+<area shape="rect" coords="361,287,483,319" href="#grantee_revokee" title="grantee_revokee">
 </map>
 
 ````sql
 
     revoke_def
-             ::= 'REVOKE' system_privilege_list on_obj_clause? 'FROM' grantee ( ',' grantee )* with_revoke_option?
+             ::= 'REVOKE' ( ( 'All' 'PRIVILEGES' | object_privilege ( ',' object_privilege )* ) on_obj_clause 'FROM' grantee_revokee ( ',' grantee_revokee )* ( 'CASCADE' 'CONSTRAINTS' | 'FORCE' )? | ( 'All' 'PRIVILEGES' | system_privilege ( ',' system_privilege )* ) 'FROM' grantee_revokee ( ',' grantee_revokee )* )
 
 ````
 
@@ -963,19 +969,22 @@ referenced by:
 
 </p>
 
-## on\_obj\_clause: ##
+## object\_privilege: ##
 
-![](diagram/on_obj_clause.png)
-
-<map name="on_obj_clause.map">
-<area shape="rect" coords="375,1,423,33" href="#table" title="table">
-<area shape="rect" coords="227,121,281,153" href="#NAME" title="NAME">
-</map>
+![](diagram/object_privilege.png)
 
 ````sql
 
-    on_obj_clause
-             ::= 'ON' ( ( 'JAVA' ( 'SOURCE' | 'RESOURCE' ) )? table | 'DIRECTORY' NAME )
+    object_privilege
+             ::= 'ALL'
+               | 'ALTER'
+               | 'DELETE'
+               | 'EXECUTE'
+               | 'INDEX'
+               | 'INSERT'
+               | 'REFERENCES'
+               | 'SELECT'
+               | 'UPDATE'
 
 ````
 
@@ -987,19 +996,19 @@ referenced by:
 
 </p>
 
-## system\_privilege\_list: ##
+## on\_obj\_clause: ##
 
-![](diagram/system_privilege_list.png)
+![](diagram/on_obj_clause.png)
 
-<map name="system_privilege_list.map">
-<area shape="rect" coords="69,45,189,77" href="#system_privilege" title="system_privilege">
+<map name="on_obj_clause.map">
+<area shape="rect" coords="109,1,157,33" href="#table" title="table">
+<area shape="rect" coords="227,45,281,77" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
-    system_privilege_list
-             ::= system_privilege ( ',' system_privilege )*
-               | 'ALL' 'PRIVILEGES'?
+    on_obj_clause
+             ::= 'ON' ( table | 'DIRECTORY' NAME )
 
 ````
 
@@ -1016,39 +1025,18 @@ referenced by:
 ![](diagram/system_privilege.png)
 
 <map name="system_privilege.map">
-<area shape="rect" coords="49,221,103,253" href="#NAME" title="NAME">
-<area shape="rect" coords="143,253,197,285" href="#NAME" title="NAME">
-<area shape="rect" coords="237,285,291,317" href="#NAME" title="NAME">
-<area shape="rect" coords="331,317,385,349" href="#NAME" title="NAME">
+<area shape="rect" coords="49,549,103,581" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
     system_privilege
-             ::= 'SELECT'
-               | 'UPDATE'
-               | 'DELETE'
-               | 'INSERT'
-               | 'DROP'
-               | NAME ( NAME ( NAME NAME? )? )?
-
-````
-
-</p>
-referenced by:
-
--   [system\_privilege\_list](#system_privilege_list "system_privilege_list")
-
-</p>
-
-## with\_grant\_option: ##
-
-![](diagram/with_grant_option.png)
-
-````sql
-
-    with_grant_option
-             ::= 'WITH' ( 'GRANT' | 'NAME' | 'HIERARCHY' ) 'OPTION'
+             ::= 'ADMIN'
+               | 'ALL'
+               | ( 'ALTER' | 'CREATE' | 'DROP' ) 'ANY' ( 'INDEX' | 'MATERIALIZED'? 'VIEW' | 'TABLE' )
+               | 'CREATE' ( 'MATERIALIZED'? 'VIEW' | 'TABLE' )
+               | ( 'DELETE' | 'INSERT' | 'SELECT' | 'UPDATE' ) 'ANY' 'TABLE'
+               | NAME
 
 ````
 
@@ -1056,41 +1044,23 @@ referenced by:
 referenced by:
 
 -   [grant\_def](#grant_def "grant_def")
-
-</p>
-
-## with\_revoke\_option: ##
-
-![](diagram/with_revoke_option.png)
-
-````sql
-
-    with_revoke_option
-             ::= 'CASCADE' 'CONSTRAINTS'
-               | 'FORCE'
-
-````
-
-</p>
-referenced by:
-
 -   [revoke\_def](#revoke_def "revoke_def")
 
 </p>
 
-## grantee: ##
+## grantee\_revokee: ##
 
-![](diagram/grantee.png)
+![](diagram/grantee_revokee.png)
 
-<map name="grantee.map">
-<area shape="rect" coords="49,45,103,77" href="#NAME" title="NAME">
-<area shape="rect" coords="321,77,375,109" href="#NAME" title="NAME">
+<map name="grantee_revokee.map">
+<area shape="rect" coords="49,1,103,33" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
-    grantee  ::= 'PUBLIC'
-               | NAME ( 'IDENTIFIED' 'BY' NAME )?
+    grantee_revokee
+             ::= NAME
+               | 'PUBLIC'
 
 ````
 
@@ -1099,6 +1069,29 @@ referenced by:
 
 -   [grant\_def](#grant_def "grant_def")
 -   [revoke\_def](#revoke_def "revoke_def")
+
+</p>
+
+## grantee\_identified\_by: ##
+
+![](diagram/grantee_identified_by.png)
+
+<map name="grantee_identified_by.map">
+<area shape="rect" coords="29,1,83,33" href="#NAME" title="NAME">
+<area shape="rect" coords="281,1,345,33" href="#STRING" title="STRING">
+</map>
+
+````sql
+
+    grantee_identified_by
+             ::= NAME 'IDENTIFIED' 'BY' STRING
+
+````
+
+</p>
+referenced by:
+
+-   [grant\_def](#grant_def "grant_def")
 
 </p>
 
