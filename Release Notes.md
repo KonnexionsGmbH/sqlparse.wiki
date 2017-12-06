@@ -2,23 +2,11 @@
 
 # Release Notes
 
+----------
+
 ## Version 3.1.0
 
 Release Date: dd.mm.2017
-
-
-### New features
-
-- **geas (Guess Erlang Application Scattering):** integration of the [geas tool](https://github.com/crownedgrouse/geas "geas") for automatic detection the runnable official Erlang release window.
-- **Script files:** all script files are now for both **Unix** and **Windows** available.
-
-### Modified features
-
-##### Test Data Generator:
-- the scripts and the program code have been moved to the `test` **directory**,
-- for performance reasons, the disk-based **term storage** `dets`has been replaced by the built-in term storage `ets`,
-- the **performance** of the test data generation can now be further improved by increasing the size of the heap memory in the generator scripts `gen_tests`, `gen_tests_and_run`and `stress_test`,
-- the **scope** of test data generation can now be determined using environment variables..
 
 ### Grammar changes
 
@@ -134,6 +122,47 @@ New: drop_index_def -> DROP INDEX            FROM table : {'drop index', {},   '
 
 Old: drop_index_def -> DROP INDEX            FROM table : {'drop index', {},   '$4'}.
      drop_index_def -> DROP INDEX index_name FROM table : {'drop index', '$3', '$5'}.
+```
+
+- **drop_index_def**
+
+```
+New: fun_arg -> '(' fun_arg ')'               : '$2'.
+     fun_arg -> function_ref                  : '$1'.
+     fun_arg -> column_ref                    : '$1'.
+     fun_arg -> fun_arg '+' fun_arg           : {'+',  '$1','$3'}.
+     fun_arg -> fun_arg '-' fun_arg           : {'-',  '$1','$3'}.
+     fun_arg -> fun_arg '*' fun_arg           : {'*',  '$1','$3'}.
+     fun_arg -> fun_arg '/' fun_arg           : {'/',  '$1','$3'}.
+     fun_arg -> fun_arg 'div' fun_arg         : {'div','$1','$3'}.
+     fun_arg -> fun_arg '||' fun_arg          : {'||', '$1','$3'}.
+     fun_arg -> unary_add_or_subtract fun_arg : {'$1', '$2'}.
+     fun_arg -> NULLX                         : <<"NULL">>.
+     fun_arg -> atom                          : '$1'.
+     fun_arg -> subquery                      : '$1'.
+     fun_arg -> fun_arg    NAME               : {as, '$1', unwrap_bin('$2')}.
+     fun_arg -> fun_arg AS NAME               : {as, '$1', unwrap_bin('$3')}.
+     fun_arg -> fun_arg '='        fun_arg    : {'=',          '$1', '$3'}.
+     fun_arg -> fun_arg COMPARISON fun_arg    : {unwrap('$2'), '$1', '$3'}.
+     fun_arg -> case_when_exp                 : '$1'.
+
+Old: fun_arg -> '(' fun_arg ')'               : '$2'.
+     fun_arg -> function_ref                  : '$1'.
+     fun_arg -> column_ref                    : '$1'.
+     fun_arg -> fun_arg '+' fun_arg           : {'+',  '$1','$3'}.
+     fun_arg -> fun_arg '-' fun_arg           : {'-',  '$1','$3'}.
+     fun_arg -> fun_arg '*' fun_arg           : {'*',  '$1','$3'}.
+     fun_arg -> fun_arg '/' fun_arg           : {'/',  '$1','$3'}.
+     fun_arg -> fun_arg 'div' fun_arg         : {'div','$1','$3'}.
+     fun_arg -> fun_arg '||' fun_arg          : {'||', '$1','$3'}.
+     fun_arg -> unary_add_or_subtract fun_arg : {'$1', '$2'}.
+     fun_arg -> NULLX                         : <<"NULL">>.
+     fun_arg -> atom                          : '$1'.
+     fun_arg -> subquery                      : '$1'.
+     fun_arg -> fun_arg    NAME               : {as, '$1', unwrap_bin('$2')}.
+     fun_arg -> fun_arg AS NAME               : {as, '$1', unwrap_bin('$3')}.
+     fun_arg -> fun_arg '='        fun_arg    : {'=',          '$1', '$3'}.
+     fun_arg -> fun_arg COMPARISON fun_arg    : {unwrap('$2'), '$1', '$3'}.
 ```
 
 - **grant_def**
@@ -549,10 +578,14 @@ Old: with_revoke_option -> CASCADE CONSTRAINTS
      with_revoke_option -> FORCE
 ```
 
+----------
+
 ### New features
 
 - **geas (Guess Erlang Application Scattering):** integration of the [geas tool](https://github.com/crownedgrouse/geas "geas") for automatic detection the runnable official Erlang release window.
 - **Script files:** all script files are now for both **Unix** and **Windows** available.
+
+----------
 
 ### Modified features
 
@@ -561,6 +594,8 @@ Old: with_revoke_option -> CASCADE CONSTRAINTS
 - for performance reasons, the disk-based **term storage** `dets`has been replaced by the built-in term storage `ets`,
 - the **performance** of the test data generation can now be further improved by increasing the size of the heap memory in the generator scripts `gen_tests`, `gen_tests_and_run`and `stress_test`,
 - the **scope** of test data generation can now be determined using environment variables..
+
+----------
 
 ## Version 3.0.0
 
@@ -810,12 +845,16 @@ New: schema -> CREATE SCHEMA AUTHORIZATION NAME opt_schema_element_list         
 Old: schema -> CREATE SCHEMA AUTHORIZATION user opt_schema_element_list                              : {'create schema authorization', '$4', '$5'}.
 ```
 
+----------
+
 ### New features
 
 - **BNFC (BNF Converter):** grammar in LBNF (Labelled BNF grammar) format to enable the [BNFC tools](http://bnfc.digitalgrammars.com "BNFC")
 - **Generating test data:** module and scripts to generate test data covering the whole grammar definition for common test and eunit test
 - **Railroad diagrams:** grammar definition in EBNF format to create railroad diagrams with the online application [Railroad Diagram Generator](http://bottlecaps.de/rr/ui "Railroad Diagram Generator")
 - **Wiki documentation:** extending the documentation via GitHub Wiki
+
+----------
 
 ### Modified features
 
@@ -824,3 +863,5 @@ Old: schema -> CREATE SCHEMA AUTHORIZATION user opt_schema_element_list         
 - **Grammar cleanup:** removing dead grammar rules and reduce/reduce conflicts
 - **JSONPath:** embedding JSONPath expressions in SQL grammar rules between two vertical bars
 - **Test driver:** adding common test support and refactoring the eunit support
+
+----------
