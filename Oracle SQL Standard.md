@@ -1,6 +1,4 @@
-# sqlparse - LALR grammar based SQL Parser
-
-### Worth mentioning deviations from the Oracle SQL Standard (Version 12c):
+#### Worth mentioning deviations from the Oracle SQL Standard (Version 12c):
 
 ----------
 
