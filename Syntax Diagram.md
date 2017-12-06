@@ -41,13 +41,30 @@ referenced by:
 
 </p>
 
+## DBLINK: ##
+
+![](diagram/DBLINK.png)
+
+````sql
+
+    DBLINK   ::= '"@' [A-Za-z0-9_\$#.@]+ '"'
+
+````
+
+</p>
+referenced by:
+
+-   [table\_dblink](#table_dblink "table_dblink")
+
+</p>
+
 ## NAME: ##
 
 ![](diagram/NAME.png)
 
 ````sql
 
-    NAME     ::= [A-Za-z] [A-Za-z0-9_@\$~]*
+    NAME     ::= [A-Za-z] [A-Za-z0-9_\$#@~]*
 
 ````
 
@@ -75,7 +92,6 @@ referenced by:
 -   [index\_name](#index_name "index_name")
 -   [join\_ref](#join_ref "join_ref")
 -   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
--   [query\_spec](#query_spec "query_spec")
 -   [quota](#quota "quota")
 -   [role\_list](#role_list "role_list")
 -   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
@@ -83,7 +99,8 @@ referenced by:
 -   [select\_field](#select_field "select_field")
 -   [system\_privilege](#system_privilege "system_privilege")
 -   [table](#table "table")
--   [table\_name](#table_name "table_name")
+-   [table\_alias](#table_alias "table_alias")
+-   [table\_dblink](#table_dblink "table_dblink")
 -   [table\_ref](#table_ref "table_ref")
 -   [target](#target "target")
 -   [tbl\_type](#tbl_type "tbl_type")
@@ -126,15 +143,15 @@ referenced by:
 ![](diagram/procedure_call.png)
 
 <map name="procedure_call.map">
-<area shape="rect" coords="313,17,403,49" href="#function_ref" title="function_ref">
-<area shape="rect" coords="293,61,353,93" href="#sql_list" title="sql_list">
+<area shape="rect" coords="171,17,261,49" href="#function_ref" title="function_ref">
+<area shape="rect" coords="151,61,211,93" href="#sql_list" title="sql_list">
 <area shape="rect" coords="123,105,213,137" href="#function_ref" title="function_ref">
 </map>
 
 ````sql
 
     procedure_call
-             ::= 'DECLARE'? 'BEGIN' ( ( function_ref ';' )+ | sql_list ) 'END'
+             ::= 'BEGIN' ( ( function_ref ';' )+ | sql_list ) 'END'
                | 'CALL' function_ref
 
 ````
@@ -173,21 +190,17 @@ referenced by:
 ![](diagram/schema_element.png)
 
 <map name="schema_element.map">
-<area shape="rect" coords="49,1,163,33" href="#create_role_def" title="create_role_def">
-<area shape="rect" coords="49,45,169,77" href="#create_table_def" title="create_table_def">
-<area shape="rect" coords="49,89,171,121" href="#create_index_def" title="create_index_def">
-<area shape="rect" coords="49,133,167,165" href="#create_user_def" title="create_user_def">
-<area shape="rect" coords="49,177,123,209" href="#view_def" title="view_def">
+<area shape="rect" coords="49,1,169,33" href="#create_table_def" title="create_table_def">
+<area shape="rect" coords="49,45,123,77" href="#view_def" title="view_def">
+<area shape="rect" coords="49,89,127,121" href="#grant_def" title="grant_def">
 </map>
 
 ````sql
 
     schema_element
-             ::= create_role_def
-               | create_table_def
-               | create_index_def
-               | create_user_def
+             ::= create_table_def
                | view_def
+               | grant_def
 
 ````
 
@@ -217,7 +230,6 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
--   [schema\_element](#schema_element "schema_element")
 
 </p>
 
@@ -268,7 +280,6 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
--   [schema\_element](#schema_element "schema_element")
 
 </p>
 
@@ -322,14 +333,15 @@ referenced by:
 ![](diagram/drop_index_def.png)
 
 <map name="drop_index_def.map">
-<area shape="rect" coords="209,33,301,65" href="#index_name" title="index_name">
-<area shape="rect" coords="419,1,467,33" href="#table" title="table">
+<area shape="rect" coords="229,33,321,65" href="#index_name" title="index_name">
+<area shape="rect" coords="439,1,487,33" href="#table" title="table">
+<area shape="rect" coords="209,77,301,109" href="#index_name" title="index_name">
 </map>
 
 ````sql
 
     drop_index_def
-             ::= 'DROP' 'INDEX' index_name? 'FROM' table
+             ::= 'DROP' 'INDEX' ( index_name? 'FROM' table | index_name )
 
 ````
 
@@ -369,18 +381,18 @@ referenced by:
 ![](diagram/create_index_def.png)
 
 <map name="create_index_def.map">
-<area shape="rect" coords="369,77,461,109" href="#index_name" title="index_name">
-<area shape="rect" coords="561,45,609,77" href="#table" title="table">
-<area shape="rect" coords="715,45,769,77" href="#NAME" title="NAME">
-<area shape="rect" coords="809,77,861,109" href="#JSON" title="JSON">
-<area shape="rect" coords="619,295,683,327" href="#STRING" title="STRING">
-<area shape="rect" coords="877,295,941,327" href="#STRING" title="STRING">
+<area shape="rect" coords="371,33,463,65" href="#index_name" title="index_name">
+<area shape="rect" coords="563,1,645,33" href="#table_alias" title="table_alias">
+<area shape="rect" coords="109,275,163,307" href="#NAME" title="NAME">
+<area shape="rect" coords="203,307,255,339" href="#JSON" title="JSON">
+<area shape="rect" coords="527,307,591,339" href="#STRING" title="STRING">
+<area shape="rect" coords="785,307,849,339" href="#STRING" title="STRING">
 </map>
 
 ````sql
 
     create_index_def
-             ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' index_name? 'ON' table ( '(' NAME JSON? ( ',' NAME JSON? )* ')' )? ( 'NORM_WITH' STRING )? ( 'FILTER_WITH' STRING )?
+             ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' index_name? 'ON' table_alias ( '(' NAME JSON? ( ',' NAME JSON? )* ')' )? ( 'NORM_WITH' STRING )? ( 'FILTER_WITH' STRING )?
 
 ````
 
@@ -388,7 +400,6 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
--   [schema\_element](#schema_element "schema_element")
 
 </p>
 
@@ -431,6 +442,7 @@ referenced by:
 -   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
 -   [literal](#literal "literal")
 -   [table](#table "table")
+-   [table\_alias](#table_alias "table_alias")
 
 </p>
 
@@ -895,15 +907,14 @@ referenced by:
 ![](diagram/view_def.png)
 
 <map name="view_def.map">
-<area shape="rect" coords="217,1,265,33" href="#table" title="table">
-<area shape="rect" coords="351,33,483,65" href="#column_commalist" title="column_commalist">
-<area shape="rect" coords="107,77,195,109" href="#query_spec" title="query_spec">
+<area shape="rect" coords="197,1,245,33" href="#table" title="table">
+<area shape="rect" coords="331,33,463,65" href="#column_commalist" title="column_commalist">
+<area shape="rect" coords="607,1,695,33" href="#query_spec" title="query_spec">
 </map>
 
 ````sql
 
-    view_def ::= 'CREATE' 'VIEW' table ( '(' column_commalist ')' )?
-               | 'AS' query_spec ( 'WITH' 'CHECK' 'OPTION' )?
+    view_def ::= 'CREATE' 'VIEW' table ( '(' column_commalist ')' )? 'AS' query_spec ( 'WITH' 'CHECK' 'OPTION' )?
 
 ````
 
@@ -940,6 +951,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [schema\_element](#schema_element "schema_element")
 
 </p>
 
@@ -1100,15 +1112,14 @@ referenced by:
 ![](diagram/cursor_def.png)
 
 <map name="cursor_def.map">
-<area shape="rect" coords="131,1,189,33" href="#cursor" title="cursor">
-<area shape="rect" coords="373,1,455,33" href="#query_exp" title="query_exp">
-<area shape="rect" coords="495,33,613,65" href="#order_by_clause" title="order_by_clause">
+<area shape="rect" coords="125,1,183,33" href="#cursor" title="cursor">
+<area shape="rect" coords="257,1,339,33" href="#query_exp" title="query_exp">
 </map>
 
 ````sql
 
     cursor_def
-             ::= 'DECLARE' cursor 'CURSOR' 'FOR' query_exp order_by_clause?
+             ::= 'CURSOR' cursor 'IS' query_exp
 
 ````
 
@@ -1137,7 +1148,6 @@ referenced by:
 </p>
 referenced by:
 
--   [cursor\_def](#cursor_def "cursor_def")
 -   [table\_exp](#table_exp "table_exp")
 
 </p>
@@ -1232,42 +1242,18 @@ referenced by:
 
 </p>
 
-## table\_name: ##
-
-![](diagram/table_name.png)
-
-<map name="table_name.map">
-<area shape="rect" coords="29,1,83,33" href="#NAME" title="NAME">
-<area shape="rect" coords="167,33,221,65" href="#NAME" title="NAME">
-<area shape="rect" coords="305,65,359,97" href="#NAME" title="NAME">
-</map>
-
-````sql
-
-    table_name
-             ::= NAME ( '.' NAME ( '.' NAME )? )?
-
-````
-
-</p>
-referenced by:
-
--   [truncate\_table](#truncate_table "truncate_table")
-
-</p>
-
 ## truncate\_table: ##
 
 ![](diagram/truncate_table.png)
 
 <map name="truncate_table.map">
-<area shape="rect" coords="221,1,311,33" href="#table_name" title="table_name">
+<area shape="rect" coords="221,1,269,33" href="#table" title="table">
 </map>
 
 ````sql
 
     truncate_table
-             ::= 'TRUNCATE' 'TABLE' table_name ( ( 'PRESERVE' | 'PURGE' ) 'MATERIALIZED' 'VIEW' 'LOG' )? ( ( 'DROP' | 'REUSE' ) 'STORAGE' )?
+             ::= 'TRUNCATE' 'TABLE' table ( ( 'PRESERVE' | 'PURGE' ) 'MATERIALIZED' 'VIEW' 'LOG' )? ( ( 'DROP' | 'REUSE' ) 'STORAGE' )?
 
 ````
 
@@ -1323,15 +1309,15 @@ referenced by:
 ![](diagram/delete_statement_positioned.png)
 
 <map name="delete_statement_positioned.map">
-<area shape="rect" coords="197,1,245,33" href="#table" title="table">
-<area shape="rect" coords="513,1,571,33" href="#cursor" title="cursor">
-<area shape="rect" coords="611,33,683,65" href="#returning" title="returning">
+<area shape="rect" coords="197,1,287,33" href="#table_dblink" title="table_dblink">
+<area shape="rect" coords="555,1,613,33" href="#cursor" title="cursor">
+<area shape="rect" coords="653,33,725,65" href="#returning" title="returning">
 </map>
 
 ````sql
 
     delete_statement_positioned
-             ::= 'DELETE' 'FROM' table 'WHERE' 'CURRENT' 'OF' cursor returning?
+             ::= 'DELETE' 'FROM' table_dblink 'WHERE' 'CURRENT' 'OF' cursor returning?
 
 ````
 
@@ -1347,15 +1333,15 @@ referenced by:
 ![](diagram/delete_statement_searched.png)
 
 <map name="delete_statement_searched.map">
-<area shape="rect" coords="197,1,245,33" href="#table" title="table">
-<area shape="rect" coords="285,33,387,65" href="#where_clause" title="where_clause">
-<area shape="rect" coords="447,33,519,65" href="#returning" title="returning">
+<area shape="rect" coords="197,1,287,33" href="#table_dblink" title="table_dblink">
+<area shape="rect" coords="327,33,429,65" href="#where_clause" title="where_clause">
+<area shape="rect" coords="489,33,561,65" href="#returning" title="returning">
 </map>
 
 ````sql
 
     delete_statement_searched
-             ::= 'DELETE' 'FROM' table where_clause? returning?
+             ::= 'DELETE' 'FROM' table_dblink where_clause? returning?
 
 ````
 
@@ -1394,7 +1380,7 @@ referenced by:
 ![](diagram/insert_statement.png)
 
 <map name="insert_statement.map">
-<area shape="rect" coords="195,1,243,33" href="#table" title="table">
+<area shape="rect" coords="195,1,313,33" href="#table_table_alias" title="table_table_alias">
 <area shape="rect" coords="109,143,241,175" href="#column_commalist" title="column_commalist">
 <area shape="rect" coords="505,111,639,143" href="#scalar_opt_as_exp" title="scalar_opt_as_exp">
 <area shape="rect" coords="347,155,435,187" href="#query_spec" title="query_spec">
@@ -1404,7 +1390,7 @@ referenced by:
 ````sql
 
     insert_statement
-             ::= 'INSERT' 'INTO' table ( ( '(' column_commalist ')' )? ( 'VALUES' '(' scalar_opt_as_exp ( ',' scalar_opt_as_exp )* ')' | query_spec ) returning? )?
+             ::= 'INSERT' 'INTO' table_table_alias ( ( '(' column_commalist ')' )? ( 'VALUES' '(' scalar_opt_as_exp ( ',' scalar_opt_as_exp )* ')' | query_spec ) returning? )?
 
 ````
 
@@ -1482,16 +1468,16 @@ referenced by:
 ![](diagram/update_statement_positioned.png)
 
 <map name="update_statement_positioned.map">
-<area shape="rect" coords="123,1,171,33" href="#table" title="table">
-<area shape="rect" coords="255,1,413,33" href="#assignment_commalist" title="assignment_commalist">
-<area shape="rect" coords="681,1,739,33" href="#cursor" title="cursor">
-<area shape="rect" coords="779,33,851,65" href="#returning" title="returning">
+<area shape="rect" coords="123,1,213,33" href="#table_dblink" title="table_dblink">
+<area shape="rect" coords="297,1,455,33" href="#assignment_commalist" title="assignment_commalist">
+<area shape="rect" coords="723,1,781,33" href="#cursor" title="cursor">
+<area shape="rect" coords="821,33,893,65" href="#returning" title="returning">
 </map>
 
 ````sql
 
     update_statement_positioned
-             ::= 'UPDATE' table 'SET' assignment_commalist 'WHERE' 'CURRENT' 'OF' cursor returning?
+             ::= 'UPDATE' table_dblink 'SET' assignment_commalist 'WHERE' 'CURRENT' 'OF' cursor returning?
 
 ````
 
@@ -1553,16 +1539,16 @@ referenced by:
 ![](diagram/update_statement_searched.png)
 
 <map name="update_statement_searched.map">
-<area shape="rect" coords="123,1,171,33" href="#table" title="table">
-<area shape="rect" coords="255,1,413,33" href="#assignment_commalist" title="assignment_commalist">
-<area shape="rect" coords="453,33,555,65" href="#where_clause" title="where_clause">
-<area shape="rect" coords="615,33,687,65" href="#returning" title="returning">
+<area shape="rect" coords="123,1,213,33" href="#table_dblink" title="table_dblink">
+<area shape="rect" coords="297,1,455,33" href="#assignment_commalist" title="assignment_commalist">
+<area shape="rect" coords="495,33,597,65" href="#where_clause" title="where_clause">
+<area shape="rect" coords="657,33,729,65" href="#returning" title="returning">
 </map>
 
 ````sql
 
     update_statement_searched
-             ::= 'UPDATE' table 'SET' assignment_commalist where_clause? returning?
+             ::= 'UPDATE' table_dblink 'SET' assignment_commalist where_clause? returning?
 
 ````
 
@@ -1705,14 +1691,13 @@ referenced by:
 <area shape="rect" coords="139,33,187,65" href="#HINT" title="HINT">
 <area shape="rect" coords="373,1,445,33" href="#selection" title="selection">
 <area shape="rect" coords="559,33,685,65" href="#target_commalist" title="target_commalist">
-<area shape="rect" coords="781,65,835,97" href="#NAME" title="NAME">
-<area shape="rect" coords="791,143,869,175" href="#table_exp" title="table_exp">
+<area shape="rect" coords="725,1,803,33" href="#table_exp" title="table_exp">
 </map>
 
 ````sql
 
     query_spec
-             ::= 'SELECT' HINT? ( 'ALL' | 'DISTINCT' )? selection ( 'INTO' target_commalist ( 'IN' NAME )? )? table_exp
+             ::= 'SELECT' HINT? ( 'ALL' | 'DISTINCT' )? selection ( 'INTO' target_commalist )? table_exp
 
 ````
 
@@ -2107,7 +2092,7 @@ referenced by:
 ![](diagram/table_ref.png)
 
 <map name="table_ref.map">
-<area shape="rect" coords="49,1,97,33" href="#table" title="table">
+<area shape="rect" coords="49,1,139,33" href="#table_dblink" title="table_dblink">
 <area shape="rect" coords="49,45,139,77" href="#query_term" title="query_term">
 <area shape="rect" coords="179,77,233,109" href="#NAME" title="NAME">
 </map>
@@ -2115,7 +2100,7 @@ referenced by:
 ````sql
 
     table_ref
-             ::= table
+             ::= table_dblink
                | query_term NAME?
 
 ````
@@ -2133,14 +2118,14 @@ referenced by:
 ![](diagram/join_ref.png)
 
 <map name="join_ref.map">
-<area shape="rect" coords="49,1,97,33" href="#table" title="table">
+<area shape="rect" coords="49,1,139,33" href="#table_dblink" title="table_dblink">
 <area shape="rect" coords="49,45,139,77" href="#query_term" title="query_term">
 <area shape="rect" coords="179,77,233,109" href="#NAME" title="NAME">
 </map>
 
 ````sql
 
-    join_ref ::= table
+    join_ref ::= table_dblink
                | query_term NAME?
 
 ````
@@ -2824,16 +2809,16 @@ referenced by:
 ![](diagram/table.png)
 
 <map name="table.map">
-<area shape="rect" coords="69,1,123,33" href="#NAME" title="NAME">
-<area shape="rect" coords="207,33,261,65" href="#NAME" title="NAME">
-<area shape="rect" coords="69,77,151,109" href="#parameter" title="parameter">
-<area shape="rect" coords="341,33,395,65" href="#NAME" title="NAME">
+<area shape="rect" coords="49,1,103,33" href="#NAME" title="NAME">
+<area shape="rect" coords="187,33,241,65" href="#NAME" title="NAME">
+<area shape="rect" coords="49,77,131,109" href="#parameter" title="parameter">
 <area shape="rect" coords="49,121,113,153" href="#STRING" title="STRING">
 </map>
 
 ````sql
 
-    table    ::= ( NAME ( '.' NAME )? | parameter ) NAME?
+    table    ::= NAME ( '.' NAME )?
+               | parameter
                | STRING
 
 ````
@@ -2842,20 +2827,76 @@ referenced by:
 referenced by:
 
 -   [column\_def\_opt](#column_def_opt "column_def_opt")
--   [create\_index\_def](#create_index_def "create_index_def")
 -   [create\_table\_def](#create_table_def "create_table_def")
--   [delete\_statement\_positioned](#delete_statement_positioned "delete_statement_positioned")
--   [delete\_statement\_searched](#delete_statement_searched "delete_statement_searched")
 -   [drop\_index\_def](#drop_index_def "drop_index_def")
 -   [drop\_table\_def](#drop_table_def "drop_table_def")
--   [insert\_statement](#insert_statement "insert_statement")
--   [join\_ref](#join_ref "join_ref")
 -   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
+-   [table\_alias](#table_alias "table_alias")
 -   [table\_constraint\_def](#table_constraint_def "table_constraint_def")
+-   [truncate\_table](#truncate_table "truncate_table")
+-   [view\_def](#view_def "view_def")
+
+</p>
+
+## table\_alias: ##
+
+![](diagram/table_alias.png)
+
+<map name="table_alias.map">
+<area shape="rect" coords="69,1,123,33" href="#NAME" title="NAME">
+<area shape="rect" coords="207,33,261,65" href="#NAME" title="NAME">
+<area shape="rect" coords="69,77,151,109" href="#parameter" title="parameter">
+<area shape="rect" coords="69,121,133,153" href="#STRING" title="STRING">
+<area shape="rect" coords="321,1,375,33" href="#NAME" title="NAME">
+<area shape="rect" coords="49,165,97,197" href="#table" title="table">
+</map>
+
+````sql
+
+    table_alias
+             ::= ( NAME ( '.' NAME )? | parameter | STRING ) NAME
+               | table
+
+````
+
+</p>
+referenced by:
+
+-   [create\_index\_def](#create_index_def "create_index_def")
+-   [table\_dblink](#table_dblink "table_dblink")
+
+</p>
+
+## table\_dblink: ##
+
+![](diagram/table_dblink.png)
+
+<map name="table_dblink.map">
+<area shape="rect" coords="69,1,123,33" href="#NAME" title="NAME">
+<area shape="rect" coords="207,33,261,65" href="#NAME" title="NAME">
+<area shape="rect" coords="69,77,151,109" href="#parameter" title="parameter">
+<area shape="rect" coords="321,1,385,33" href="#DBLINK" title="DBLINK">
+<area shape="rect" coords="425,33,479,65" href="#NAME" title="NAME">
+<area shape="rect" coords="49,121,131,153" href="#table_alias" title="table_alias">
+</map>
+
+````sql
+
+    table_dblink
+             ::= ( NAME ( '.' NAME )? | parameter ) DBLINK NAME?
+               | table_alias
+
+````
+
+</p>
+referenced by:
+
+-   [delete\_statement\_positioned](#delete_statement_positioned "delete_statement_positioned")
+-   [delete\_statement\_searched](#delete_statement_searched "delete_statement_searched")
+-   [join\_ref](#join_ref "join_ref")
 -   [table\_ref](#table_ref "table_ref")
 -   [update\_statement\_positioned](#update_statement_positioned "update_statement_positioned")
 -   [update\_statement\_searched](#update_statement_searched "update_statement_searched")
--   [view\_def](#view_def "view_def")
 
 </p>
 
@@ -3010,6 +3051,8 @@ referenced by:
 
 -   [parameter\_ref](#parameter_ref "parameter_ref")
 -   [table](#table "table")
+-   [table\_alias](#table_alias "table_alias")
+-   [table\_dblink](#table_dblink "table_dblink")
 
 </p>
 

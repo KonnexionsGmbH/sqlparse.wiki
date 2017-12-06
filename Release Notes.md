@@ -22,6 +22,120 @@ Release Date: dd.mm.2017
 
 ### Grammar changes
 
+- **create_index_def**
+
+```
+New: create_index_def -> CREATE                   INDEX            ON table_alias                                                         : {'create index', {},   {},   '$4', [],   {},   {}}.
+     create_index_def -> CREATE                   INDEX            ON table_alias                                     create_index_filter : {'create index', {},   {},   '$4', [],   {},   '$5'}.
+     create_index_def -> CREATE                   INDEX            ON table_alias                   create_index_norm                     : {'create index', {},   {},   '$4', [],   '$5', {}}.
+     create_index_def -> CREATE                   INDEX            ON table_alias                   create_index_norm create_index_filter : {'create index', {},   {},   '$4', [],   '$5', '$6'}.
+     create_index_def -> CREATE                   INDEX            ON table_alias create_index_spec                                       : {'create index', {},   {},   '$4', '$5', {},   {}}.
+     create_index_def -> CREATE                   INDEX            ON table_alias create_index_spec                   create_index_filter : {'create index', {},   {},   '$4', '$5', {},   '$6'}.
+     create_index_def -> CREATE                   INDEX            ON table_alias create_index_spec create_index_norm                     : {'create index', {},   {},   '$4', '$5', '$6', {}}.
+     create_index_def -> CREATE                   INDEX            ON table_alias create_index_spec create_index_norm create_index_filter : {'create index', {},   {},   '$4', '$5', '$6', '$7'}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias                                                         : {'create index', {},   '$3', '$5', [],   {},   {}}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias                                     create_index_filter : {'create index', {},   '$3', '$5', [],   {},   '$6'}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias                   create_index_norm                     : {'create index', {},   '$3', '$5', [],   '$6', {}}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias                   create_index_norm create_index_filter : {'create index', {},   '$3', '$5', [],   '$6', '$7'}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias create_index_spec                                       : {'create index', {},   '$3', '$5', '$6', {},   {}}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias create_index_spec                   create_index_filter : {'create index', {},   '$3', '$5', '$6', {},   '$7'}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias create_index_spec create_index_norm create_index_filter : {'create index', {},   '$3', '$5', '$6', '$7', '$8'}.
+     create_index_def -> CREATE                   INDEX index_name ON table_alias create_index_spec create_index_norm                     : {'create index', {},   '$3', '$5', '$6', '$7', {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias                                                         : {'create index', '$2', {},   '$5', [],   {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias                                     create_index_filter : {'create index', '$2', {},   '$5', [],   {},   '$6'}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias                   create_index_norm                     : {'create index', '$2', {},   '$5', [],   '$6', {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias                   create_index_norm create_index_filter : {'create index', '$2', {},   '$5', [],   '$6', '$7'}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias create_index_spec                                       : {'create index', '$2', {},   '$5', '$6', {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias create_index_spec                   create_index_filter : {'create index', '$2', {},   '$5', '$6', {},   '$7'}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias create_index_spec create_index_norm                     : {'create index', '$2', {},   '$5', '$6', '$7', {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table_alias create_index_spec create_index_norm create_index_filter : {'create index', '$2', {},   '$5', '$6', '$7', '$8'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias                                                         : {'create index', '$2', '$4', '$6', [],   {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias                                     create_index_filter : {'create index', '$2', '$4', '$6', [],   {},   '$7'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias                   create_index_norm                     : {'create index', '$2', '$4', '$6', [],   '$7', {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias                   create_index_norm create_index_filter : {'create index', '$2', '$4', '$6', [],   '$7', '$8'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias create_index_spec                                       : {'create index', '$2', '$4', '$6', '$7', {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias create_index_spec                   create_index_filter : {'create index', '$2', '$4', '$6', '$7', {},   '$8'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias create_index_spec create_index_norm                     : {'create index', '$2', '$4', '$6', '$7', '$8', {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table_alias create_index_spec create_index_norm create_index_filter : {'create index', '$2', '$4', '$6', '$7', '$8', '$9'}.
+
+Old: create_index_def -> CREATE                   INDEX            ON table                                                         : {'create index', {},   {},   '$4', [],   {},   {}}.
+     create_index_def -> CREATE                   INDEX            ON table                                     create_index_filter : {'create index', {},   {},   '$4', [],   {},   '$5'}.
+     create_index_def -> CREATE                   INDEX            ON table                   create_index_norm                     : {'create index', {},   {},   '$4', [],   '$5', {}}.
+     create_index_def -> CREATE                   INDEX            ON table                   create_index_norm create_index_filter : {'create index', {},   {},   '$4', [],   '$5', '$6'}.
+     create_index_def -> CREATE                   INDEX            ON table create_index_spec                                       : {'create index', {},   {},   '$4', '$5', {},   {}}.
+     create_index_def -> CREATE                   INDEX            ON table create_index_spec                   create_index_filter : {'create index', {},   {},   '$4', '$5', {},   '$6'}.
+     create_index_def -> CREATE                   INDEX            ON table create_index_spec create_index_norm                     : {'create index', {},   {},   '$4', '$5', '$6', {}}.
+     create_index_def -> CREATE                   INDEX            ON table create_index_spec create_index_norm create_index_filter : {'create index', {},   {},   '$4', '$5', '$6', '$7'}.
+     create_index_def -> CREATE                   INDEX index_name ON table                                                         : {'create index', {},   '$3', '$5', [],   {},   {}}.
+     create_index_def -> CREATE                   INDEX index_name ON table                                     create_index_filter : {'create index', {},   '$3', '$5', [],   {},   '$6'}.
+     create_index_def -> CREATE                   INDEX index_name ON table                   create_index_norm                     : {'create index', {},   '$3', '$5', [],   '$6', {}}.
+     create_index_def -> CREATE                   INDEX index_name ON table                   create_index_norm create_index_filter : {'create index', {},   '$3', '$5', [],   '$6', '$7'}.
+     create_index_def -> CREATE                   INDEX index_name ON table create_index_spec                                       : {'create index', {},   '$3', '$5', '$6', {},   {}}.
+     create_index_def -> CREATE                   INDEX index_name ON table create_index_spec                   create_index_filter : {'create index', {},   '$3', '$5', '$6', {},   '$7'}.
+     create_index_def -> CREATE                   INDEX index_name ON table create_index_spec create_index_norm create_index_filter : {'create index', {},   '$3', '$5', '$6', '$7', '$8'}.
+     create_index_def -> CREATE                   INDEX index_name ON table create_index_spec create_index_norm                     : {'create index', {},   '$3', '$5', '$6', '$7', {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table                                                         : {'create index', '$2', {},   '$5', [],   {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table                                     create_index_filter : {'create index', '$2', {},   '$5', [],   {},   '$6'}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table                   create_index_norm                     : {'create index', '$2', {},   '$5', [],   '$6', {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table                   create_index_norm create_index_filter : {'create index', '$2', {},   '$5', [],   '$6', '$7'}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table create_index_spec                                       : {'create index', '$2', {},   '$5', '$6', {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table create_index_spec                   create_index_filter : {'create index', '$2', {},   '$5', '$6', {},   '$7'}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table create_index_spec create_index_norm                     : {'create index', '$2', {},   '$5', '$6', '$7', {}}.
+     create_index_def -> CREATE create_index_opts INDEX            ON table create_index_spec create_index_norm create_index_filter : {'create index', '$2', {},   '$5', '$6', '$7', '$8'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table                                                         : {'create index', '$2', '$4', '$6', [],   {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table                                     create_index_filter : {'create index', '$2', '$4', '$6', [],   {},   '$7'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table                   create_index_norm                     : {'create index', '$2', '$4', '$6', [],   '$7', {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table                   create_index_norm create_index_filter : {'create index', '$2', '$4', '$6', [],   '$7', '$8'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table create_index_spec                                       : {'create index', '$2', '$4', '$6', '$7', {},   {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table create_index_spec                   create_index_filter : {'create index', '$2', '$4', '$6', '$7', {},   '$8'}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table create_index_spec create_index_norm                     : {'create index', '$2', '$4', '$6', '$7', '$8', {}}.
+     create_index_def -> CREATE create_index_opts INDEX index_name ON table create_index_spec create_index_norm create_index_filter : {'create index', '$2', '$4', '$6', '$7', '$8', '$9'}.
+```
+
+- **cursor_def**
+
+```
+New: cursor_def -> CURSOR cursor IS query_exp : {cursor_def, '$2', '$4'}.
+
+Old: cursor_def -> DECLARE cursor CURSOR FOR query_exp                 : {declare, '$2', {cur_for, '$5'}, {'order by', []}}.
+     cursor_def -> DECLARE cursor CURSOR FOR query_exp order_by_clause : {declare, '$2', {cur_for, '$5'}, '$6'}.
+```
+
+- **delete_statement_positioned**
+
+```
+New: delete_statement_positioned -> DELETE FROM table_dblink WHERE CURRENT OF cursor           : {delete, '$3',{where_current_of, '$7'}, {returning, {}}}.
+     delete_statement_positioned -> DELETE FROM table_dblink WHERE CURRENT OF cursor returning : {delete, '$3',{where_current_of, '$7'}, '$8'}.
+
+Old: delete_statement_positioned -> DELETE FROM table WHERE CURRENT OF cursor           : {delete, '$3',{where_current_of, '$7'}, {returning, {}}}.
+     delete_statement_positioned -> DELETE FROM table WHERE CURRENT OF cursor returning : {delete, '$3',{where_current_of, '$7'}, '$8'}.
+```
+
+- **delete_statement_searched**
+
+```
+New: delete_statement_searched -> DELETE FROM table_dblink                        : {delete, '$3', [],   {returning, {}}}.
+     delete_statement_searched -> DELETE FROM table_dblink              returning : {delete, '$3', [],   '$4'}.
+     delete_statement_searched -> DELETE FROM table_dblink where_clause           : {delete, '$3', '$4', {returning, {}}}.
+     delete_statement_searched -> DELETE FROM table_dblink where_clause returning : {delete, '$3', '$4', '$5'}.
+
+Old: delete_statement_searched -> DELETE FROM table                        : {delete, '$3', [],   {returning, {}}}.
+     delete_statement_searched -> DELETE FROM table              returning : {delete, '$3', [],   '$4'}.
+     delete_statement_searched -> DELETE FROM table where_clause           : {delete, '$3', '$4', {returning, {}}}.
+     delete_statement_searched -> DELETE FROM table where_clause returning : {delete, '$3', '$4', '$5'}.
+```
+
+- **drop_index_def**
+
+```
+New: drop_index_def -> DROP INDEX            FROM table : {'drop index', {},   '$4'}.
+     drop_index_def -> DROP INDEX index_name            : {'drop index', '$3', []}.
+     drop_index_def -> DROP INDEX index_name FROM table : {'drop index', '$3', '$5'}.
+
+Old: drop_index_def -> DROP INDEX            FROM table : {'drop index', {},   '$4'}.
+     drop_index_def -> DROP INDEX index_name FROM table : {'drop index', '$3', '$5'}.
+```
+
 - **grant_def**
 
 ```
@@ -97,6 +211,45 @@ New: grantee_revokee_commalist ->                               grantee_revokee
 Old: see grantee_commalist
 ```
 
+- **insert_statement**
+
+```
+New: insert_statement -> INSERT INTO table_dblink                                                         : {insert, '$3', {},           {},   {returning, {}}}.
+     insert_statement -> INSERT INTO table_dblink                                               returning : {insert, '$3', {},           {},   '$4'}.
+     insert_statement -> INSERT INTO table_dblink                          values_or_query_spec           : {insert, '$3', {cols, []},   '$4', {returning, {}}}.
+     insert_statement -> INSERT INTO table_dblink                          values_or_query_spec returning : {insert, '$3', {cols, []},   '$4', '$5'}.
+     insert_statement -> INSERT INTO table_dblink '(' column_commalist ')' values_or_query_spec           : {insert, '$3', {cols, '$5'}, '$7', {returning, {}}}.
+     insert_statement -> INSERT INTO table_dblink '(' column_commalist ')' values_or_query_spec returning : {insert, '$3', {cols, '$5'}, '$7', '$8'}.
+
+Old: insert_statement -> INSERT INTO table                                                         : {insert, '$3', {},           {},   {returning, {}}}.
+     insert_statement -> INSERT INTO table                                               returning : {insert, '$3', {},           {},   '$4'}.
+     insert_statement -> INSERT INTO table                          values_or_query_spec           : {insert, '$3', {cols, []},   '$4', {returning, {}}}.
+     insert_statement -> INSERT INTO table                          values_or_query_spec returning : {insert, '$3', {cols, []},   '$4', '$5'}.
+     insert_statement -> INSERT INTO table '(' column_commalist ')' values_or_query_spec           : {insert, '$3', {cols, '$5'}, '$7', {returning, {}}}.
+     insert_statement -> INSERT INTO table '(' column_commalist ')' values_or_query_spec returning : {insert, '$3', {cols, '$5'}, '$7', '$8'}.
+```
+
+- **into**
+
+```
+New: into -> INTO target_commalist
+
+Old: into -> INTO target_commalist
+     into -> INTO target_commalist IN NAME
+```
+
+- **join_ref**
+
+```
+New: join_ref -> table_dblink    : '$1'.
+     join_ref -> query_term      : '$1'.
+     join_ref -> query_term NAME : {as, '$1', unwrap_bin('$2')}.
+
+Old: join_ref -> table           : '$1'.
+     join_ref -> query_term      : '$1'.
+     join_ref -> query_term NAME : {as, '$1', unwrap_bin('$2')}.
+```
+
 - **object_privilege**
 
 ```
@@ -152,6 +305,20 @@ Old: on_obj_clause -> ON DIRECTORY NAME
      on_obj_clause -> ON table
 ```
 
+- **procedure_call**
+
+```
+New: procedure_call -> DECLARE BEGIN function_ref_list END 
+     procedure_call -> DECLARE BEGIN sql_list          END 
+     procedure_call ->         BEGIN function_ref_list END 
+     procedure_call ->         BEGIN sql_list          END 
+     procedure_call ->         CALL  function_ref          
+
+Old: procedure_call -> BEGIN function_ref_list END 
+     procedure_call -> BEGIN sql_list          END 
+     procedure_call -> CALL  function_ref          
+```
+
 - **revoke_def**
 
 ```
@@ -170,6 +337,20 @@ Old: revoke_def -> REVOKE                                     FROM grantee_comma
      revoke_def -> REVOKE system_privilege_list               FROM grantee_commalist with_revoke_option
      revoke_def -> REVOKE system_privilege_list on_obj_clause FROM grantee_commalist
      revoke_def -> REVOKE system_privilege_list on_obj_clause FROM grantee_commalist with_revoke_option
+```
+
+- **schema_element**
+
+```
+New: schema_element -> create_role_def  
+     schema_element -> create_table_def 
+     schema_element -> create_index_def 
+     schema_element -> create_user_def  
+     schema_element -> view_def         
+
+Old: schema_element -> create_table_def 
+     schema_element -> view_def         
+     schema_element -> grant_def        
 ```
 
 - **system_privilege**
@@ -230,6 +411,123 @@ New: system_with_grant_option -> WITH ADMIN    OPTION
      system_with_grant_option -> WITH DELEGATE OPTION
 
 Old: see with_grant_option**
+```
+
+- **table**
+
+```
+New: table -> NAME          : unwrap_bin('$1').
+     table -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+     table -> parameter     : '$1'.
+     table -> STRING        : unwrap_bin('$1').
+
+Old: table -> NAME               : unwrap_bin('$1').
+     table -> NAME NAME          : {as, unwrap_bin('$1'), unwrap_bin('$2')}.
+     table -> STRING             : unwrap_bin('$1').
+     table -> NAME '.' NAME      : list_to_binary([unwrap('$1'),".",unwrap('$3')]).
+     table -> NAME '.' NAME NAME : {as, list_to_binary([unwrap('$1'),".",unwrap('$3')]), unwrap_bin('$4')}.
+     table -> parameter          : '$1'.
+     table -> parameter NAME     : {as, '$1', unwrap_bin('$2')}.
+```
+
+- **table_alias**
+
+```
+New: table_alias -> NAME          NAME : {as, unwrap_bin('$1'),                                unwrap_bin('$2')}.
+     table_alias -> NAME '.' NAME NAME : {as, list_to_binary([unwrap('$1'),".",unwrap('$3')]), unwrap_bin('$4')}.
+     table_alias -> parameter     NAME : {as, '$1',                                            unwrap_bin('$2')}.
+     table_alias -> STRING        NAME : {as, unwrap_bin('$1'),                                unwrap_bin('$2')}.
+     table_alias -> table              : '$1'.
+
+Old: n/a
+```
+
+- **table_dblink**
+
+```
+New: table_dblink -> NAME          DBLINK      : {    unwrap_bin('$1'),                                                    {dblink, unwrap_bin('$2')}}.
+     table_dblink -> NAME          DBLINK NAME : {as, unwrap_bin('$1'),                                  unwrap_bin('$3'), {dblink, unwrap_bin('$2')}}.
+     table_dblink -> NAME '.' NAME DBLINK      : {    list_to_binary([unwrap('$1'), ".", unwrap('$3')]),                   {dblink, unwrap_bin('$4')}}.
+     table_dblink -> NAME '.' NAME DBLINK NAME : {as, list_to_binary([unwrap('$1'), ".", unwrap('$3')]), unwrap_bin('$5'), {dblink, unwrap_bin('$4')}}.
+     table_dblink -> parameter     DBLINK      : {    '$1',                                                                {dblink, unwrap_bin('$2')}}.
+     table_dblink -> parameter     DBLINK NAME : {as, '$1',                                              unwrap_bin('$3'), {dblink, unwrap_bin('$2')}}.
+     table_dblink -> table_alias               : '$1'.
+
+Old: n/a
+```
+
+- **table_name**
+
+```
+New: n/a
+
+Old: table_name -> NAME                   : unwrap_bin('$1').
+     table_name -> NAME '.' NAME          : list_to_binary([unwrap('$1'),".",unwrap('$3')]).
+     table_name -> NAME '.' NAME '.' NAME : list_to_binary([unwrap('$1'),".",unwrap('$3'),".",unwrap('$5')]).
+```
+
+- **table_ref**
+
+```
+New: table_ref -> table_dblink    : '$1'.
+     table_ref -> query_term      : '$1'.
+     table_ref -> query_term NAME : {as, '$1', unwrap_bin('$2')}.
+
+Old: table_ref -> table           : '$1'.
+     table_ref -> query_term      : '$1'.
+     table_ref -> query_term NAME : {as, '$1', unwrap_bin('$2')}.
+```
+
+- **truncate_table**
+
+```
+New: truncate_table -> TRUNCATE TABLE table                      : {'truncate table', '$3', {},   {}}.
+     truncate_table -> TRUNCATE TABLE table              storage : {'truncate table', '$3', {},   '$4'}.
+     truncate_table -> TRUNCATE TABLE table materialized         : {'truncate table', '$3', '$4', {}}.
+     truncate_table -> TRUNCATE TABLE table materialized storage : {'truncate table', '$3', '$4', '$5'}.
+
+Old: truncate_table -> TRUNCATE TABLE table_name                      : {'truncate table', '$3', {},   {}}.
+     truncate_table -> TRUNCATE TABLE table_name              storage : {'truncate table', '$3', {},   '$4'}.
+     truncate_table -> TRUNCATE TABLE table_name materialized         : {'truncate table', '$3', '$4', {}}.
+     truncate_table -> TRUNCATE TABLE table_name materialized storage : {'truncate table', '$3', '$4', '$5'}.
+```
+
+- **update_statement_positioned**
+
+```
+New: update_statement_positioned -> UPDATE table_dblink SET assignment_commalist WHERE CURRENT OF cursor           : {update, '$2', {set, '$4'}, {where_current_of, '$8'}, {returning, {}}}.
+     update_statement_positioned -> UPDATE table_dblink SET assignment_commalist WHERE CURRENT OF cursor returning : {update, '$2', {set, '$4'}, {where_current_of, '$8'}, '$9'}.
+
+Old: update_statement_positioned -> UPDATE table SET assignment_commalist WHERE CURRENT OF cursor           : {update, '$2', {set, '$4'}, {where_current_of, '$8'}, {returning, {}}}.
+     update_statement_positioned -> UPDATE table SET assignment_commalist WHERE CURRENT OF cursor returning : {update, '$2', {set, '$4'}, {where_current_of, '$8'}, '$9'}.
+```
+
+- **update_statement_searched**
+
+```
+New: update_statement_searched -> UPDATE table_dblink SET assignment_commalist                        : {update, '$2', {set, '$4'}, [],   {returning, {}}}.
+     update_statement_searched -> UPDATE table_dblink SET assignment_commalist              returning : {update, '$2', {set, '$4'}, [],   '$5'}.
+     update_statement_searched -> UPDATE table_dblink SET assignment_commalist where_clause           : {update, '$2', {set, '$4'}, '$5', {returning, {}}}.
+     update_statement_searched -> UPDATE table_dblink SET assignment_commalist where_clause returning : {update, '$2', {set, '$4'}, '$5', '$6'}.
+
+Old: update_statement_searched -> UPDATE table SET assignment_commalist                        : {update, '$2', {set, '$4'}, [],   {returning, {}}}.
+     update_statement_searched -> UPDATE table SET assignment_commalist              returning : {update, '$2', {set, '$4'}, [],   '$5'}.
+     update_statement_searched -> UPDATE table SET assignment_commalist where_clause           : {update, '$2', {set, '$4'}, '$5', {returning, {}}}.
+     update_statement_searched -> UPDATE table SET assignment_commalist where_clause returning : {update, '$2', {set, '$4'}, '$5', '$6'}.
+```
+
+- **view_def**
+
+```
+New: view_def -> CREATE VIEW table                          AS query_spec
+     view_def -> CREATE VIEW table                          AS query_spec WITH CHECK OPTION
+     view_def -> CREATE VIEW table '(' column_commalist ')' AS query_spec
+     view_def -> CREATE VIEW table '(' column_commalist ')' AS query_spec WITH CHECK OPTION
+
+Old: view_def -> CREATE VIEW table
+     view_def -> CREATE VIEW table '(' column_commalist ')'
+     view_def -> AS query_spec
+     view_def -> AS query_spec WITH CHECK OPTION
 ```
 
 - **with_grant_option**
