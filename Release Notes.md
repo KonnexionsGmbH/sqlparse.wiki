@@ -1,9 +1,3 @@
-# sqlparse - LALR grammar based SQL Parser
-
-# Release Notes
-
-----------
-
 ## Version 3.1.0
 
 Release Date: dd.mm.2017
