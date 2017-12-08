@@ -4,17 +4,21 @@
 
 - **drop_index_def**
 
+**Oracle** does not support a `FROM table` clause in the `DROP INDEX` rule.
+
 ```
 sqlparse: drop_index_def -> DROP INDEX            FROM table 
           drop_index_def -> DROP INDEX index_name            
           drop_index_def -> DROP INDEX index_name FROM table 
 ```
 
-Oracle: ![](https://docs.oracle.com/database/122/SQLRF/img/drop_index.gif)
+**Oracle**: ![](https://docs.oracle.com/database/122/SQLRF/img/drop_index.gif)
 
 ----------
 
 - **drop_table_def**
+
+**Oracle** does not support the `DROP name TABLE` clause or a list of tables in the `DROP TABLE` rule.
 
 ```
 sqlparse: drop_table_def -> DROP      TABLE        table_list                  
@@ -27,6 +31,26 @@ sqlparse: drop_table_def -> DROP      TABLE        table_list
           drop_table_def -> DROP NAME TABLE exists table_list restrict_cascade 
 ```
 
-Oracle: ![](https://docs.oracle.com/database/122/SQLRF/img/drop_table.gif)
+**Oracle**: ![](https://docs.oracle.com/database/122/SQLRF/img/drop_table.gif)
+
+----------
+
+- **JSON**
+
+**sqlparse** supports JSONPath expressions that meet the conventions of [**jpparse**](https://github.com/K2InformaticsGmbH/jpparse) in the following grammar rules:
+
+    column_ref -> NAME   JSON
+    column_ref -> NAME '.' NAME  JSON
+    column_ref -> NAME '.' NAME '.' NAME JSON
+    
+    create_index_spec_column -> NAME JSON
+    
+    function_ref -> function_ref JSON
+      
+    query_term -> query_spec JSON
+    query_term -> '(' query_exp  ')' JSON
+    
+    scalar_sub_exp -> '(' scalar_sub_exp ')' JSON
+    
 
 ----------
