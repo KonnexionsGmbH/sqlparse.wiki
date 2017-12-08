@@ -418,6 +418,9 @@ referenced by:
 
 -   [column\_ref](#column_ref "column_ref")
 -   [create\_index\_def](#create_index_def "create_index_def")
+-   [function\_ref](#function_ref "function_ref")
+-   [query\_term](#query_term "query_term")
+-   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
 </p>
 
@@ -1664,13 +1667,13 @@ referenced by:
 <map name="query_term.map">
 <area shape="rect" coords="49,1,137,33" href="#query_spec" title="query_spec">
 <area shape="rect" coords="95,45,177,77" href="#query_exp" title="query_exp">
+<area shape="rect" coords="283,33,335,65" href="#JSON" title="JSON">
 </map>
 
 ````sql
 
     query_term
-             ::= query_spec
-               | '(' query_exp ')'
+             ::= ( query_spec | '(' query_exp ')' ) JSON?
 
 ````
 
@@ -1822,6 +1825,7 @@ referenced by:
 referenced by:
 
 -   [case\_when\_exp](#case_when_exp "case_when_exp")
+-   [fun\_arg](#fun_arg "fun_arg")
 -   [select\_field](#select_field "select_field")
 
 </p>
@@ -2572,6 +2576,7 @@ referenced by:
 <area shape="rect" coords="49,441,135,473" href="#column_ref" title="column_ref">
 <area shape="rect" coords="49,485,139,517" href="#function_ref" title="function_ref">
 <area shape="rect" coords="95,529,207,561" href="#scalar_sub_exp" title="scalar_sub_exp">
+<area shape="rect" coords="293,561,345,593" href="#JSON" title="JSON">
 </map>
 
 ````sql
@@ -2583,7 +2588,7 @@ referenced by:
                | subquery
                | column_ref
                | function_ref
-               | '(' scalar_sub_exp ')'
+               | '(' scalar_sub_exp ')' JSON?
 
 ````
 
@@ -2673,20 +2678,20 @@ referenced by:
 ![](diagram/function_ref.png)
 
 <map name="function_ref.map">
-<area shape="rect" coords="49,1,103,33" href="#NAME" title="NAME">
-<area shape="rect" coords="187,33,241,65" href="#NAME" title="NAME">
-<area shape="rect" coords="325,65,379,97" href="#NAME" title="NAME">
-<area shape="rect" coords="485,1,557,33" href="#fun_args" title="fun_args">
-<area shape="rect" coords="211,141,283,173" href="#fun_args" title="fun_args">
-<area shape="rect" coords="317,229,403,261" href="#column_ref" title="column_ref">
-<area shape="rect" coords="277,273,361,305" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="49,35,103,67" href="#NAME" title="NAME">
+<area shape="rect" coords="187,67,241,99" href="#NAME" title="NAME">
+<area shape="rect" coords="325,99,379,131" href="#NAME" title="NAME">
+<area shape="rect" coords="485,35,557,67" href="#fun_args" title="fun_args">
+<area shape="rect" coords="211,175,283,207" href="#fun_args" title="fun_args">
+<area shape="rect" coords="317,263,403,295" href="#column_ref" title="column_ref">
+<area shape="rect" coords="277,307,361,339" href="#scalar_exp" title="scalar_exp">
+<area shape="rect" coords="663,1,715,33" href="#JSON" title="JSON">
 </map>
 
 ````sql
 
     function_ref
-             ::= NAME ( '.' NAME ( '.' NAME )? )? '(' fun_args ')'
-               | 'FUNS' ( '(' ( fun_args | '*' | 'DISTINCT' column_ref | 'ALL' scalar_exp ) ')' )?
+             ::= ( NAME ( '.' NAME ( '.' NAME )? )? '(' fun_args ')' | 'FUNS' ( '(' ( fun_args | '*' | 'DISTINCT' column_ref | 'ALL' scalar_exp ) ')' )? ) JSON*
 
 ````
 
@@ -2737,6 +2742,7 @@ referenced by:
 <area shape="rect" coords="139,529,205,561" href="#fun_arg" title="fun_arg">
 <area shape="rect" coords="49,661,101,693" href="#atom" title="atom">
 <area shape="rect" coords="49,705,123,737" href="#subquery" title="subquery">
+<area shape="rect" coords="49,749,165,781" href="#case_when_exp" title="case_when_exp">
 </map>
 
 ````sql
@@ -2749,6 +2755,7 @@ referenced by:
                | 'NULL'
                | atom
                | subquery
+               | case_when_exp
 
 ````
 
