@@ -4,10 +4,11 @@
 
 ### The documentation consists of the following parts:
 
-1. [Normalisation Features:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Normalisation-Features) gives a detailed description of the applied language normalisation features.
-2. [Oracle SQL Standard:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Oracle-SQL-Standard) shows worth mentioning deviations from the Oracle SQL Standard (Version 12c).
-3. [Release Notes:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Release-Notes) details the corrections, changes or enhancements made to a specific version.
-4. [Syntax Diagram:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Syntax-Diagram) shows the syntax diagrams fitting the implemented SQL language level.
-5. [Testing:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing) gives a general overview of the test facility.
-6. [Testing with Common Test:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-Common-Test) gives a more detailed description of the usage of the applied Common Test environment.
-7. [Testing with Eunit:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-EUnit) gives a more detailed description of the usage of the applied Eunit test environment.
+1. [Formatter Options:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Formatter-Options) gives a detailed description of the formatting options.
+2. [Normalisation Features:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Normalisation-Features) gives a detailed description of the applied language normalisation features.
+3. [Oracle SQL Standard:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Oracle-SQL-Standard) shows worth mentioning deviations from the Oracle SQL Standard (Version 12c).
+4. [Release Notes:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Release-Notes) details the corrections, changes or enhancements made to a specific version.
+5. [Syntax Diagram:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Syntax-Diagram) shows the syntax diagrams fitting the implemented SQL language level.
+6. [Testing:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing) gives a general overview of the test facility.
+7. [Testing with Common Test:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-Common-Test) gives a more detailed description of the usage of the applied Common Test environment.
+8. [Testing with Eunit:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Testing-with-EUnit) gives a more detailed description of the usage of the applied Eunit test environment.
