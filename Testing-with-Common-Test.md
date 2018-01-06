@@ -7,15 +7,19 @@ The main components in directory `test` are:
     - performance testing, e.g. `generated/ct/performance_x...x_SUITE.erl`,
     - reliability testing, e.g. `generated/ct/reliability_x...x_SUITE.erl`.
 - the **eunit** test files:
-    - manually created eunit test cases, e.g. `alter.tst`.
+    - manually created eunit test cases for sqlparse_fold, e.g. `alter.tst`.
+    - manually created eunit test cases for sqlparse_format, `formatter_test.tst`,
     - generated reliability testing, e.g. `generated/eunit/reliability_x...x.tst`.
 - the **source code** of:
+    - the formatter testing tool for development purposes: `developer_formatter_test`,
     - the test data generator: `sqlparse_generator`,
-    - the test driver: `sqlparse_test`.
+    - the test driver for sqlparse_fold: `sqlparse_test`,
+    - the test driver for sqlparse_format: `formatter_test`.
 - the **Unix** and **Windows** scripts to:
     - generate test data. `gen_tests`,
     - generate test data and to run the tests: `gen_tests_and_run`.
-    - perform stress testing: `stress_test`.
+    - perform stress testing: `stress_test`,
+    - simulation of the Travis CI tasks: `travis`.
 
 ### 2. Running Tests
 

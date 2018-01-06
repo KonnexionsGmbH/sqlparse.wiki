@@ -17,6 +17,7 @@
 * [Transactional Statements](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/transaction.tst)
 * [TRUNCATE](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/truncate.tst)
 * [UPDATE](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/update.tst)
+* [VIEW](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/view.tst)
 
 
 All the test cases are also documentation of the current support.
