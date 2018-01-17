@@ -8,13 +8,14 @@ The main components in directory `test` are:
     - reliability testing, e.g. `generated/ct/reliability_x...x_SUITE.erl`.
 - the **eunit** test files:
     - manually created eunit test cases for sqlparse_fold, e.g. `alter.tst`.
-    - manually created eunit test cases for sqlparse_format, `formatter_test.tst`,
-    - generated reliability testing, e.g. `generated/eunit/reliability_x...x.tst`.
+    - generated reliability testing, e.g. `generated/eunit/reliability_x...x.tst`,
+    - the formatter tests for development purposes: `sqlparse_adhoc_test.tst`,
+    - manually created eunit test cases for sqlparse_format, `sqlparse_formatter_test.hrl`.
 - the **source code** of:
-    - the formatter testing tool for development purposes: `developer_formatter_test`,
+    - the formatter testing tool for development purposes: `sqlparse_adhoc_test`,
+    - the test driver for sqlparse_format: `sqlparse_formatter_test`,
     - the test data generator: `sqlparse_generator`,
-    - the test driver for sqlparse_fold: `sqlparse_test`,
-    - the test driver for sqlparse_format: `formatter_test`.
+    - the test driver for sqlparse_fold: `sqlparse_test`.
 - the **Unix** and **Windows** scripts to:
     - generate test data. `gen_tests`,
     - generate test data and to run the tests: `gen_tests_and_run`.
