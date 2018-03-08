@@ -40,9 +40,9 @@ ORDER BY
     2 DESC, 1
 ```
 
-### 2. Applied environment variables
+### 2. Formatting options
 
-The following environment variables can be used to control the result of the formatting process:
+The following options can be used to control the result of the formatting process:
 
 |variable name|possible values|default value|description|
 |:---|:---:|:---:|:---|
@@ -60,6 +60,8 @@ The following environment variables can be used to control the result of the for
 |                           |                                        |                | **>0**: Line breakup immediately after the specified column provided there is a suitable place before (see sections 3 and 4) | 
 | WS_OPERATORS              | true, false                            | true           | **true**: operators are surrounded by spaces | 
 |                           |                                        |                | **false**: operators are not surrounded by spaces | 
+
+The `sqlparse_layout:pretty/2` accepts either a list or a map with formatting options that differ from the default values.
 
 ### 3. Unbreakable language elements
 
@@ -83,7 +85,35 @@ Possible places for line breaks are before and after:
 
 ### 5. Formatting Strategies
 
-##### a) a line break is generally made when a subquery occurs:
+##### the structure of an SQL statement is expressed by the isolated representation of the structure-determining keywords:
+
+```SQL
+SELECT
+    Column_1, Column_2, Column_3
+FROM
+    Table_1
+WHERE
+    Column_1 = Column_2
+GROUP BY
+    Column_3, Column_4
+HAVING
+    Column_3 = Column_4
+ORDER BY
+    Column_3, Column_2
+```
+
+##### each entry in a FROM clause appears on a separate line:
+
+```SQL
+SELECT
+    Column_1, Column_2, Column_3
+FROM
+    Table_1,
+    :param_1 Alias_1,
+    Schema_1.Table_3"@dblink_1"
+```
+
+##### a line break is generally made when a subquery occurs:
 
 ```SQL
 SELECT
@@ -114,4 +144,42 @@ ORDER BY
         Table_2)
 ```
 
+##### a line break is generally made when a 'case when then' expression occurs:
 
+```SQL
+SELECT
+    Column_1, Column_2,
+    CASE
+        WHEN Column_3 > Column_4
+        THEN Column_3
+        ELSE Column_4
+    END Column_3, Column_5, Column_6
+FROM
+    Table_1,
+    Table_3
+```
+
+##### the structure of a JOIN statement is expressed by the isolated representation of the join-determining keywords:
+
+```SQL
+SELECT
+    *
+FROM
+    Table_1
+    LEFT OUTER JOIN
+    Table_2
+    USING (Column_1, Column_2, Column_3, Column_4),
+    Table_3
+    NATURAL JOIN
+    Table_4,
+    Schema_1.Table_1"@dblink_1"
+    NATURAL FULL JOIN
+    Schema_2.Table_2"@dblink_2"
+    ON Column_1 = Column_2,
+    Schema_1.Table_1"@dblink_1"
+    FULL OUTER JOIN
+    Schema_2.Table_2"@dblink_2"
+    PARTITION BY (Column_1)
+    ON Column_1 = Column_2
+```
+    
