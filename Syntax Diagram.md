@@ -1667,13 +1667,14 @@ referenced by:
 <map name="query_term.map">
 <area shape="rect" coords="49,1,137,33" href="#query_spec" title="query_spec">
 <area shape="rect" coords="95,45,177,77" href="#query_exp" title="query_exp">
-<area shape="rect" coords="283,33,335,65" href="#JSON" title="JSON">
+<area shape="rect" coords="263,77,315,109" href="#JSON" title="JSON">
 </map>
 
 ````sql
 
     query_term
-             ::= ( query_spec | '(' query_exp ')' ) JSON?
+             ::= query_spec
+               | '(' query_exp ')' JSON?
 
 ````
 

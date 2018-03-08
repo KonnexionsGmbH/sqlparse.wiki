@@ -24,7 +24,7 @@ Old: query_term ->     query_spec          : '$1'.
 
 ##### Test Data Generator: 
 - **refactoring** of the code with a **separation** of folder functionality and layout functionality - new layout modules 
-- **restructuring** of the project` **directory** - new 'include' folder, new 'src' folder in the 'test' directory adding a prefix to the eunit file names,
+- **restructuring** of the project` **directory** - new 'include' folder, new 'src' folder in the 'test' directory and adding adding 'eunit' as a prefix to the eunit file names,
 - new '**ad hoc**' testing facility.
 
 ----------
