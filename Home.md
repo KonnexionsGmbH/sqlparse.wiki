@@ -4,7 +4,7 @@
 
 ### The documentation consists of the following parts:
 
-1. [Formatter Options:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Formatter-Options) gives a detailed description of the formatting options.
+1. [Formatting features:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Formatting-Features) gives a detailed description of the formatting features and options.
 2. [Normalisation Features:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Normalisation-Features) gives a detailed description of the applied language normalisation features.
 3. [Oracle SQL Standard:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Oracle-SQL-Standard) shows worth mentioning deviations from the Oracle SQL Standard (Version 12c).
 4. [Release Notes:](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Release-Notes) details the corrections, changes or enhancements made to a specific version.

@@ -1,3 +1,34 @@
+## Version 3.2.0
+
+Release Date: dd.mm.2018
+
+### Grammar changes
+
+- **create_index_def**
+
+```
+New: query_term ->     query_spec          : '$1'.
+     query_term -> '(' query_exp  ')'      : '$2'.
+     query_term -> '(' query_exp  ')' JSON : {'$2', jpparse(list_to_binary([unwrap('$4')])), '('}.
+
+Old: query_term ->     query_spec          : '$1'.
+     query_term ->     query_spec     JSON : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
+     query_term -> '(' query_exp  ')'      : '$2'.
+     query_term -> '(' query_exp  ')' JSON : {'$2', jpparse(list_to_binary([unwrap('$4')])), '('}.
+ 
+```
+
+----------
+
+### Modified features
+
+##### Test Data Generator: 
+- **refactoring** of the code with a **separation** of folder functionality and layout functionality - new layout modules 
+- **restructuring** of the project` **directory** - new 'include' folder, new 'src' folder in the 'test' directory adding a prefix to the eunit file names,
+- new '**ad hoc**' testing facility.
+
+----------
+
 ## Version 3.1.0
 
 Release Date: 17.01.2018

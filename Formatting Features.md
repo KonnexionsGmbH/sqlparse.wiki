@@ -85,7 +85,7 @@ Possible places for line breaks are before and after:
 
 ### 5. Formatting Strategies
 
-##### the structure of an SQL statement is expressed by the isolated representation of the structure-determining keywords:
+##### The structure of an SQL statement is expressed by the isolated representation of the structure-determining keywords:
 
 ```SQL
 SELECT
@@ -102,7 +102,7 @@ ORDER BY
     Column_3, Column_2
 ```
 
-##### each entry in a FROM clause appears on a separate line:
+##### Each entry in a FROM clause appears on a separate line:
 
 ```SQL
 SELECT
@@ -113,7 +113,7 @@ FROM
     Schema_1.Table_3"@dblink_1"
 ```
 
-##### a line break is generally made when a subquery occurs:
+##### A line break is generally made when a subquery occurs:
 
 ```SQL
 SELECT
@@ -144,7 +144,7 @@ ORDER BY
         Table_2)
 ```
 
-##### a line break is generally made when a 'case when then' expression occurs:
+##### A line break is generally made when a 'case when then' expression occurs:
 
 ```SQL
 SELECT
@@ -159,7 +159,7 @@ FROM
     Table_3
 ```
 
-##### the structure of a JOIN statement is expressed by the isolated representation of the join-determining keywords:
+##### The structure of a JOIN statement is expressed by the isolated representation of the join-determining expressions and keywords:
 
 ```SQL
 SELECT
@@ -173,13 +173,30 @@ FROM
     NATURAL JOIN
     Table_4,
     Schema_1.Table_1"@dblink_1"
-    NATURAL FULL JOIN
-    Schema_2.Table_2"@dblink_2"
-    ON Column_1 = Column_2,
-    Schema_1.Table_1"@dblink_1"
     FULL OUTER JOIN
     Schema_2.Table_2"@dblink_2"
     PARTITION BY (Column_1)
     ON Column_1 = Column_2
 ```
-    
+
+##### The structure of the set operations is expressed by the isolated representation of the set keywords and the indentation  of the set elements:
+
+```SQL
+SELECT
+    *
+FROM
+            ((SELECT
+            *
+        FROM
+            Table_1)
+    UNION
+            ((SELECT
+                *
+            FROM
+                Table_21)
+        MINUS
+            (SELECT
+                *
+            FROM
+                Table_22)))
+```
