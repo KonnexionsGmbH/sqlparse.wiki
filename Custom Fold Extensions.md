@@ -58,11 +58,10 @@ Each custom fold extension has the following methods:
 
 ### 2. The Standard Custom Fold Extensions ###
 
-###`sqlparse_format_flat` ###
-
+#### `sqlparse_format_flat` ####
 This function creates a flat SQL statement from a parse tree. This function ignores specified parameters.
 
-###`sqlparse_format_pretty` ###
+#### `sqlparse_format_pretty` ####
 
 This function creates a formatted SQL statement from a parse tree. Details of the optional parameters can be found [here](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Formatting-Features). 
 
