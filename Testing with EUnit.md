@@ -25,7 +25,7 @@ All the test cases are also documentation of the current support.
 
 ### 2. Running Test Cases ###
 
-* `SET SOURCEFILES=<test>` and run with `rebar3 eunit skip_deps=true` one specific `test.tst` file from the `test/eunit.` folder.
+* `SET SOURCEFILES=<test>` and run with `rebar3 eunit skip_deps=true` one specific `<test>.tst` file from the `test/eunit.` folder.
 
 ### 3. Ad-hoc testing with `sqlparse_adhoc_test` ###
 
@@ -59,20 +59,18 @@ II. `TEST_VERSION`
  
 `TEST_VERSION` `full` includes the following steps:
 
-1. Create the parse tree of the given SQL statements.
-2. Recreate top down the flat version of the SQL statement based the parse tree from step 1.
-3. Create the parse tree from the SQL statement from step 2.
+1. Create the parse tree and the token list of the given SQL statements.
+2. Create top down the flat version of the SQL statement based the parse tree from step 1 (applying custom fold extension `sqlparse_format_flat`).
+3. Create the parse tree and the token list from the SQL statement from step 2.
 4. Check that the parse trees from step 1 and step 3 are identical. 
 5. Check that the SQL statement from step 2 does not have two or more consecutive blanks at any point.
-6. Recreate bottom up the flat version of the SQL statement based the parse tree from step 1.
-7. Check that the recreated SQL statements from step 2 and step 6 are identical. 
-8. Recreate bottom up the pretty version of the SQL statement based the parse tree from step 1.
-9. Create the parse tree from the SQL statement from step 8.
-10. Check that the lower-case versions of the parse trees from step 1 and step 9 are identical. 
+6. Create the top down result with custom fold extension `sqlparse_check_td_vs_bu`.
+7. Create the bottom up result with custom fold extension `sqlparse_check_td_vs_bu`.
+8. Check that the results from step 6 and step 7 are identical. 
+9. Create top down the formatted version of the SQL statement based the parse tree from step 1 (applying custom fold extension `sqlparse_format_pretty`).
+10. Create the parse tree from the SQL statement from step 9.
+11. Check that the lower-case versions of the parse trees from step 1 and step 10 are identical. 
 
 ### 4. Formatting testing with `sqlparse_pretty_test` ###
 
-### 5. imem interface testing with `sqlparse_imem_test` ###
-
-
-
+The file `sqlparse_pretty_test.hrl` contains the test cases for the cusom fold extension `sqlparse_format_pretty`.
