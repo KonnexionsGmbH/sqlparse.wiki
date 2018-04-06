@@ -29,7 +29,7 @@ and the resulting parse tree:
 the formatted code can be compiled as follows: 
 
 ```erlang
-...> io:format(sqlparse_layout:pretty(ParseTree, [])).
+...> io:format(sqlparse_fold:top_down(sqlparse_format_pretty, ParseTree, [])).
 SELECT
     column_a|:f()|, column_b
 FROM
