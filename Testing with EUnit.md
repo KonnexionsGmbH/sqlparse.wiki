@@ -12,6 +12,7 @@
 * [INSERT](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.insert.tst)
 * [INTERSECT, MINUS, UNION and UNION ALL](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.intersect.minus.union.all.tst)
 * [JSON Path](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.jsonpath.tst)
+* [LEXX](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.lexx.tst)
 * [Multiple Statements](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.multiple.tst)
 * [REVOKE](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.revoke.tst)
 * [SCHEMA](https://github.com/K2InformaticsGmbH/sqlparse/blob/master/test/eunit.schema.tst)

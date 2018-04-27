@@ -2478,6 +2478,31 @@ referenced by:
 
 </p>
 
+## table\_coll\_expr: ##
+
+![](diagram/table_coll_expr.png)
+
+<map name="table_coll_expr.map">
+<area shape="rect" coords="29,1,85,33" href="#TABLE" title="TABLE">
+<area shape="rect" coords="171,1,257,33" href="#column_ref" title="column_ref">
+<area shape="rect" coords="171,45,261,77" href="#function_ref" title="function_ref">
+<area shape="rect" coords="171,89,245,121" href="#subquery" title="subquery">
+</map>
+
+````sql
+
+    table_coll_expr
+             ::= TABLE '(' ( column_ref | function_ref | subquery ) ')'
+
+````
+
+</p>
+referenced by:
+
+-   [table\_dblink](#table_dblink "table_dblink")
+
+</p>
+
 ## subquery: ##
 
 ![](diagram/subquery.png)
@@ -2500,6 +2525,7 @@ referenced by:
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [in\_predicate](#in_predicate "in_predicate")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+-   [table\_coll\_expr](#table_coll_expr "table_coll_expr")
 
 </p>
 
@@ -2704,6 +2730,7 @@ referenced by:
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [procedure\_call](#procedure_call "procedure_call")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+-   [table\_coll\_expr](#table_coll_expr "table_coll_expr")
 
 </p>
 
@@ -2886,6 +2913,7 @@ referenced by:
 <area shape="rect" coords="321,1,385,33" href="#DBLINK" title="DBLINK">
 <area shape="rect" coords="425,33,479,65" href="#NAME" title="NAME">
 <area shape="rect" coords="49,121,131,153" href="#table_alias" title="table_alias">
+<area shape="rect" coords="49,165,159,197" href="#table_coll_expr" title="table_coll_expr">
 </map>
 
 ````sql
@@ -2893,6 +2921,7 @@ referenced by:
     table_dblink
              ::= ( NAME ( '.' NAME )? | parameter ) DBLINK NAME?
                | table_alias
+               | table_coll_expr
 
 ````
 
@@ -2938,6 +2967,7 @@ referenced by:
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [function\_ref](#function_ref "function_ref")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+-   [table\_coll\_expr](#table_coll_expr "table_coll_expr")
 
 </p>
 
