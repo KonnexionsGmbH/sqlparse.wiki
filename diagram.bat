@@ -28,7 +28,7 @@ ECHO sqlparse.wiki home : %sqlparse.wiki_home%
 ECHO ------------------------------------------
 
 REM Converting the HTML document to MD format
-%pandoc_home%\pandoc.exe "%HOME_SQLPARSE.WIKI%\Syntax Diagram.html" -o "%HOME_SQLPARSE.WIKI%\Syntax Diagram.md" --parse-raw
+%pandoc_home%\pandoc.exe "%HOME_SQLPARSE.WIKI%\Syntax Diagram.html" -o "%HOME_SQLPARSE.WIKI%\Syntax Diagram.md" -f html+raw_html
 
 REM Replacing HTML specific features by Markup features
 %sed_home%\sed.exe --in-place -f "%HOME_SQLPARSE.WIKI%\diagram.sed" "%HOME_SQLPARSE.WIKI%\Syntax Diagram.md"
