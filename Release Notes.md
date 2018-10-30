@@ -1,3 +1,58 @@
+## Version 4.x.x
+
+Release Date: dd.mm.2018
+
+### Grammar changes
+
+- **function_ref**
+
+```
+New: function_ref -> function_ref JSON                       : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
+     function_ref -> FUNS                                    : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '('          ')'                   : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '(' '*' ')'                        : {'fun', unwrap_bin('$1'), [<<"*">>]}.
+     function_ref -> FUNS '(' ALL      scalar_exp ')'        : {'fun', unwrap_bin('$1'), [{all,      '$4'}]}.
+     function_ref -> FUNS '(' DISTINCT column_ref ')'        : {'fun', unwrap_bin('$1'), [{distinct, '$4'}]}.
+     function_ref -> FUNS '(' fun_args ')'                   : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME                   '('          ')' : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> NAME                   '(' fun_args ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME '.' NAME          '('          ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), []}.
+     function_ref -> NAME '.' NAME          '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
+     function_ref -> NAME '.' NAME '.' NAME '('          ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), []}.
+     function_ref -> NAME '.' NAME '.' NAME '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+
+Old: function_ref -> function_ref JSON                       : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
+     function_ref -> FUNS                                    : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '(' '*' ')'                        : {'fun', unwrap_bin('$1'), [<<"*">>]}.
+     function_ref -> FUNS '(' ALL      scalar_exp ')'        : {'fun', unwrap_bin('$1'), [{all,      '$4'}]}.
+     function_ref -> FUNS '(' DISTINCT column_ref ')'        : {'fun', unwrap_bin('$1'), [{distinct, '$4'}]}.
+     function_ref -> FUNS '(' fun_args ')'                   : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME                   '(' fun_args ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME '.' NAME          '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
+     function_ref -> NAME '.' NAME '.' NAME '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+```
+
+- **table_coll_expr**
+
+```
+New: table_constraint_def ->                 UNIQUE      '(' column_commalist ')'                                           : {unique,        [], '$3'}.
+	 table_constraint_def ->                 PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', [], '$4'}.
+	 table_constraint_def ->                 FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', [], '$4', {'ref', '$7'}}.
+	 table_constraint_def ->                 FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', [], '$4', {'ref', {'$7', '$9'}}}.
+	 table_constraint_def ->                 CHECK '(' search_condition ')'                                                 : {check,         [], '$3'}.
+	 table_constraint_def -> CONSTRAINT NAME UNIQUE      '(' column_commalist ')'                                           : {unique,        '$2', '$5'}.
+	 table_constraint_def -> CONSTRAINT NAME PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', '$2', '$6'}.
+	 table_constraint_def -> CONSTRAINT NAME FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', '$2', '$6', {'ref', '$9'}}.
+	 table_constraint_def -> CONSTRAINT NAME FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', '$2', '$6', {'ref', {'$9', '$11'}}}.
+	 table_constraint_def -> CONSTRAINT NAME CHECK '(' search_condition ')'                                                 : {check,         '$2', '$5'}.
+
+Old: table_constraint_def -> UNIQUE      '(' column_commalist ')'                                           : {unique, '$3'}.
+	 table_constraint_def -> PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', '$4'}.
+	 table_constraint_def -> FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', '$4', {'ref', '$7'}}.
+	 table_constraint_def -> FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', '$4', {'ref', {'$7', '$9'}}}.
+	 table_constraint_def -> CHECK '(' search_condition ')'                                                 : {check, '$3'}.
+```
+
 ## Version 4.2.0
 
 Release Date: 03.05.2018

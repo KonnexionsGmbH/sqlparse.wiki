@@ -74,4 +74,4 @@ II. `TEST_VERSION`
 
 ### 4. Formatting testing with `sqlparse_pretty_test` ###
 
-The file `sqlparse_pretty_test.hrl` contains the test cases for the cusom fold extension `sqlparse_format_pretty`.
+The file `sqlparse_pretty_test.hrl` contains the test cases for the custom fold extension `sqlparse_format_pretty`.
