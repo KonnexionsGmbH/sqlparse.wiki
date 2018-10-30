@@ -993,7 +993,7 @@ referenced by:
 ````sql
 
     insert_statement
-             ::= 'INSERT' 'INTO' table_table_alias ( ( '(' column_commalist ')' )? ( 'VALUES' '(' scalar_opt_as_exp ( ',' scalar_opt_as_exp )* ')' | query_spec ) returning? )?
+             ::= 'INSERT' 'INTO' table_table_alias ( ( '(' column_commalist ')' )? ( ( 'VALUES' '(' scalar_opt_as_exp ( ',' scalar_opt_as_exp )* | '(' query_spec ) ')' | query_spec ) returning? )?
 
 ````
 

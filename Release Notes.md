@@ -53,6 +53,17 @@ Old: table_constraint_def -> UNIQUE      '(' column_commalist ')'               
 	 table_constraint_def -> CHECK '(' search_condition ')'                                                 : {check, '$3'}.
 ```
 
+- **values_or_query_spec**
+
+```
+New: values_or_query_spec -> VALUES '(' insert_atom_commalist ')' : {values, '$3'}.
+     values_or_query_spec ->     query_spec                       : '$1'.
+     values_or_query_spec -> '(' query_spec ')'                   : '$2'.
+
+Old: values_or_query_spec -> VALUES '(' insert_atom_commalist ')' : {values, '$3'}.
+     values_or_query_spec ->     query_spec                       : '$1'.
+```
+
 ## Version 4.2.0
 
 Release Date: 03.05.2018
