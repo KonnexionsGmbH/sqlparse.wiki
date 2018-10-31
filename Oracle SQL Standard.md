@@ -35,6 +35,25 @@ sqlparse: drop_table_def -> DROP      TABLE        table_list
 
 ----------
 
+- **function_ref**
+
+**Oracle** does support mixed notation for actual parameters, sqlparse supports only either positional or named actual parameters.
+
+```
+sqlparse: function_ref -> FUNS '(' fun_args            ')'              
+          function_ref -> FUNS '(' fun_args_named      ')'              
+          function_ref -> NAME                   '(' fun_args       ')' 
+          function_ref -> NAME                   '(' fun_args_named ')' 
+          function_ref -> NAME '.' NAME          '(' fun_args       ')' 
+          function_ref -> NAME '.' NAME          '(' fun_args_named ')' 
+          function_ref -> NAME '.' NAME '.' NAME '(' fun_args       ')' 
+          function_ref -> NAME '.' NAME '.' NAME '(' fun_args_named ')'  
+```
+
+**Oracle**: [Database PL/SQL Language Reference](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/lnpls/plsql-subprograms.html#GUID-A5DA8CF5-1BCC-4ABE-9B68-DB593FF1D2CC)
+
+----------
+
 - **JSON**
 
 **sqlparse** supports JSONPath expressions that meet the conventions of [**jpparse**](https://github.com/K2InformaticsGmbH/jpparse) in the following grammar rules:

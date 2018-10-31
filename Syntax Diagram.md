@@ -69,6 +69,7 @@ referenced by:
 -   [drop\_user\_def](#drop_user_def "drop_user_def")
 -   [extra](#extra "extra")
 -   [fun\_arg](#fun_arg "fun_arg")
+-   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
 -   [function\_ref](#function_ref "function_ref")
 -   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
 -   [grantee\_revokee](#grantee_revokee "grantee_revokee")
@@ -99,10 +100,11 @@ referenced by:
 
 ````sql
 
-    sql      ::= procedure_call
-               | schema
-               | cursor_def
+    sql      ::= cursor_def
                | manipulative_statement
+               | plsql_block
+               | procedure_call
+               | schema
                | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) when_action
 
 ````
@@ -110,6 +112,86 @@ referenced by:
 referenced by:
 
 -   [sql\_list](#sql_list "sql_list")
+
+
+## plsql\_block: ##
+
+![](diagram/plsql_block.png)
+
+````sql
+
+    plsql_block
+             ::= plsql_body
+
+````
+
+referenced by:
+
+-   [sql](#sql "sql")
+
+
+## plsql\_body: ##
+
+![](diagram/plsql_body.png)
+
+````sql
+
+    plsql_body
+             ::= 'BEGIN' statement_pragma_list 'END'
+
+````
+
+referenced by:
+
+-   [plsql\_block](#plsql_block "plsql_block")
+
+
+## statement\_pragma\_list: ##
+
+![](diagram/statement_pragma_list.png)
+
+````sql
+
+    statement_pragma_list
+             ::= statement_pragma+
+
+````
+
+referenced by:
+
+-   [plsql\_body](#plsql_body "plsql_body")
+
+
+## statement\_pragma: ##
+
+![](diagram/statement_pragma.png)
+
+````sql
+
+    statement_pragma
+             ::= assign_statement
+
+````
+
+referenced by:
+
+-   [statement\_pragma\_list](#statement_pragma_list "statement_pragma_list")
+
+
+## assign\_statement: ##
+
+![](diagram/assign_statement.png)
+
+````sql
+
+    assign_statement
+             ::= parameter ':=' scalar_opt_as_exp ';'
+
+````
+
+referenced by:
+
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## procedure\_call: ##
@@ -1810,6 +1892,7 @@ referenced by:
 
 referenced by:
 
+-   [assign\_statement](#assign_statement "assign_statement")
 -   [assignment](#assignment "assignment")
 -   [case\_when\_exp](#case_when_exp "case_when_exp")
 -   [case\_when\_then](#case_when_then "case_when_then")
@@ -1926,7 +2009,7 @@ referenced by:
 ````sql
 
     function_ref
-             ::= ( NAME ( '.' NAME ( '.' NAME )? )? '(' fun_args? ')' | 'FUNS' ( '(' ( fun_args | '*' | 'DISTINCT' column_ref | 'ALL' scalar_exp )? ')' )? ) JSON*
+             ::= ( NAME ( '.' NAME ( '.' NAME )? )? '(' ( fun_args | fun_args_named )? ')' | 'FUNS' ( '(' ( fun_args | fun_args_named | '*' | 'DISTINCT' column_ref | 'ALL' scalar_exp )? ')' )? ) JSON*
 
 ````
 
@@ -1962,14 +2045,14 @@ referenced by:
 ````sql
 
     fun_arg  ::= '(' fun_arg ')'
-               | function_ref
-               | column_ref
-               | fun_arg ( ( '+' | '-' | '*' | '/' | 'div' | '||' | '=' | COMPARISON ) fun_arg | 'AS' NAME )
-               | ( '+' | '-' ) fun_arg
-               | 'NULL'
                | atom
-               | subquery
                | case_when_exp
+               | column_ref
+               | fun_arg ( 'AS'? NAME | ( '*' | '+' | '-' | '/' | '=' | 'div' | '||' | COMPARISON ) fun_arg )
+               | function_ref
+               | 'NULL'
+               | subquery
+               | ( '+' | '-' ) fun_arg
 
 ````
 
@@ -1977,6 +2060,38 @@ referenced by:
 
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [fun\_args](#fun_args "fun_args")
+
+
+## fun\_args\_named: ##
+
+![](diagram/fun_args_named.png)
+
+````sql
+
+    fun_args_named
+             ::= fun_arg_named ( ',' fun_arg_named )*
+
+````
+
+referenced by:
+
+-   [function\_ref](#function_ref "function_ref")
+
+
+## fun\_arg\_named: ##
+
+![](diagram/fun_arg_named.png)
+
+````sql
+
+    fun_arg_named
+             ::= NAME '=>' ( literal | NAME | parameter )
+
+````
+
+referenced by:
+
+-   [fun\_args\_named](#fun_args_named "fun_args_named")
 
 
 ## literal: ##
@@ -1995,6 +2110,7 @@ referenced by:
 
 -   [atom](#atom "atom")
 -   [column\_def\_opt](#column_def_opt "column_def_opt")
+-   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
 
 
 ## APPROXNUM: ##
@@ -2183,6 +2299,8 @@ referenced by:
 
 referenced by:
 
+-   [assign\_statement](#assign_statement "assign_statement")
+-   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
 -   [parameter\_ref](#parameter_ref "parameter_ref")
 -   [table](#table "table")
 -   [table\_alias](#table_alias "table_alias")

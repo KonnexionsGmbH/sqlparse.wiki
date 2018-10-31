@@ -256,6 +256,8 @@
             
             <li><a href="#fun_arg" title="fun_arg">fun_arg</a></li>
             
+            <li><a href="#fun_arg_named" title="fun_arg_named">fun_arg_named</a></li>
+            
             <li><a href="#function_ref" title="function_ref">function_ref</a></li>
             
             <li><a href="#grantee_identified_by" title="grantee_identified_by">grantee_identified_by</a></li>
@@ -300,14 +302,15 @@
             
             <li><a href="#when_action" title="when_action">when_action</a></li>
             </ul>
-         </p><br><p style="font-size: 14px; font-weight:bold"><a name="sql">sql:</a></p><img border="0" src="diagram/sql.png" height="257" width="511" usemap="#sql.map"><map name="sql.map"><area shape="rect" coords="49,1,161,33" href="#procedure_call" title="procedure_call"><area shape="rect" coords="49,45,117,77" href="#schema" title="schema"><area shape="rect" coords="49,89,137,121" href="#cursor_def" title="cursor_def"><area shape="rect" coords="49,133,223,165" href="#manipulative_statement" title="manipulative_statement"><area shape="rect" coords="361,177,461,209" href="#when_action" title="when_action"></map><p>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="sql">sql:</a></p><img border="0" src="diagram/sql.png" height="301" width="511" usemap="#sql.map"><map name="sql.map"><area shape="rect" coords="49,1,137,33" href="#cursor_def" title="cursor_def"><area shape="rect" coords="49,45,223,77" href="#manipulative_statement" title="manipulative_statement"><area shape="rect" coords="49,89,139,121" href="#plsql_block" title="plsql_block"><area shape="rect" coords="49,133,161,165" href="#procedure_call" title="procedure_call"><area shape="rect" coords="49,177,117,209" href="#schema" title="schema"><area shape="rect" coords="361,221,461,253" href="#when_action" title="when_action"></map><p>
          
          <div class="ebnf">
             
-            <pre><a href="#sql" title="sql" shape="rect">sql</a>      ::= <a href="#procedure_call" title="procedure_call" shape="rect">procedure_call</a>
-           | <a href="#schema" title="schema" shape="rect">schema</a>
-           | <a href="#cursor_def" title="cursor_def" shape="rect">cursor_def</a>
+            <pre><a href="#sql" title="sql" shape="rect">sql</a>      ::= <a href="#cursor_def" title="cursor_def" shape="rect">cursor_def</a>
            | <a href="#manipulative_statement" title="manipulative_statement" shape="rect">manipulative_statement</a>
+           | <a href="#plsql_block" title="plsql_block" shape="rect">plsql_block</a>
+           | <a href="#procedure_call" title="procedure_call" shape="rect">procedure_call</a>
+           | <a href="#schema" title="schema" shape="rect">schema</a>
            | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) <a href="#when_action" title="when_action" shape="rect">when_action</a></pre>
             </div>
          </p>
@@ -317,6 +320,81 @@
          <ul>
             
             <li><a href="#sql_list" title="sql_list">sql_list</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="plsql_block">plsql_block:</a></p><img border="0" src="diagram/plsql_block.png" height="37" width="147" usemap="#plsql_block.map"><map name="plsql_block.map"><area shape="rect" coords="29,1,117,33" href="#plsql_body" title="plsql_body"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#plsql_block" title="plsql_block" shape="rect">plsql_block</a>
+         ::= <a href="#plsql_body" title="plsql_body" shape="rect">plsql_body</a></pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#sql" title="sql">sql</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="plsql_body">plsql_body:</a></p><img border="0" src="diagram/plsql_body.png" height="37" width="379" usemap="#plsql_body.map"><map name="plsql_body.map"><area shape="rect" coords="113,1,281,33" href="#statement_pragma_list" title="statement_pragma_list"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#plsql_body" title="plsql_body" shape="rect">plsql_body</a>
+         ::= 'BEGIN' <a href="#statement_pragma_list" title="statement_pragma_list" shape="rect">statement_pragma_list</a> 'END'</pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#plsql_block" title="plsql_block">plsql_block</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="statement_pragma_list">statement_pragma_list:</a></p><img border="0" src="diagram/statement_pragma_list.png" height="53" width="241" usemap="#statement_pragma_list.map"><map name="statement_pragma_list.map"><area shape="rect" coords="49,17,191,49" href="#statement_pragma" title="statement_pragma"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#statement_pragma_list" title="statement_pragma_list" shape="rect">statement_pragma_list</a>
+         ::= <a href="#statement_pragma" title="statement_pragma" shape="rect">statement_pragma</a>+</pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#plsql_body" title="plsql_body">plsql_body</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="statement_pragma">statement_pragma:</a></p><img border="0" src="diagram/statement_pragma.png" height="37" width="193" usemap="#statement_pragma.map"><map name="statement_pragma.map"><area shape="rect" coords="29,1,163,33" href="#assign_statement" title="assign_statement"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#statement_pragma" title="statement_pragma" shape="rect">statement_pragma</a>
+         ::= <a href="#assign_statement" title="assign_statement" shape="rect">assign_statement</a></pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#statement_pragma_list" title="statement_pragma_list">statement_pragma_list</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="assign_statement">assign_statement:</a></p><img border="0" src="diagram/assign_statement.png" height="37" width="403" usemap="#assign_statement.map"><map name="assign_statement.map"><area shape="rect" coords="29,1,115,33" href="#parameter" title="parameter"><area shape="rect" coords="189,1,329,33" href="#scalar_opt_as_exp" title="scalar_opt_as_exp"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#assign_statement" title="assign_statement" shape="rect">assign_statement</a>
+         ::= <a href="#parameter" title="parameter" shape="rect">parameter</a> ':=' <a href="#scalar_opt_as_exp" title="scalar_opt_as_exp" shape="rect">scalar_opt_as_exp</a> ';'</pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#statement_pragma" title="statement_pragma">statement_pragma</a></li>
             </ul>
          </p><br><p style="font-size: 14px; font-weight:bold"><a name="procedure_call">procedure_call:</a></p><img border="0" src="diagram/procedure_call.png" height="141" width="471" usemap="#procedure_call.map"><map name="procedure_call.map"><area shape="rect" coords="173,17,269,49" href="#function_ref" title="function_ref"><area shape="rect" coords="153,61,217,93" href="#sql_list" title="sql_list"><area shape="rect" coords="123,105,219,137" href="#function_ref" title="function_ref"></map><p>
          
@@ -1982,6 +2060,8 @@
          
          <ul>
             
+            <li><a href="#assign_statement" title="assign_statement">assign_statement</a></li>
+            
             <li><a href="#assignment" title="assignment">assignment</a></li>
             
             <li><a href="#case_when_exp" title="case_when_exp">case_when_exp</a></li>
@@ -2104,12 +2184,12 @@
             
             <li><a href="#target" title="target">target</a></li>
             </ul>
-         </p><br><p style="font-size: 14px; font-weight:bold"><a name="function_ref">function_ref:</a></p><img border="0" src="diagram/function_ref.png" height="375" width="809" usemap="#function_ref.map"><map name="function_ref.map"><area shape="rect" coords="49,35,103,67" href="#NAME" title="NAME"><area shape="rect" coords="187,67,241,99" href="#NAME" title="NAME"><area shape="rect" coords="325,99,379,131" href="#NAME" title="NAME"><area shape="rect" coords="505,67,581,99" href="#fun_args" title="fun_args"><area shape="rect" coords="211,207,287,239" href="#fun_args" title="fun_args"><area shape="rect" coords="317,295,407,327" href="#column_ref" title="column_ref"><area shape="rect" coords="275,339,363,371" href="#scalar_exp" title="scalar_exp"><area shape="rect" coords="707,1,759,33" href="#JSON" title="JSON"></map><p>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="function_ref">function_ref:</a></p><img border="0" src="diagram/function_ref.png" height="431" width="861" usemap="#function_ref.map"><map name="function_ref.map"><area shape="rect" coords="49,35,103,67" href="#NAME" title="NAME"><area shape="rect" coords="187,67,241,99" href="#NAME" title="NAME"><area shape="rect" coords="325,99,379,131" href="#NAME" title="NAME"><area shape="rect" coords="505,67,581,99" href="#fun_args" title="fun_args"><area shape="rect" coords="505,111,633,143" href="#fun_args_named" title="fun_args_named"><area shape="rect" coords="211,219,287,251" href="#fun_args" title="fun_args"><area shape="rect" coords="211,263,339,295" href="#fun_args_named" title="fun_args_named"><area shape="rect" coords="317,351,407,383" href="#column_ref" title="column_ref"><area shape="rect" coords="275,395,363,427" href="#scalar_exp" title="scalar_exp"><area shape="rect" coords="759,1,811,33" href="#JSON" title="JSON"></map><p>
          
          <div class="ebnf">
             
             <pre><a href="#function_ref" title="function_ref" shape="rect">function_ref</a>
-         ::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? )? '(' <a href="#fun_args" title="fun_args" shape="rect">fun_args</a>? ')' | 'FUNS' ( '(' ( <a href="#fun_args" title="fun_args" shape="rect">fun_args</a> | '*' | 'DISTINCT' <a href="#column_ref" title="column_ref" shape="rect">column_ref</a> | 'ALL' <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> )? ')' )? ) <a href="#JSON" title="JSON" shape="rect">JSON</a>*</pre>
+         ::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? )? '(' ( <a href="#fun_args" title="fun_args" shape="rect">fun_args</a> | <a href="#fun_args_named" title="fun_args_named" shape="rect">fun_args_named</a> )? ')' | 'FUNS' ( '(' ( <a href="#fun_args" title="fun_args" shape="rect">fun_args</a> | <a href="#fun_args_named" title="fun_args_named" shape="rect">fun_args_named</a> | '*' | 'DISTINCT' <a href="#column_ref" title="column_ref" shape="rect">column_ref</a> | 'ALL' <a href="#scalar_exp" title="scalar_exp" shape="rect">scalar_exp</a> )? ')' )? ) <a href="#JSON" title="JSON" shape="rect">JSON</a>*</pre>
             </div>
          </p>
       
@@ -2143,19 +2223,19 @@
             
             <li><a href="#function_ref" title="function_ref">function_ref</a></li>
             </ul>
-         </p><br><p style="font-size: 14px; font-weight:bold"><a name="fun_arg">fun_arg:</a></p><img border="0" src="diagram/fun_arg.png" height="785" width="459" usemap="#fun_arg.map"><map name="fun_arg.map"><area shape="rect" coords="95,1,163,33" href="#fun_arg" title="fun_arg"><area shape="rect" coords="49,45,145,77" href="#function_ref" title="function_ref"><area shape="rect" coords="49,89,139,121" href="#column_ref" title="column_ref"><area shape="rect" coords="49,133,117,165" href="#fun_arg" title="fun_arg"><area shape="rect" coords="177,441,281,473" href="#COMPARISON" title="COMPARISON"><area shape="rect" coords="321,133,389,165" href="#fun_arg" title="fun_arg"><area shape="rect" coords="215,485,269,517" href="#NAME" title="NAME"><area shape="rect" coords="139,529,207,561" href="#fun_arg" title="fun_arg"><area shape="rect" coords="49,661,101,693" href="#atom" title="atom"><area shape="rect" coords="49,705,127,737" href="#subquery" title="subquery"><area shape="rect" coords="49,749,171,781" href="#case_when_exp" title="case_when_exp"></map><p>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="fun_arg">fun_arg:</a></p><img border="0" src="diagram/fun_arg.png" height="817" width="459" usemap="#fun_arg.map"><map name="fun_arg.map"><area shape="rect" coords="95,1,163,33" href="#fun_arg" title="fun_arg"><area shape="rect" coords="49,45,101,77" href="#atom" title="atom"><area shape="rect" coords="49,89,171,121" href="#case_when_exp" title="case_when_exp"><area shape="rect" coords="49,133,139,165" href="#column_ref" title="column_ref"><area shape="rect" coords="49,177,117,209" href="#fun_arg" title="fun_arg"><area shape="rect" coords="255,177,309,209" href="#NAME" title="NAME"><area shape="rect" coords="177,561,281,593" href="#COMPARISON" title="COMPARISON"><area shape="rect" coords="321,253,389,285" href="#fun_arg" title="fun_arg"><area shape="rect" coords="49,605,145,637" href="#function_ref" title="function_ref"><area shape="rect" coords="49,693,127,725" href="#subquery" title="subquery"><area shape="rect" coords="139,737,207,769" href="#fun_arg" title="fun_arg"></map><p>
          
          <div class="ebnf">
             
             <pre><a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a>  ::= '(' <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ')'
-           | <a href="#function_ref" title="function_ref" shape="rect">function_ref</a>
-           | <a href="#column_ref" title="column_ref" shape="rect">column_ref</a>
-           | <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( ( '+' | '-' | '*' | '/' | 'div' | '||' | '=' | <a href="#COMPARISON" title="COMPARISON" shape="rect">COMPARISON</a> ) <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> | 'AS' <a href="#NAME" title="NAME" shape="rect">NAME</a> )
-           | ( '+' | '-' ) <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a>
-           | 'NULL'
            | <a href="#atom" title="atom" shape="rect">atom</a>
+           | <a href="#case_when_exp" title="case_when_exp" shape="rect">case_when_exp</a>
+           | <a href="#column_ref" title="column_ref" shape="rect">column_ref</a>
+           | <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> ( 'AS'? <a href="#NAME" title="NAME" shape="rect">NAME</a> | ( '*' | '+' | '-' | '/' | '=' | 'div' | '||' | <a href="#COMPARISON" title="COMPARISON" shape="rect">COMPARISON</a> ) <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a> )
+           | <a href="#function_ref" title="function_ref" shape="rect">function_ref</a>
+           | 'NULL'
            | <a href="#subquery" title="subquery" shape="rect">subquery</a>
-           | <a href="#case_when_exp" title="case_when_exp" shape="rect">case_when_exp</a></pre>
+           | ( '+' | '-' ) <a href="#fun_arg" title="fun_arg" shape="rect">fun_arg</a></pre>
             </div>
          </p>
       
@@ -2166,6 +2246,36 @@
             <li><a href="#fun_arg" title="fun_arg">fun_arg</a></li>
             
             <li><a href="#fun_args" title="fun_args">fun_args</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="fun_args_named">fun_args_named:</a></p><img border="0" src="diagram/fun_args_named.png" height="81" width="219" usemap="#fun_args_named.map"><map name="fun_args_named.map"><area shape="rect" coords="49,45,169,77" href="#fun_arg_named" title="fun_arg_named"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#fun_args_named" title="fun_args_named" shape="rect">fun_args_named</a>
+         ::= <a href="#fun_arg_named" title="fun_arg_named" shape="rect">fun_arg_named</a> ( ',' <a href="#fun_arg_named" title="fun_arg_named" shape="rect">fun_arg_named</a> )*</pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#function_ref" title="function_ref">function_ref</a></li>
+            </ul>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="fun_arg_named">fun_arg_named:</a></p><img border="0" src="diagram/fun_arg_named.png" height="125" width="319" usemap="#fun_arg_named.map"><map name="fun_arg_named.map"><area shape="rect" coords="29,1,83,33" href="#NAME" title="NAME"><area shape="rect" coords="183,1,239,33" href="#literal" title="literal"><area shape="rect" coords="183,45,237,77" href="#NAME" title="NAME"><area shape="rect" coords="183,89,269,121" href="#parameter" title="parameter"></map><p>
+         
+         <div class="ebnf">
+            
+            <pre><a href="#fun_arg_named" title="fun_arg_named" shape="rect">fun_arg_named</a>
+         ::= <a href="#NAME" title="NAME" shape="rect">NAME</a> '=&gt;' ( <a href="#literal" title="literal" shape="rect">literal</a> | <a href="#NAME" title="NAME" shape="rect">NAME</a> | <a href="#parameter" title="parameter" shape="rect">parameter</a> )</pre>
+            </div>
+         </p>
+      
+      <p>referenced by:
+         
+         <ul>
+            
+            <li><a href="#fun_args_named" title="fun_args_named">fun_args_named</a></li>
             </ul>
          </p><br><p style="font-size: 14px; font-weight:bold"><a name="literal">literal:</a></p><img border="0" src="diagram/literal.png" height="125" width="197" usemap="#literal.map"><map name="literal.map"><area shape="rect" coords="49,1,115,33" href="#STRING" title="STRING"><area shape="rect" coords="49,45,117,77" href="#INTNUM" title="INTNUM"><area shape="rect" coords="49,89,147,121" href="#APPROXNUM" title="APPROXNUM"></map><p>
          
@@ -2184,6 +2294,8 @@
             <li><a href="#atom" title="atom">atom</a></li>
             
             <li><a href="#column_def_opt" title="column_def_opt">column_def_opt</a></li>
+            
+            <li><a href="#fun_arg_named" title="fun_arg_named">fun_arg_named</a></li>
             </ul>
          </p><br><p style="font-size: 14px; font-weight:bold"><a name="APPROXNUM">APPROXNUM:</a></p><img border="0" src="diagram/APPROXNUM.png" height="235" width="837"><p>
          
@@ -2386,6 +2498,10 @@
       <p>referenced by:
          
          <ul>
+            
+            <li><a href="#assign_statement" title="assign_statement">assign_statement</a></li>
+            
+            <li><a href="#fun_arg_named" title="fun_arg_named">fun_arg_named</a></li>
             
             <li><a href="#parameter_ref" title="parameter_ref">parameter_ref</a></li>
             

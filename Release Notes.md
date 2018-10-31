@@ -4,22 +4,53 @@ Release Date: dd.mm.2018
 
 ### Grammar changes
 
+- **assign_statement**
+
+```
+New: assign_statement -> parameter ':=' scalar_opt_as_exp ';' : {':=', '$1', '$3'}.
+
+Old: n/a
+```
+
+- **fun_arg_named**
+
+```
+New: fun_arg_named -> NAME '=>' literal   : {'=>', unwrap_bin('$1'), '$3'}.
+     fun_arg_named -> NAME '=>' NAME      : {'=>', unwrap_bin('$1'), unwrap_bin('$3')}.
+     fun_arg_named -> NAME '=>' parameter : {'=>', unwrap_bin('$1'), '$3'}.
+
+Old: n/a
+```
+
+- **fun_args_named**
+
+```
+New: fun_args_named -> fun_arg_named                    : ['$1'].
+     fun_args_named -> fun_arg_named ',' fun_args_named : ['$1' | '$3'].
+
+Old: n/a
+```
+
 - **function_ref**
 
 ```
-New: function_ref -> function_ref JSON                       : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
-     function_ref -> FUNS                                    : {'fun', unwrap_bin('$1'), []}.
-     function_ref -> FUNS '('          ')'                   : {'fun', unwrap_bin('$1'), []}.
-     function_ref -> FUNS '(' '*' ')'                        : {'fun', unwrap_bin('$1'), [<<"*">>]}.
-     function_ref -> FUNS '(' ALL      scalar_exp ')'        : {'fun', unwrap_bin('$1'), [{all,      '$4'}]}.
-     function_ref -> FUNS '(' DISTINCT column_ref ')'        : {'fun', unwrap_bin('$1'), [{distinct, '$4'}]}.
-     function_ref -> FUNS '(' fun_args ')'                   : {'fun', unwrap_bin('$1'), make_list('$3')}.
-     function_ref -> NAME                   '('          ')' : {'fun', unwrap_bin('$1'), []}.
-     function_ref -> NAME                   '(' fun_args ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
-     function_ref -> NAME '.' NAME          '('          ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), []}.
-     function_ref -> NAME '.' NAME          '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
-     function_ref -> NAME '.' NAME '.' NAME '('          ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), []}.
-     function_ref -> NAME '.' NAME '.' NAME '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+New: function_ref -> function_ref JSON                             : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
+     function_ref -> FUNS                                          : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '('                     ')'              : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '(' '*'                 ')'              : {'fun', unwrap_bin('$1'), [<<"*">>]}.
+     function_ref -> FUNS '(' ALL      scalar_exp ')'              : {'fun', unwrap_bin('$1'), [{all,      '$4'}]}.
+     function_ref -> FUNS '(' DISTINCT column_ref ')'              : {'fun', unwrap_bin('$1'), [{distinct, '$4'}]}.
+     function_ref -> FUNS '(' fun_args            ')'              : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> FUNS '(' fun_args_named      ')'              : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME                   '('                ')' : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> NAME                   '(' fun_args       ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME                   '(' fun_args_named ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME '.' NAME          '('                ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), []}.
+     function_ref -> NAME '.' NAME          '(' fun_args       ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
+     function_ref -> NAME '.' NAME          '(' fun_args_named ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
+     function_ref -> NAME '.' NAME '.' NAME '('                ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), []}.
+     function_ref -> NAME '.' NAME '.' NAME '(' fun_args       ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+     function_ref -> NAME '.' NAME '.' NAME '(' fun_args_named ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
 
 Old: function_ref -> function_ref JSON                       : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
      function_ref -> FUNS                                    : {'fun', unwrap_bin('$1'), []}.
@@ -30,6 +61,58 @@ Old: function_ref -> function_ref JSON                       : {'$1', jpparse(li
      function_ref -> NAME                   '(' fun_args ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
      function_ref -> NAME '.' NAME          '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
      function_ref -> NAME '.' NAME '.' NAME '(' fun_args ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+```
+
+- **plsql_block**
+
+```
+New: plsql_block -> plsql_body : '$1'.
+
+Old: n/a
+```
+
+- **plsql_body**
+
+```
+New: plsql_body -> BEGIN statement_pragma_list END : {'plsql_body', '$2'}.
+
+Old: n/a
+```
+
+- **sql**
+
+```
+New: sql -> cursor_def                     : '$1'.
+ 	 sql -> manipulative_statement         : '$1'.
+	 sql -> plsql_block                    : '$1'.
+	 sql -> procedure_call                 : '$1'.
+	 sql -> schema                         : '$1'.
+	 sql -> WHENEVER NOT FOUND when_action : {when_not_found, '$4'}.
+	 sql -> WHENEVER SQLERROR  when_action : {when_sql_err, '$3'}.
+
+Old: sql -> cursor_def                     : '$1'.
+ 	 sql -> manipulative_statement         : '$1'.
+	 sql -> procedure_call                 : '$1'.
+	 sql -> schema                         : '$1'.
+	 sql -> WHENEVER NOT FOUND when_action : {when_not_found, '$4'}.
+	 sql -> WHENEVER SQLERROR  when_action : {when_sql_err, '$3'}.
+```
+
+- **statement_pragma**
+
+```
+New: statement_pragma -> assign_statement : '$1'.
+
+Old: n/a
+```
+
+- **statement_pragma_list**
+
+```
+New: statement_pragma_list ->                       statement_pragma :         ['$1'].
+     statement_pragma_list -> statement_pragma_list statement_pragma : '$1' ++ ['$2'].
+
+Old: n/a
 ```
 
 - **table_coll_expr**
