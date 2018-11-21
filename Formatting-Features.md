@@ -46,19 +46,19 @@ The following options can be used to control the result of the formatting proces
 
 |variable name|possible values|default value|description|
 |:---|:---:|:---:|:---|
-| CASE_IDENTIFIER           | init_cap, keep_unchanged, lower, upper | keep_unchanged | **init_cap**: if the first character of a word is a letter, it is capitalized (words are delimited by underscore characters) | 
+| case_identifier           | init_cap, keep_unchanged, lower, upper | keep_unchanged | **init_cap**: if the first character of a word is a letter, it is capitalized (words are delimited by underscore characters) | 
 |                           |                                        |                | **keep_unchanged**: capitalization remains unchanged | 
 |                           |                                        |                | **lower**: convert all letters to lower case letters | 
 |                           |                                        |                | **upper**: convert all letters to upper case letters | 
-| CASE_KEYWORD              | init_cap, lower, upper                 | upper          | **init_cap**: if the first character of a word is a letter, it is capitalized (words are delimited by spaces and underscore characters) | 
+| case_keyword              | init_cap, lower, upper                 | upper          | **init_cap**: if the first character of a word is a letter, it is capitalized (words are delimited by spaces and underscore characters) | 
 |                           |                                        |                | **lower**: convert all letters to lower case letters | 
 |                           |                                        |                | **upper**: convert all letters to upper case letters | 
-| INDENT_SPACE              | integer value between 1 and 8          | 4              | number of spaces used per indent step | 
-| INDENT_WITH               | spaces, tab                            | spaces         | **spaces**: indent with spaces | 
+| indent_space              | integer value between 1 and 8          | 4              | number of spaces used per indent step | 
+| indent_with               | space, tab                             | space          | **space**: indent with spaces | 
 |                           |                                        |                | **tab**: indent with tabulator characters | 
-| LINE_BREAK_AFTER          | integer value greater or equal to zero | 80             | **0**: no line breaks | 
+| line_break_after          | integer value greater or equal to zero | 80             | **0**: no line breaks | 
 |                           |                                        |                | **>0**: Line breakup immediately after the specified column provided there is a suitable place before (see sections 3 and 4) | 
-| WS_OPERATORS              | true, false                            | true           | **true**: operators are surrounded by spaces | 
+| ws_operators              | true, false                            | true           | **true**: operators are surrounded by spaces | 
 |                           |                                        |                | **false**: operators are not surrounded by spaces | 
 
 The `sqlparse_layout:pretty/2` accepts either a list or a map with formatting options that differ from the default values.
