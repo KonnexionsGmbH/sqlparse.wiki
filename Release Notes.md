@@ -7,7 +7,15 @@ Release Date: dd.mm.2018
 - **assign_statement**
 
 ```
-New: assign_statement -> parameter ':=' scalar_opt_as_exp ';' : {':=', '$1', '$3'}.
+New: n/a
+
+Old: assign_statement -> parameter ':=' scalar_opt_as_exp ';' : {':=', '$1', '$3'}.
+```
+
+- **assignment_statement**
+
+```
+New: assignment_statement -> parameter ':=' scalar_opt_as_exp ';' : {':=', '$1', '$3'}.
 
 Old: n/a
 ```
@@ -101,9 +109,9 @@ Old: sql -> cursor_def                     : '$1'.
 - **statement_pragma**
 
 ```
-New: statement_pragma -> assign_statement : '$1'.
+New: statement_pragma -> assignment_statement : '$1'.
 
-Old: n/a
+Old: statement_pragma -> assignm_statement : '$1'.
 ```
 
 - **statement_pragma_list**
