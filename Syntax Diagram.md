@@ -1,3 +1,34 @@
+## plsql\_block\_sql\_list: ##
+
+![](diagram/plsql_block_sql_list.png)
+
+````sql
+
+    plsql_block_sql_list
+             ::= plsql_block
+               | sql_list
+
+````
+
+no references
+
+
+## plsql\_block: ##
+
+![](diagram/plsql_block.png)
+
+````sql
+
+    plsql_block
+             ::= plsql_body
+
+````
+
+referenced by:
+
+-   [plsql\_block\_sql\_list](#plsql_block_sql_list "plsql_block_sql_list")
+
+
 ## sql\_list: ##
 
 ![](diagram/sql_list.png)
@@ -10,7 +41,7 @@
 
 referenced by:
 
--   [procedure\_call](#procedure_call "procedure_call")
+-   [plsql\_block\_sql\_list](#plsql_block_sql_list "plsql_block_sql_list")
 
 
 ## extra: ##
@@ -100,34 +131,14 @@ referenced by:
 
 ````sql
 
-    sql      ::= cursor_def
-               | manipulative_statement
-               | plsql_block
-               | procedure_call
+    sql      ::= manipulative_statement
                | schema
-               | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) when_action
 
 ````
 
 referenced by:
 
 -   [sql\_list](#sql_list "sql_list")
-
-
-## plsql\_block: ##
-
-![](diagram/plsql_block.png)
-
-````sql
-
-    plsql_block
-             ::= plsql_body
-
-````
-
-referenced by:
-
--   [sql](#sql "sql")
 
 
 ## plsql\_body: ##
@@ -137,7 +148,7 @@ referenced by:
 ````sql
 
     plsql_body
-             ::= 'BEGIN' statement_pragma_list 'END'
+             ::= 'BEGIN' statement_pragma_list 'END' ';'
 
 ````
 
@@ -170,6 +181,21 @@ referenced by:
 
     statement_pragma
              ::= assign_statement
+               | close_statement
+               | commit_statement
+               | cursor_def
+               | delete_statement_positioned
+               | delete_statement_searched
+               | fetch_statement
+               | function_ref
+               | insert_statement
+               | open_statement
+               | procedure_call
+               | rollback_statement
+               | select_statement
+               | update_statement_positioned
+               | update_statement_searched
+               | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) when_action
 
 ````
 
@@ -178,20 +204,18 @@ referenced by:
 -   [statement\_pragma\_list](#statement_pragma_list "statement_pragma_list")
 
 
-## assign\_statement: ##
+## assignment\_statement: ##
 
-![](diagram/assign_statement.png)
+![](diagram/assignment_statement.png)
 
 ````sql
 
-    assign_statement
-             ::= parameter ':=' scalar_opt_as_exp ';'
+    assignment_statement
+             ::= parameter ':=' scalar_opt_as_exp
 
 ````
 
-referenced by:
-
--   [statement\_pragma](#statement_pragma "statement_pragma")
+no references
 
 
 ## procedure\_call: ##
@@ -201,14 +225,13 @@ referenced by:
 ````sql
 
     procedure_call
-             ::= 'BEGIN' ( ( function_ref ';' )+ | sql_list ) 'END'
-               | 'CALL' function_ref
+             ::= 'CALL' function_ref
 
 ````
 
 referenced by:
 
--   [sql](#sql "sql")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## schema: ##
@@ -898,7 +921,7 @@ referenced by:
 
 referenced by:
 
--   [sql](#sql "sql")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## order\_by\_clause: ##
@@ -940,30 +963,25 @@ referenced by:
 ````sql
 
     manipulative_statement
-             ::= close_statement
-               | commit_statement
+             ::= alter_user_def
+               | create_index_def
+               | create_role_def
+               | create_table_def
+               | create_user_def
                | delete_statement_positioned
                | delete_statement_searched
-               | fetch_statement
-               | insert_statement
-               | open_statement
-               | rollback_statement
-               | select_statement
-               | update_statement_positioned
-               | update_statement_searched
-               | create_table_def
-               | create_role_def
-               | create_index_def
-               | create_user_def
+               | drop_index_def
                | drop_role_def
                | drop_table_def
-               | drop_index_def
-               | alter_user_def
                | drop_user_def
-               | view_def
-               | truncate_table
                | grant_def
+               | insert_statement
                | revoke_def
+               | select_statement
+               | truncate_table
+               | update_statement_positioned
+               | update_statement_searched
+               | view_def
 
 ````
 
@@ -1001,7 +1019,7 @@ referenced by:
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## commit\_statement: ##
@@ -1017,7 +1035,7 @@ referenced by:
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## delete\_statement\_positioned: ##
@@ -1034,6 +1052,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## delete\_statement\_searched: ##
@@ -1050,6 +1069,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## fetch\_statement: ##
@@ -1065,7 +1085,7 @@ referenced by:
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## insert\_statement: ##
@@ -1082,6 +1102,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## open\_statement: ##
@@ -1097,7 +1118,7 @@ referenced by:
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## rollback\_statement: ##
@@ -1113,7 +1134,7 @@ referenced by:
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## select\_statement: ##
@@ -1130,6 +1151,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## update\_statement\_positioned: ##
@@ -1146,6 +1168,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## assignment\_commalist: ##
@@ -1195,6 +1218,7 @@ referenced by:
 referenced by:
 
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ## target\_commalist: ##
@@ -1892,8 +1916,8 @@ referenced by:
 
 referenced by:
 
--   [assign\_statement](#assign_statement "assign_statement")
 -   [assignment](#assignment "assignment")
+-   [assignment\_statement](#assignment_statement "assignment_statement")
 -   [case\_when\_exp](#case_when_exp "case_when_exp")
 -   [case\_when\_then](#case_when_then "case_when_then")
 -   [comparison\_predicate](#comparison_predicate "comparison_predicate")
@@ -2020,6 +2044,7 @@ referenced by:
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [procedure\_call](#procedure_call "procedure_call")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 -   [table\_coll\_expr](#table_coll_expr "table_coll_expr")
 
 
@@ -2299,7 +2324,7 @@ referenced by:
 
 referenced by:
 
--   [assign\_statement](#assign_statement "assign_statement")
+-   [assignment\_statement](#assignment_statement "assignment_statement")
 -   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
 -   [parameter\_ref](#parameter_ref "parameter_ref")
 -   [table](#table "table")
@@ -2337,13 +2362,13 @@ referenced by:
 
 referenced by:
 
--   [sql](#sql "sql")
+-   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
 ------------------------------------------------------------------------
 
   --- ---------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
-      ... generated by [Railroad Diagram Generator](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui"){.signature}   [![](diagram/rr-1.52.1729.png)](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")
+      ... generated by [Railroad Diagram Generator](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui"){.signature}   [![](diagram/rr-1.54.1745.png)](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")
   --- ---------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
 
 

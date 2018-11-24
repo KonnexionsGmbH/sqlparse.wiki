@@ -15,7 +15,7 @@ Old: assign_statement -> parameter ':=' scalar_opt_as_exp ';' : {':=', '$1', '$3
 - **assignment_statement**
 
 ```
-New: assignment_statement -> parameter ':=' scalar_opt_as_exp ';' : {':=', '$1', '$3'}.
+New: assignment_statement -> parameter ':=' scalar_opt_as_exp : {':=', '$1', '$3'}.
 
 Old: n/a
 ```
@@ -74,7 +74,65 @@ Old: function_ref -> function_ref JSON                       : {'$1', jpparse(li
 - **plsql_block**
 
 ```
+New: manipulative_statement -> delete_statement_positioned : '$1'.
+     manipulative_statement -> delete_statement_searched   : '$1'.
+     manipulative_statement -> insert_statement            : '$1'.
+     manipulative_statement -> select_statement            : '$1'.
+     manipulative_statement -> update_statement_positioned : '$1'.
+     manipulative_statement -> update_statement_searched   : '$1'.
+     manipulative_statement -> create_table_def            : '$1'.
+     manipulative_statement -> create_role_def             : '$1'.
+     manipulative_statement -> create_index_def            : '$1'.
+     manipulative_statement -> create_user_def             : '$1'.
+     manipulative_statement -> drop_role_def               : '$1'.
+     manipulative_statement -> drop_table_def              : '$1'.
+     manipulative_statement -> drop_index_def              : '$1'.
+     manipulative_statement -> alter_user_def              : '$1'.
+     manipulative_statement -> drop_user_def               : '$1'.
+     manipulative_statement -> view_def                    : '$1'.
+     manipulative_statement -> truncate_table              : '$1'.
+     manipulative_statement -> grant_def                   : '$1'.
+     manipulative_statement -> revoke_def                  : '$1'.
+
+Old: manipulative_statement -> close_statement             : '$1'.
+     manipulative_statement -> commit_statement            : '$1'.
+     manipulative_statement -> delete_statement_positioned : '$1'.
+     manipulative_statement -> delete_statement_searched   : '$1'.
+     manipulative_statement -> fetch_statement             : '$1'.
+     manipulative_statement -> insert_statement            : '$1'.
+     manipulative_statement -> open_statement              : '$1'.
+     manipulative_statement -> rollback_statement          : '$1'.
+     manipulative_statement -> select_statement            : '$1'.
+     manipulative_statement -> update_statement_positioned : '$1'.
+     manipulative_statement -> update_statement_searched   : '$1'.
+     manipulative_statement -> create_table_def            : '$1'.
+     manipulative_statement -> create_role_def             : '$1'.
+     manipulative_statement -> create_index_def            : '$1'.
+     manipulative_statement -> create_user_def             : '$1'.
+     manipulative_statement -> drop_role_def               : '$1'.
+     manipulative_statement -> drop_table_def              : '$1'.
+     manipulative_statement -> drop_index_def              : '$1'.
+     manipulative_statement -> alter_user_def              : '$1'.
+     manipulative_statement -> drop_user_def               : '$1'.
+     manipulative_statement -> view_def                    : '$1'.
+     manipulative_statement -> truncate_table              : '$1'.
+     manipulative_statement -> grant_def                   : '$1'.
+     manipulative_statement -> revoke_def                  : '$1'.
+```
+
+- **plsql_block**
+
+```
 New: plsql_block -> plsql_body : '$1'.
+
+Old: n/a
+```
+
+- **plsql_block_sql_list**
+
+```
+New: plsql_block_sql_list -> plsql_block : '$1'.
+     plsql_block_sql_list -> sql_list    : '$1'.
 
 Old: n/a
 ```
@@ -82,21 +140,26 @@ Old: n/a
 - **plsql_body**
 
 ```
-New: plsql_body -> BEGIN statement_pragma_list END : {'plsql_body', '$2'}.
+New: plsql_body -> BEGIN statement_pragma_list END ';' : {'plsql_body', '$2'}.
 
 Old: n/a
+```
+
+- **procedure_call**
+
+```
+New: procedure_call -> CALL function_ref : {'call procedure',  '$2'}.
+
+Old: procedure_call -> BEGIN function_ref_list END : {'begin procedure', '$2'}.
+     procedure_call -> BEGIN sql_list          END : {'begin procedure', '$2'}.
+     procedure_call -> CALL  function_ref          : {'call procedure',  '$2'}.
 ```
 
 - **sql**
 
 ```
-New: sql -> cursor_def                     : '$1'.
- 	 sql -> manipulative_statement         : '$1'.
-	 sql -> plsql_block                    : '$1'.
-	 sql -> procedure_call                 : '$1'.
-	 sql -> schema                         : '$1'.
-	 sql -> WHENEVER NOT FOUND when_action : {when_not_found, '$4'}.
-	 sql -> WHENEVER SQLERROR  when_action : {when_sql_err, '$3'}.
+New: sql -> manipulative_statement : '$1'.
+     sql -> schema                 : '$1'.
 
 Old: sql -> cursor_def                     : '$1'.
  	 sql -> manipulative_statement         : '$1'.
@@ -109,7 +172,23 @@ Old: sql -> cursor_def                     : '$1'.
 - **statement_pragma**
 
 ```
-New: statement_pragma -> assignment_statement : '$1'.
+New: statement_pragma -> assignment_statement           : '$1'.
+     statement_pragma -> close_statement                : '$1'.
+     statement_pragma -> commit_statement               : '$1'.
+     statement_pragma -> cursor_def                     : '$1'.
+     statement_pragma -> delete_statement_positioned    : '$1'.
+     statement_pragma -> delete_statement_searched      : '$1'.
+     statement_pragma -> fetch_statement                : '$1'.
+     statement_pragma -> function_ref                   : '$1'.
+     statement_pragma -> insert_statement               : '$1'.
+     statement_pragma -> open_statement                 : '$1'.
+     statement_pragma -> procedure_call                 : '$1'.
+     statement_pragma -> rollback_statement             : '$1'.
+     statement_pragma -> select_statement               : '$1'.
+     statement_pragma -> update_statement_positioned    : '$1'.
+     statement_pragma -> update_statement_searched      : '$1'.
+     statement_pragma -> WHENEVER NOT FOUND when_action : {when_not_found, '$4'}.
+     statement_pragma -> WHENEVER SQLERROR  when_action : {when_sql_err, '$3'}.
 
 Old: statement_pragma -> assignm_statement : '$1'.
 ```
@@ -117,8 +196,8 @@ Old: statement_pragma -> assignm_statement : '$1'.
 - **statement_pragma_list**
 
 ```
-New: statement_pragma_list ->                       statement_pragma :         ['$1'].
-     statement_pragma_list -> statement_pragma_list statement_pragma : '$1' ++ ['$2'].
+New: statement_pragma_list ->                       statement_pragma ';' :         [{'$1', ';'}].
+     statement_pragma_list -> statement_pragma_list statement_pragma ';' : '$1' ++ [{'$2', ';'}].
 
 Old: n/a
 ```
