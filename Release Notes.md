@@ -1,6 +1,6 @@
-## Version 4.x.x
+## Version 4.4.0
 
-Release Date: dd.mm.2018
+Release Date: 26.11.2018
 
 ### Grammar changes
 
