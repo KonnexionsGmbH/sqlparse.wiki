@@ -1,7 +1,6 @@
 ### PL/SQL versus SQL
 
-The object for the sqlparse is either an SQL object or a PL/SQL block. The SQL object consists of a list of SQL statements.  
-The PL/SQL block also consists of a list of SQL statements but is bracketed with BEGIN and END in a block. The SQL statements must be terminated with a semicolon with the exception of the SQL object, which consists of only one SQL statement. PL/SQL blocks can be nested at any depth. Not all SQL statements are allowed for both SQL and PL/SQL blocks. For example, the PL/SQL block must not contain DDL statements and the SQL object must not contain COMMIT or ROLLBACK. 
+The object for the sqlparse is either an SQL object or a PL/SQL block. The SQL object consists of a list of SQL statements. The PL/SQL block also consists of a list of SQL statements but is bracketed with BEGIN and END in a block. The SQL statements must be terminated with a semicolon with the exception of the SQL object, which consists of only one SQL statement. PL/SQL blocks can be nested at any depth. Not all SQL statements are allowed for both SQL and PL/SQL blocks. For example, the PL/SQL block must not contain DDL statements and the SQL object must not contain COMMIT or ROLLBACK. 
 
 #### Statements only valid in an SQL object
 
