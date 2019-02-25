@@ -1,6 +1,11 @@
 # sqlparse - LALR grammar based SQL Parser
 
-[![Build Status](https://travis-ci.org/K2InformaticsGmbH/sqlparse.svg?branch=master)](https://travis-ci.org/K2InformaticsGmbH/sqlparse) [![Coverage Status](https://coveralls.io/repos/github/K2InformaticsGmbH/sqlparse/badge.svg?branch=master)](https://coveralls.io/github/K2InformaticsGmbH/sqlparse?branch=master)
+![Travis (.org)](https://img.shields.io/travis/K2InformaticsGmbH/sqlparse.svg)
+![Coveralls github](https://img.shields.io/coveralls/github/K2InformaticsGmbH/sqlparse.svg)
+![GitHub](https://img.shields.io/github/license/K2InformaticsGmbH/sqlparse.svg)
+![GitHub release](https://img.shields.io/github/release/K2InformaticsGmbH/sqlparse.svg)
+![GitHub Release Date](https://img.shields.io/github/release-date/K2InformaticsGmbH/sqlparse.svg)
+![GitHub commits since latest release](https://img.shields.io/github/commits-since/K2InformaticsGmbH/sqlparse/4.3.1.svg)
 
 ### The documentation consists of the following parts:
 
