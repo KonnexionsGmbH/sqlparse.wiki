@@ -1,3 +1,433 @@
+## Version 4.5.0
+
+Release Date: dd.mm.2019
+
+### Grammar changes
+
+- **cluster_name**
+
+```
+New: cluster_name -> NAME          : unwrap_bin('$1').
+     cluster_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **drop_cluster_def**
+
+```
+New: drop_cluster_def -> DROP CLUSTER cluster_name                         : {'drop cluster', '$3', {}}.
+     drop_cluster_def -> DROP CLUSTER cluster_name drop_cluster_extensions : {'drop cluster', '$3', '$4'}.
+
+Old: n/a
+```
+
+- **drop_cluster_extensions**
+
+```
+New: drop_cluster_extensions -> INCLUDING TABLES                     : {'including tables'}.
+     drop_cluster_extensions -> INCLUDING TABLES CASCADE CONSTRAINTS : {'including tables cascade constraints'}.
+
+Old: n/a
+```
+
+- **drop_context_def**
+
+```
+New: drop_context_def -> DROP CONTEXT NAME : {'drop context', unwrap_bin('$3')}.
+
+Old: n/a
+```
+
+- **drop_database_def**
+
+```
+New: drop_database_def -> DROP DATABASE : {'drop database'}.
+
+Old: n/a
+```
+
+- **drop_database_link_def**
+
+```
+New: drop_database_link_def -> DROP        DATABASE LINK NAME : {'drop database link', unwrap_bin('$4'), {}}.
+     drop_database_link_def -> DROP PUBLIC DATABASE LINK NAME : {'drop database link', unwrap_bin('$5'), public}.
+
+Old: n/a
+```
+
+- **drop_directory_def**
+
+```
+New: drop_directory_def -> DROP DIRECTORY NAME : {'drop directory', unwrap_bin('$3')}.
+
+Old: n/a
+```
+
+- **drop_function_def**
+
+```
+New: drop_function_def -> DROP FUNCTION function_name : {'drop function', '$3'}.
+
+Old: n/a
+```
+
+- **drop_index_def**
+
+```
+New: drop_index_def -> DROP INDEX            FROM table                       : {'drop index', {},   '$4', {}}.
+     drop_index_def -> DROP INDEX            FROM table drop_index_extensions : {'drop index', {},   '$4', '$5'}.
+     drop_index_def -> DROP INDEX index_name                                  : {'drop index', '$3', [],   {}}.
+     drop_index_def -> DROP INDEX index_name            drop_index_extensions : {'drop index', '$3', [],   '$4'}.
+     drop_index_def -> DROP INDEX index_name FROM table                       : {'drop index', '$3', '$5', {}}.
+     drop_index_def -> DROP INDEX index_name FROM table drop_index_extensions : {'drop index', '$3', '$5', '$6'}.
+
+Old: drop_index_def -> DROP INDEX            FROM table : {'drop index', {},   '$4'}.
+     drop_index_def -> DROP INDEX index_name            : {'drop index', '$3', []}.
+     drop_index_def -> DROP INDEX index_name FROM table : {'drop index', '$3', '$5'}.
+```
+
+- **drop_index_extensions**
+
+```
+New: drop_index_extensions ->              DEFERRED  INVALIDATION : {'deferred invalidation'}.
+     drop_index_extensions ->              IMMEDIATE INVALIDATION : {'immediate invalidation'}.
+     drop_index_extensions ->        FORCE                        : {'force'}.
+     drop_index_extensions ->        FORCE DEFERRED  INVALIDATION : {'force deferred invalidation'}.
+     drop_index_extensions ->        FORCE IMMEDIATE INVALIDATION : {'force immediate invalidation'}.
+     drop_index_extensions -> ONLINE                              : {'online'}.
+     drop_index_extensions -> ONLINE       DEFERRED  INVALIDATION : {'online deferred invalidation'}.
+     drop_index_extensions -> ONLINE       IMMEDIATE INVALIDATION : {'online immediate invalidation'}.
+     drop_index_extensions -> ONLINE FORCE                        : {'online force'}.
+     drop_index_extensions -> ONLINE FORCE DEFERRED  INVALIDATION : {'online force deferred invalidation'}.
+     drop_index_extensions -> ONLINE FORCE IMMEDIATE INVALIDATION : {'online force immediate invalidation'}.
+
+Old: n/a
+```
+
+- **drop_materialized_view_def**
+
+```
+New: drop_materialized_view_def -> DROP MATERIALIZED VIEW materialized_view_name                : {'drop materialized view', '$4', {}}.
+     drop_materialized_view_def -> DROP MATERIALIZED VIEW materialized_view_name PRESERVE TABLE : {'drop materialized view', '$4', 'preserve table'}.
+
+Old: n/a
+```
+
+- **drop_package_def**
+
+```
+New: drop_package_def -> DROP PACKAGE      package_name : {'drop package', {},   '$3'}.
+     drop_package_def -> DROP PACKAGE BODY package_name : {'drop package', body, '$4'}.
+
+Old: n/a
+```
+
+- **drop_procedure_def**
+
+```
+New: drop_procedure_def -> DROP PROCEDURE procedure_name : {'drop procedure', '$3'}.
+
+Old: n/a
+```
+
+- **drop_profile_def**
+
+```
+New: drop_profile_def -> DROP PROFILE NAME         : {'drop profile', unwrap_bin('$3'), {}}.
+     drop_profile_def -> DROP PROFILE NAME CASCADE : {'drop profile', unwrap_bin('$3'), cascade}.
+
+Old: n/a
+```
+
+- **drop_sequence_def**
+
+```
+New: drop_sequence_def -> DROP SEQUENCE sequence_name : {'drop sequence', '$3'}.
+
+Old: n/a
+```
+
+- **drop_synonym_def**
+
+```
+New: drop_synonym_def -> DROP        SYNONYM synonym_name       : {'drop synonym', '$3', {},     {}}.
+     drop_synonym_def -> DROP        SYNONYM synonym_name FORCE : {'drop synonym', '$3', {},     force}.
+     drop_synonym_def -> DROP PUBLIC SYNONYM synonym_name       : {'drop synonym', '$4', public, {}}.
+     drop_synonym_def -> DROP PUBLIC SYNONYM synonym_name FORCE : {'drop synonym', '$4', public, force}.
+
+Old: n/a
+```
+
+- **drop_table_def**
+
+```
+New: drop_table_def -> DROP      TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},   {},   []}.
+     drop_table_def -> DROP      TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$3'}, {},   '$4', []}.
+     drop_table_def -> DROP      TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP      TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
+     drop_table_def -> DROP NAME TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},   {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$4'}, {},   '$5', unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4', {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$5'}, '$4', '$6', unwrap('$2')}.
+
+Old: drop_table_def -> DROP      TABLE        table_list                  : {'drop table', {'tables', '$3'}, {},   {},   []}.
+     drop_table_def -> DROP      TABLE        table_list restrict_cascade : {'drop table', {'tables', '$3'}, {},   '$4', []}.
+     drop_table_def -> DROP      TABLE exists table_list                  : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP      TABLE exists table_list restrict_cascade : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
+     drop_table_def -> DROP NAME TABLE        table_list                  : {'drop table', {'tables', '$4'}, {},   {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE        table_list restrict_cascade : {'drop table', {'tables', '$4'}, {},   '$5', unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list                  : {'drop table', {'tables', '$5'}, '$4', {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list restrict_cascade : {'drop table', {'tables', '$5'}, '$4', '$6', unwrap('$2')}.
+```
+
+- **drop_table_extensions**
+
+```
+New: drop_table_extensions ->                     PURGE : {'purge'}.
+     drop_table_extensions -> CASCADE CONSTRAINTS       : {'cascade constraints'}.
+     drop_table_extensions -> CASCADE CONSTRAINTS PURGE : {'cascade constraints purge'}.
+
+Old: n/a
+```
+
+- **drop_tablespace_def**
+
+```
+New: drop_tablespace_def -> DROP TABLESPACE NAME                            : {'drop tablespace', unwrap_bin('$3'), {}}.
+     drop_tablespace_def -> DROP TABLESPACE NAME drop_tablespace_extensions : {'drop tablespace', unwrap_bin('$3'), '$4'}.
+
+Old: n/a
+```
+
+- **drop_tablespace_extensions**
+
+```
+New: drop_tablespace_extensions ->            INCLUDING CONTENTS                                    : {'including contents'}.
+     drop_tablespace_extensions ->            INCLUDING CONTENTS                CASCADE CONSTRAINTS : {'including contents cascade constraints'}.
+     drop_tablespace_extensions ->            INCLUDING CONTENTS AND  DATAFILES CASCADE CONSTRAINTS : {'including contents and datafiles cascade constraints'}.
+     drop_tablespace_extensions ->            INCLUDING CONTENTS KEEP DATAFILES CASCADE CONSTRAINTS : {'including contents keep datafiles cascade constraints'}.
+     drop_tablespace_extensions -> DROP QUOTA                                                       : {'drop quota'}.
+     drop_tablespace_extensions -> DROP QUOTA INCLUDING CONTENTS                                    : {'drop quota including contents'}.
+     drop_tablespace_extensions -> DROP QUOTA INCLUDING CONTENTS                CASCADE CONSTRAINTS : {'drop quota including contents cascade constraints'}.
+     drop_tablespace_extensions -> DROP QUOTA INCLUDING CONTENTS AND  DATAFILES CASCADE CONSTRAINTS : {'drop quota including contents and datafiles cascade constraints'}.
+     drop_tablespace_extensions -> DROP QUOTA INCLUDING CONTENTS KEEP DATAFILES CASCADE CONSTRAINTS : {'drop quota including contents keep datafiles cascade constraints'}.
+     drop_tablespace_extensions -> KEEP QUOTA                                                       : {'keep quota'}.
+     drop_tablespace_extensions -> KEEP QUOTA INCLUDING CONTENTS                                    : {'keep quota including contents'}.
+     drop_tablespace_extensions -> KEEP QUOTA INCLUDING CONTENTS                CASCADE CONSTRAINTS : {'keep quota including contents cascade constraints'}.
+     drop_tablespace_extensions -> KEEP QUOTA INCLUDING CONTENTS AND  DATAFILES CASCADE CONSTRAINTS : {'keep quota including contents and datafiles cascade constraints'}.
+     drop_tablespace_extensions -> KEEP QUOTA INCLUDING CONTENTS KEEP DATAFILES CASCADE CONSTRAINTS : {'keep quota including contents keep datafiles cascade constraints'}.
+
+Old: n/a
+```
+
+- **drop_trigger_def**
+
+```
+New: drop_trigger_def -> DROP TRIGGER trigger_name : {'drop trigger', '$3'}.
+
+Old: n/a
+```
+
+- **drop_type_def**
+
+```
+New: drop_type_def -> DROP TYPE type_name          : {'drop type', '$3', {}}.
+     drop_type_def -> DROP TYPE type_name FORCE    : {'drop type', '$3', force}.
+     drop_type_def -> DROP TYPE type_name VALIDATE : {'drop type', '$3', validate}.
+
+Old: n/a
+```
+
+- **drop_type_body_def**
+
+```
+New: drop_type_body_def -> DROP TYPE BODY type_name : {'drop type body', '$4'}.
+
+Old: n/a
+```
+
+- **drop_view_def**
+
+```
+New: drop_view_def -> DROP VIEW table                     : {'drop view', '$3', {}}.
+     drop_view_def -> DROP VIEW table CASCADE CONSTRAINTS : {'drop view', '$3', 'cascade constraint'}.
+
+Old: n/a
+```
+
+- **function_name**
+
+```
+New: function_name -> NAME          : unwrap_bin('$1').
+     function_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **manipulative_statement**
+
+```
+New: manipulative_statement -> alter_user_def              : '$1'.
+     manipulative_statement -> create_index_def            : '$1'.
+     manipulative_statement -> create_role_def             : '$1'.
+     manipulative_statement -> create_table_def            : '$1'.
+     manipulative_statement -> create_user_def             : '$1'.
+     manipulative_statement -> delete_statement_positioned : '$1'.
+     manipulative_statement -> delete_statement_searched   : '$1'.
+     manipulative_statement -> drop_cluster_def            : '$1'.
+     manipulative_statement -> drop_context_def            : '$1'.
+     manipulative_statement -> drop_database_def           : '$1'.
+     manipulative_statement -> drop_database_link_def      : '$1'.
+     manipulative_statement -> drop_directory_def          : '$1'.
+     manipulative_statement -> drop_function_def           : '$1'.
+     manipulative_statement -> drop_index_def              : '$1'.
+     manipulative_statement -> drop_materialized_view_def  : '$1'.
+     manipulative_statement -> drop_package_def            : '$1'.
+     manipulative_statement -> drop_procedure_def          : '$1'.
+     manipulative_statement -> drop_profile_def            : '$1'.
+     manipulative_statement -> drop_role_def               : '$1'.
+     manipulative_statement -> drop_sequence_def           : '$1'.
+     manipulative_statement -> drop_synonym_def            : '$1'.
+     manipulative_statement -> drop_table_def              : '$1'.
+     manipulative_statement -> drop_tablespace_def         : '$1'.
+     manipulative_statement -> drop_trigger_def            : '$1'.
+     manipulative_statement -> drop_type_def               : '$1'.
+     manipulative_statement -> drop_type_body_def          : '$1'.
+     manipulative_statement -> drop_user_def               : '$1'.
+     manipulative_statement -> drop_view_def               : '$1'.
+     manipulative_statement -> grant_def                   : '$1'.
+     manipulative_statement -> insert_statement            : '$1'.
+     manipulative_statement -> revoke_def                  : '$1'.
+     manipulative_statement -> select_statement            : '$1'.
+     manipulative_statement -> truncate_cluster            : '$1'.
+     manipulative_statement -> truncate_table              : '$1'.
+     manipulative_statement -> update_statement_positioned : '$1'.
+     manipulative_statement -> update_statement_searched   : '$1'.
+     manipulative_statement -> view_def                    : '$1'.
+
+Old: manipulative_statement -> alter_user_def              : '$1'.
+     manipulative_statement -> create_index_def            : '$1'.
+     manipulative_statement -> create_role_def             : '$1'.
+     manipulative_statement -> create_table_def            : '$1'.
+     manipulative_statement -> create_user_def             : '$1'.
+     manipulative_statement -> delete_statement_positioned : '$1'.
+     manipulative_statement -> delete_statement_searched   : '$1'.
+     manipulative_statement -> drop_index_def              : '$1'.
+     manipulative_statement -> drop_role_def               : '$1'.
+     manipulative_statement -> drop_table_def              : '$1'.
+     manipulative_statement -> drop_user_def               : '$1'.
+     manipulative_statement -> grant_def                   : '$1'.
+     manipulative_statement -> insert_statement            : '$1'.
+     manipulative_statement -> revoke_def                  : '$1'.
+     manipulative_statement -> select_statement            : '$1'.
+     manipulative_statement -> truncate_table              : '$1'.
+     manipulative_statement -> update_statement_positioned : '$1'.
+     manipulative_statement -> update_statement_searched   : '$1'.
+     manipulative_statement -> view_def                    : '$1'.
+```
+
+- **materialized_view_name**
+
+```
+New: materialized_view_name -> NAME          : unwrap_bin('$1').
+     materialized_view_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **package_name**
+
+```
+New: package_name -> NAME          : unwrap_bin('$1').
+     package_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **procedure_name**
+
+```
+New: procedure_name -> NAME          : unwrap_bin('$1').
+     procedure_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **restrict_cascade**
+
+```
+New: n/a
+
+Old: restrict_cascade -> RESTRICT : restrict.
+     restrict_cascade -> CASCADE  : cascade.
+```
+
+- **sequence_name**
+
+```
+New: sequence_name -> NAME          : unwrap_bin('$1').
+     sequence_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **storage**
+
+```
+New: storage ->  DROP      STORAGE : {storage, drop}.
+     storage ->  DROP  ALL STORAGE : {storage, 'drop all'}.
+     storage ->  REUSE     STORAGE : {storage, reuse}.
+
+Old: storage ->  DROP  STORAGE : {storage, drop}.
+     storage ->  REUSE STORAGE : {storage, reuse}.
+```
+
+- **trigger_name**
+
+```
+New: trigger_name -> NAME          : unwrap_bin('$1').
+     trigger_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
+- **truncate_cluster**
+
+```
+New: truncate_cluster -> TRUNCATE CLUSTER cluster_name         : {'truncate cluster', '$3', {}}.
+     truncate_cluster -> TRUNCATE CLUSTER cluster_name storage : {'truncate cluster', '$3', '$4'}.
+
+Old: n/a
+```
+
+- **truncate_table**
+
+```
+New: truncate_table -> TRUNCATE TABLE table                              : {'truncate table', '$3', {},   {},   {}}.
+     truncate_table -> TRUNCATE TABLE table                      CASCADE : {'truncate table', '$3', {},   {},   cascade}.
+     truncate_table -> TRUNCATE TABLE table              storage         : {'truncate table', '$3', {},   '$4', {}}.
+     truncate_table -> TRUNCATE TABLE table              storage CASCADE : {'truncate table', '$3', {},   '$4', cascade}.
+     truncate_table -> TRUNCATE TABLE table materialized                 : {'truncate table', '$3', '$4', {},   {}}.
+     truncate_table -> TRUNCATE TABLE table materialized         CASCADE : {'truncate table', '$3', '$4', {},   cascade}.
+     truncate_table -> TRUNCATE TABLE table materialized storage         : {'truncate table', '$3', '$4', '$5', {}}.
+     truncate_table -> TRUNCATE TABLE table materialized storage CASCADE : {'truncate table', '$3', '$4', '$5', cascade}.
+
+Old: truncate_table -> TRUNCATE TABLE table                      : {'truncate table', '$3', {},   {}}.
+     truncate_table -> TRUNCATE TABLE table              storage : {'truncate table', '$3', {},   '$4'}.
+     truncate_table -> TRUNCATE TABLE table materialized         : {'truncate table', '$3', '$4', {}}.
+     truncate_table -> TRUNCATE TABLE table materialized storage : {'truncate table', '$3', '$4', '$5'}.
+```
+
+- **type_name**
+
+```
+New: type_name -> NAME          : unwrap_bin('$1').
+     type_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+
+Old: n/a
+```
+
 ## Version 4.4.0
 
 Release Date: 04.03.2019
