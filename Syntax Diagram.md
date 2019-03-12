@@ -4,9 +4,24 @@
 
 ````sql
 
-    plsql_block_sql_list
-             ::= plsql_block
-               | sql_list
+`                                `
+<div>
+
+[plsql\_block\_sql\_list](#plsql_block_sql_list "plsql_block_sql_list")
+
+````
+
+<div>
+
+         ::= [plsql\_block](#plsql_block "plsql_block")
+
+````
+
+<div>
+
+           | [sql\_list](#sql_list "sql_list")
+
+````
 
 ````
 
@@ -19,8 +34,18 @@ no references
 
 ````sql
 
-    plsql_block
-             ::= plsql_body
+`                                `
+<div>
+
+[plsql\_block](#plsql_block "plsql_block")
+
+````
+
+<div>
+
+         ::= [plsql\_body](#plsql_body "plsql_body")
+
+````
 
 ````
 
@@ -35,7 +60,13 @@ referenced by:
 
 ````sql
 
-    sql_list ::= ( sql ';' extra? )+
+`                                `
+<div>
+
+[sql\_list](#sql_list "sql_list") ::= ( [sql](#sql "sql") ';'
+[extra](#extra "extra")? )+
+
+````
 
 ````
 
@@ -50,7 +81,12 @@ referenced by:
 
 ````sql
 
-    extra    ::= NAME ';'
+`                                `
+<div>
+
+[extra](#extra "extra")    ::= [NAME](#NAME "NAME") ';'
+
+````
 
 ````
 
@@ -65,7 +101,12 @@ referenced by:
 
 ````sql
 
-    DBLINK   ::= '"@' [A-Za-z0-9_\$#.@]+ '"'
+`                                `
+<div>
+
+[DBLINK](#DBLINK "DBLINK")   ::= '"@' \[A-Za-z0-9\_\\\$\#.@\]+ '"'
+
+````
 
 ````
 
@@ -80,39 +121,56 @@ referenced by:
 
 ````sql
 
-    NAME     ::= [A-Za-z] [A-Za-z0-9_\$#@~]*
+`                                `
+<div>
+
+[NAME](#NAME "NAME")     ::= \[A-Za-z\] \[A-Za-z0-9\_\\\$\#@\~\]\*
+
+````
 
 ````
 
 referenced by:
 
 -   [alter\_user\_def](#alter_user_def "alter_user_def")
+-   [case\_when\_opt\_as\_exp](#case_when_opt_as_exp "case_when_opt_as_exp")
+-   [cluster\_name](#cluster_name "cluster_name")
 -   [column](#column "column")
 -   [column\_def\_opt](#column_def_opt "column_def_opt")
 -   [column\_ref](#column_ref "column_ref")
--   [create\_index\_def](#create_index_def "create_index_def")
+-   [create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
 -   [create\_role\_def](#create_role_def "create_role_def")
 -   [create\_user\_def](#create_user_def "create_user_def")
 -   [cursor](#cursor "cursor")
 -   [data\_type](#data_type "data_type")
+-   [drop\_context\_def](#drop_context_def "drop_context_def")
+-   [drop\_directory\_def](#drop_directory_def "drop_directory_def")
+-   [drop\_profile\_def](#drop_profile_def "drop_profile_def")
 -   [drop\_role\_def](#drop_role_def "drop_role_def")
 -   [drop\_table\_def](#drop_table_def "drop_table_def")
+-   [drop\_tablespace\_def](#drop_tablespace_def "drop_tablespace_def")
 -   [drop\_user\_def](#drop_user_def "drop_user_def")
 -   [extra](#extra "extra")
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
+-   [function\_name](#function_name "function_name")
 -   [function\_ref](#function_ref "function_ref")
 -   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
 -   [grantee\_revokee](#grantee_revokee "grantee_revokee")
 -   [identified](#identified "identified")
 -   [index\_name](#index_name "index_name")
 -   [join\_ref](#join_ref "join_ref")
+-   [materialized\_view\_name](#materialized_view_name "materialized_view_name")
 -   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
+-   [package\_name](#package_name "package_name")
+-   [procedure\_name](#procedure_name "procedure_name")
 -   [quota](#quota "quota")
 -   [role\_list](#role_list "role_list")
--   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+-   [scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
 -   [schema](#schema "schema")
 -   [select\_field](#select_field "select_field")
+-   [sequence\_name](#sequence_name "sequence_name")
+-   [synonym\_name](#synonym_name "synonym_name")
 -   [system\_privilege](#system_privilege "system_privilege")
 -   [table](#table "table")
 -   [table\_alias](#table_alias "table_alias")
@@ -121,6 +179,9 @@ referenced by:
 -   [table\_ref](#table_ref "table_ref")
 -   [target](#target "target")
 -   [tbl\_type](#tbl_type "tbl_type")
+-   [trigger\_name](#trigger_name "trigger_name")
+-   [type\_name](#type_name "type_name")
+-   [user\_list](#user_list "user_list")
 -   [user\_opt](#user_opt "user_opt")
 -   [when\_action](#when_action "when_action")
 
@@ -131,8 +192,19 @@ referenced by:
 
 ````sql
 
-    sql      ::= manipulative_statement
-               | schema
+`                                `
+<div>
+
+[sql](#sql "sql")      ::=
+[manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+````
+
+<div>
+
+           | [schema](#schema "schema")
+
+````
 
 ````
 
@@ -147,8 +219,20 @@ referenced by:
 
 ````sql
 
-    plsql_body
-             ::= 'BEGIN' statement_pragma_list 'END' ';'
+`                                `
+<div>
+
+[plsql\_body](#plsql_body "plsql_body")
+
+````
+
+<div>
+
+         ::= 'BEGIN'
+[statement\_pragma\_list](#statement_pragma_list "statement_pragma_list")
+'END' ';'
+
+````
 
 ````
 
@@ -163,8 +247,18 @@ referenced by:
 
 ````sql
 
-    statement_pragma_list
-             ::= statement_pragma+
+`                                `
+<div>
+
+[statement\_pragma\_list](#statement_pragma_list "statement_pragma_list")
+
+````
+
+<div>
+
+         ::= [statement\_pragma](#statement_pragma "statement_pragma")+
+
+````
 
 ````
 
@@ -179,23 +273,114 @@ referenced by:
 
 ````sql
 
-    statement_pragma
-             ::= assign_statement
-               | close_statement
-               | commit_statement
-               | cursor_def
-               | delete_statement_positioned
-               | delete_statement_searched
-               | fetch_statement
-               | function_ref
-               | insert_statement
-               | open_statement
-               | procedure_call
-               | rollback_statement
-               | select_statement
-               | update_statement_positioned
-               | update_statement_searched
-               | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' ) when_action
+`                                `
+<div>
+
+[statement\_pragma](#statement_pragma "statement_pragma")
+
+````
+
+<div>
+
+         ::= [assign\_statement](#assign_statement "assign_statement")
+
+````
+
+<div>
+
+           | [close\_statement](#close_statement "close_statement")
+
+````
+
+<div>
+
+           | [commit\_statement](#commit_statement "commit_statement")
+
+````
+
+<div>
+
+           | [cursor\_def](#cursor_def "cursor_def")
+
+````
+
+<div>
+
+           |
+[delete\_statement\_positioned](#delete_statement_positioned "delete_statement_positioned")
+
+````
+
+<div>
+
+           |
+[delete\_statement\_searched](#delete_statement_searched "delete_statement_searched")
+
+````
+
+<div>
+
+           | [fetch\_statement](#fetch_statement "fetch_statement")
+
+````
+
+<div>
+
+           | [function\_ref](#function_ref "function_ref")
+
+````
+
+<div>
+
+           | [insert\_statement](#insert_statement "insert_statement")
+
+````
+
+<div>
+
+           | [open\_statement](#open_statement "open_statement")
+
+````
+
+<div>
+
+           | [procedure\_call](#procedure_call "procedure_call")
+
+````
+
+<div>
+
+           |
+[rollback\_statement](#rollback_statement "rollback_statement")
+
+````
+
+<div>
+
+           | [select\_statement](#select_statement "select_statement")
+
+````
+
+<div>
+
+           |
+[update\_statement\_positioned](#update_statement_positioned "update_statement_positioned")
+
+````
+
+<div>
+
+           |
+[update\_statement\_searched](#update_statement_searched "update_statement_searched")
+
+````
+
+<div>
+
+           | 'WHENEVER' ( 'NOT' 'FOUND' | 'SQLERROR' )
+[when\_action](#when_action "when_action")
+
+````
 
 ````
 
@@ -210,8 +395,19 @@ referenced by:
 
 ````sql
 
-    assignment_statement
-             ::= parameter ':=' scalar_opt_as_exp
+`                                `
+<div>
+
+[assignment\_statement](#assignment_statement "assignment_statement")
+
+````
+
+<div>
+
+         ::= [parameter](#parameter "parameter") ':='
+[scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
+
+````
 
 ````
 
@@ -224,8 +420,18 @@ no references
 
 ````sql
 
-    procedure_call
-             ::= 'CALL' function_ref
+`                                `
+<div>
+
+[procedure\_call](#procedure_call "procedure_call")
+
+````
+
+<div>
+
+         ::= 'CALL' [function\_ref](#function_ref "function_ref")
+
+````
 
 ````
 
@@ -240,7 +446,14 @@ referenced by:
 
 ````sql
 
-    schema   ::= 'CREATE' 'SCHEMA' 'AUTHORIZATION' NAME schema_element*
+`                                `
+<div>
+
+[schema](#schema "schema")   ::= 'CREATE' 'SCHEMA' 'AUTHORIZATION'
+[NAME](#NAME "NAME")
+[schema\_element\_list](#schema_element_list "schema_element_list")?
+
+````
 
 ````
 
@@ -249,16 +462,24 @@ referenced by:
 -   [sql](#sql "sql")
 
 
-## schema\_element: ##
+## schema\_element\_list: ##
 
-![](diagram/schema_element.png)
+![](diagram/schema_element_list.png)
 
 ````sql
 
-    schema_element
-             ::= create_table_def
-               | view_def
-               | grant_def
+`                                `
+<div>
+
+[schema\_element\_list](#schema_element_list "schema_element_list")
+
+````
+
+<div>
+
+         ::= [schema\_element](#schema_element "schema_element")+
+
+````
 
 ````
 
@@ -267,14 +488,62 @@ referenced by:
 -   [schema](#schema "schema")
 
 
+## schema\_element: ##
+
+![](diagram/schema_element.png)
+
+````sql
+
+`                                `
+<div>
+
+[schema\_element](#schema_element "schema_element")
+
+````
+
+<div>
+
+         ::= [create\_table\_def](#create_table_def "create_table_def")
+
+````
+
+<div>
+
+           | [view\_def](#view_def "view_def")
+
+````
+
+<div>
+
+           | [grant\_def](#grant_def "grant_def")
+
+````
+
+````
+
+referenced by:
+
+-   [schema\_element\_list](#schema_element_list "schema_element_list")
+
+
 ## create\_role\_def: ##
 
 ![](diagram/create_role_def.png)
 
 ````sql
 
-    create_role_def
-             ::= 'CREATE' 'ROLE' NAME
+`                                `
+<div>
+
+[create\_role\_def](#create_role_def "create_role_def")
+
+````
+
+<div>
+
+         ::= 'CREATE' 'ROLE' [NAME](#NAME "NAME")
+
+````
 
 ````
 
@@ -289,8 +558,22 @@ referenced by:
 
 ````sql
 
-    create_table_def
-             ::= 'CREATE' tbl_scope? tbl_type? 'TABLE' table '(' ( base_table_element ( ',' base_table_element )* )? ')'
+`                                `
+<div>
+
+[create\_table\_def](#create_table_def "create_table_def")
+
+````
+
+<div>
+
+         ::= 'CREATE' [create\_opts](#create_opts "create_opts")?
+'TABLE' [table](#table "table") '(' (
+[base\_table\_element](#base_table_element "base_table_element") ( ','
+[base\_table\_element](#base_table_element "base_table_element") )\* )?
+')'
+
+````
 
 ````
 
@@ -306,8 +589,20 @@ referenced by:
 
 ````sql
 
-    create_user_def
-             ::= 'CREATE' 'USER' NAME identified user_opt*
+`                                `
+<div>
+
+[create\_user\_def](#create_user_def "create_user_def")
+
+````
+
+<div>
+
+         ::= 'CREATE' 'USER' [NAME](#NAME "NAME")
+[identified](#identified "identified")
+[user\_opts\_list](#user_opts_list "user_opts_list")?
+
+````
 
 ````
 
@@ -316,14 +611,30 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 
-## drop\_table\_def: ##
+## create\_index\_def: ##
 
-![](diagram/drop_table_def.png)
+![](diagram/create_index_def.png)
 
 ````sql
 
-    drop_table_def
-             ::= 'DROP' NAME? 'TABLE' ( 'IF' 'EXISTS' )? table ( ',' table )* ( 'RESTRICT' | 'CASCADE' )?
+`                                `
+<div>
+
+[create\_index\_def](#create_index_def "create_index_def")
+
+````
+
+<div>
+
+         ::= 'CREATE'
+[create\_index\_opts](#create_index_opts "create_index_opts")? 'INDEX'
+[index\_name](#index_name "index_name")? 'ON'
+[table\_alias](#table_alias "table_alias")
+[create\_index\_spec](#create_index_spec "create_index_spec")?
+[create\_index\_norm](#create_index_norm "create_index_norm")?
+[create\_index\_filter](#create_index_filter "create_index_filter")?
+
+````
 
 ````
 
@@ -332,36 +643,48 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 
-## drop\_role\_def: ##
+## create\_index\_opts: ##
 
-![](diagram/drop_role_def.png)
+![](diagram/create_index_opts.png)
 
 ````sql
 
-    drop_role_def
-             ::= 'DROP' 'ROLE' NAME
+`                                `
+<div>
+
+[create\_index\_opts](#create_index_opts "create_index_opts")
+
+````
+
+<div>
+
+         ::= 'BITMAP'
+
+````
+
+<div>
+
+           | 'HASHMAP'
+
+````
+
+<div>
+
+           | 'KEYLIST'
+
+````
+
+<div>
+
+           | 'UNIQUE'
+
+````
 
 ````
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
-
-
-## drop\_index\_def: ##
-
-![](diagram/drop_index_def.png)
-
-````sql
-
-    drop_index_def
-             ::= 'DROP' 'INDEX' ( index_name? 'FROM' table | index_name )
-
-````
-
-referenced by:
-
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [create\_index\_def](#create_index_def "create_index_def")
 
 
 ## index\_name: ##
@@ -370,8 +693,18 @@ referenced by:
 
 ````sql
 
-    index_name
-             ::= NAME ( '.' NAME )?
+`                                `
+<div>
+
+[index\_name](#index_name "index_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
 
 ````
 
@@ -381,20 +714,89 @@ referenced by:
 -   [drop\_index\_def](#drop_index_def "drop_index_def")
 
 
-## create\_index\_def: ##
+## create\_index\_spec: ##
 
-![](diagram/create_index_def.png)
+![](diagram/create_index_spec.png)
 
 ````sql
 
-    create_index_def
-             ::= 'CREATE' ( 'BITMAP' | 'KEYLIST' | 'HASHMAP' | 'UNIQUE' )? 'INDEX' index_name? 'ON' table_alias ( '(' NAME JSON? ( ',' NAME JSON? )* ')' )? ( 'NORM_WITH' STRING )? ( 'FILTER_WITH' STRING )?
+`                                `
+<div>
+
+[create\_index\_spec](#create_index_spec "create_index_spec")
+
+````
+
+<div>
+
+         ::= '('
+[create\_index\_spec\_items](#create_index_spec_items "create_index_spec_items")
+')'
+
+````
 
 ````
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [create\_index\_def](#create_index_def "create_index_def")
+
+
+## create\_index\_spec\_items: ##
+
+![](diagram/create_index_spec_items.png)
+
+````sql
+
+`                                `
+<div>
+
+[create\_index\_spec\_items](#create_index_spec_items "create_index_spec_items")
+
+````
+
+<div>
+
+         ::=
+[create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
+( ','
+[create\_index\_spec\_items](#create_index_spec_items "create_index_spec_items")
+)\*
+
+````
+
+````
+
+referenced by:
+
+-   [create\_index\_spec](#create_index_spec "create_index_spec")
+-   [create\_index\_spec\_items](#create_index_spec_items "create_index_spec_items")
+
+
+## create\_index\_spec\_column: ##
+
+![](diagram/create_index_spec_column.png)
+
+````sql
+
+`                                `
+<div>
+
+[create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") [JSON](#JSON "JSON")?
+
+````
+
+````
+
+referenced by:
+
+-   [create\_index\_spec\_items](#create_index_spec_items "create_index_spec_items")
 
 
 ## JSON: ##
@@ -403,17 +805,49 @@ referenced by:
 
 ````sql
 
-    JSON     ::= '|' [:{\[#] [^|]+ '|'
+`                                `
+<div>
+
+[JSON](#JSON "JSON")     ::= '|' \[:{\\\[\#\] \[\^|\]+ '|'
+
+````
 
 ````
 
 referenced by:
 
 -   [column\_ref](#column_ref "column_ref")
--   [create\_index\_def](#create_index_def "create_index_def")
+-   [create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
 -   [function\_ref](#function_ref "function_ref")
 -   [query\_term](#query_term "query_term")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+
+
+## create\_index\_norm: ##
+
+![](diagram/create_index_norm.png)
+
+````sql
+
+`                                `
+<div>
+
+[create\_index\_norm](#create_index_norm "create_index_norm")
+
+````
+
+<div>
+
+         ::= [NORM\_WITH](#NORM_WITH "NORM_WITH")
+[STRING](#STRING "STRING")
+
+````
+
+````
+
+referenced by:
+
+-   [create\_index\_def](#create_index_def "create_index_def")
 
 
 ## STRING: ##
@@ -422,21 +856,95 @@ referenced by:
 
 ````sql
 
-    STRING   ::= 'fun' [A-Za-z0-9,_]* '.'* '->' '.'* 'end.'
-               | 'fun\s' ['A-Za-z0-9_]+ ':' ['A-Za-z0-9_]+ '/' [0-9]+ '.'
-               | "'" [^\']* "''**"
+`                                `
+<div>
+
+[STRING](#STRING "STRING")   ::= 'fun' \[A-Za-z0-9,\_\]\* '.'\* '-&gt;'
+'.'\* 'end.'
+
+````
+
+<div>
+
+           | 'fun\\s' \['A-Za-z0-9\_\]+ ':' \['A-Za-z0-9\_\]+ '/'
+
+````
+
+<div>
+
+           | "'" \[\^\\'\]\* "''\*\*"
+
+````
 
 ````
 
 referenced by:
 
--   [column](#column "column")
--   [create\_index\_def](#create_index_def "create_index_def")
+-   [create\_index\_filter](#create_index_filter "create_index_filter")
+-   [create\_index\_norm](#create_index_norm "create_index_norm")
 -   [data\_type](#data_type "data_type")
 -   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
 -   [literal](#literal "literal")
--   [table](#table "table")
--   [table\_alias](#table_alias "table_alias")
+
+
+## create\_index\_filter: ##
+
+![](diagram/create_index_filter.png)
+
+````sql
+
+`                                `
+<div>
+
+[create\_index\_filter](#create_index_filter "create_index_filter")
+
+````
+
+<div>
+
+         ::= [FILTER\_WITH](#FILTER_WITH "FILTER_WITH")
+[STRING](#STRING "STRING")
+
+````
+
+````
+
+referenced by:
+
+-   [create\_index\_def](#create_index_def "create_index_def")
+
+
+## create\_opts: ##
+
+![](diagram/create_opts.png)
+
+````sql
+
+`                                `
+<div>
+
+[create\_opts](#create_opts "create_opts")
+
+````
+
+<div>
+
+         ::= [tbl\_scope](#tbl_scope "tbl_scope")
+[tbl\_type](#tbl_type "tbl_type")?
+
+````
+
+<div>
+
+           | [tbl\_type](#tbl_type "tbl_type")
+
+````
+
+````
+
+referenced by:
+
+-   [create\_table\_def](#create_table_def "create_table_def")
 
 
 ## tbl\_scope: ##
@@ -445,16 +953,36 @@ referenced by:
 
 ````sql
 
-    tbl_scope
-             ::= 'LOCAL'
-               | 'CLUSTER'
-               | 'SCHEMA'
+`                                `
+<div>
+
+[tbl\_scope](#tbl_scope "tbl_scope")
+
+````
+
+<div>
+
+         ::= 'LOCAL'
+
+````
+
+<div>
+
+           | 'CLUSTER'
+
+````
+
+<div>
+
+           | 'SCHEMA'
+
+````
 
 ````
 
 referenced by:
 
--   [create\_table\_def](#create_table_def "create_table_def")
+-   [create\_opts](#create_opts "create_opts")
 
 
 ## tbl\_type: ##
@@ -463,16 +991,36 @@ referenced by:
 
 ````sql
 
-    tbl_type ::= 'SET'
-               | 'ORDERED_SET'
-               | 'BAG'
-               | NAME
+`                                `
+<div>
+
+[tbl\_type](#tbl_type "tbl_type") ::= 'SET'
+
+````
+
+<div>
+
+           | 'ORDERED\_SET'
+
+````
+
+<div>
+
+           | 'BAG'
+
+````
+
+<div>
+
+           | [NAME](#NAME "NAME")
+
+````
 
 ````
 
 referenced by:
 
--   [create\_table\_def](#create_table_def "create_table_def")
+-   [create\_opts](#create_opts "create_opts")
 
 
 ## alter\_user\_def: ##
@@ -481,8 +1029,21 @@ referenced by:
 
 ````sql
 
-    alter_user_def
-             ::= 'ALTER' 'USER' NAME ( ( ',' NAME )* proxy_clause | spec_item+ | NAME NAME )
+`                                `
+<div>
+
+[alter\_user\_def](#alter_user_def "alter_user_def")
+
+````
+
+<div>
+
+         ::= 'ALTER' 'USER' ( [user\_list](#user_list "user_list")
+[proxy\_clause](#proxy_clause "proxy_clause") | [NAME](#NAME "NAME") (
+[spec\_list](#spec_list "spec_list") | [NAME](#NAME "NAME")
+[NAME](#NAME "NAME") ) )
+
+````
 
 ````
 
@@ -491,20 +1052,30 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 
-## drop\_user\_def: ##
+## user\_list: ##
 
-![](diagram/drop_user_def.png)
+![](diagram/user_list.png)
 
 ````sql
 
-    drop_user_def
-             ::= 'DROP' 'USER' NAME 'CASCADE'?
+`                                `
+<div>
+
+[user\_list](#user_list "user_list")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( ',' [NAME](#NAME "NAME") )\*
+
+````
 
 ````
 
 referenced by:
 
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+-   [alter\_user\_def](#alter_user_def "alter_user_def")
 
 
 ## proxy\_clause: ##
@@ -513,8 +1084,19 @@ referenced by:
 
 ````sql
 
-    proxy_clause
-             ::= ( 'GRANT' | 'REVOKE' ) 'CONNECT' 'THROUGH' ( 'ENTERPRISE' 'USERS' | db_user_proxy )
+`                                `
+<div>
+
+[proxy\_clause](#proxy_clause "proxy_clause")
+
+````
+
+<div>
+
+         ::= ( 'GRANT' | 'REVOKE' ) 'CONNECT' 'THROUGH' ( 'ENTERPRISE'
+'USERS' | [db\_user\_proxy](#db_user_proxy "db_user_proxy") )
+
+````
 
 ````
 
@@ -529,9 +1111,25 @@ referenced by:
 
 ````sql
 
-    db_user_proxy
-             ::= proxy_with
-               | proxy_with? 'AUTHENTICATION' 'REQUIRED'
+`                                `
+<div>
+
+[db\_user\_proxy](#db_user_proxy "db_user_proxy")
+
+````
+
+<div>
+
+         ::= [proxy\_with](#proxy_with "proxy_with")
+[proxy\_auth\_req](#proxy_auth_req "proxy_auth_req")?
+
+````
+
+<div>
+
+           | [proxy\_auth\_req](#proxy_auth_req "proxy_auth_req")
+
+````
 
 ````
 
@@ -546,8 +1144,19 @@ referenced by:
 
 ````sql
 
-    proxy_with
-             ::= 'WITH' ( 'NO' 'ROLES' | 'ROLE' ( 'ALL' 'EXCEPT' )? role_list )
+`                                `
+<div>
+
+[proxy\_with](#proxy_with "proxy_with")
+
+````
+
+<div>
+
+         ::= 'WITH' ( 'NO' 'ROLES' | 'ROLE' ( 'ALL' 'EXCEPT' )?
+[role\_list](#role_list "role_list") )
+
+````
 
 ````
 
@@ -556,16 +1165,50 @@ referenced by:
 -   [db\_user\_proxy](#db_user_proxy "db_user_proxy")
 
 
-## spec\_item: ##
+## proxy\_auth\_req: ##
 
-![](diagram/spec_item.png)
+![](diagram/proxy_auth_req.png)
 
 ````sql
 
-    spec_item
-             ::= identified
-               | user_opt
-               | user_role
+`                                `
+<div>
+
+[proxy\_auth\_req](#proxy_auth_req "proxy_auth_req")
+
+````
+
+<div>
+
+         ::= 'AUTHENTICATION' 'REQUIRED'
+
+````
+
+````
+
+referenced by:
+
+-   [db\_user\_proxy](#db_user_proxy "db_user_proxy")
+
+
+## spec\_list: ##
+
+![](diagram/spec_list.png)
+
+````sql
+
+`                                `
+<div>
+
+[spec\_list](#spec_list "spec_list")
+
+````
+
+<div>
+
+         ::= [spec\_item](#spec_item "spec_item")+
+
+````
 
 ````
 
@@ -574,14 +1217,64 @@ referenced by:
 -   [alter\_user\_def](#alter_user_def "alter_user_def")
 
 
+## spec\_item: ##
+
+![](diagram/spec_item.png)
+
+````sql
+
+`                                `
+<div>
+
+[spec\_item](#spec_item "spec_item")
+
+````
+
+<div>
+
+         ::= [identified](#identified "identified")
+
+````
+
+<div>
+
+           | [user\_opt](#user_opt "user_opt")
+
+````
+
+<div>
+
+           | [user\_role](#user_role "user_role")
+
+````
+
+````
+
+referenced by:
+
+-   [spec\_list](#spec_list "spec_list")
+
+
 ## user\_role: ##
 
 ![](diagram/user_role.png)
 
 ````sql
 
-    user_role
-             ::= 'DEFAULT' 'ROLE' ( 'ALL' ( 'EXCEPT' role_list )? | NONE | role_list )
+`                                `
+<div>
+
+[user\_role](#user_role "user_role")
+
+````
+
+<div>
+
+         ::= 'DEFAULT' 'ROLE' ( 'ALL' ( 'EXCEPT'
+[role\_list](#role_list "role_list") )? | [NONE](#NONE "NONE") |
+[role\_list](#role_list "role_list") )
+
+````
 
 ````
 
@@ -596,8 +1289,18 @@ referenced by:
 
 ````sql
 
-    role_list
-             ::= NAME ( ',' NAME )*
+`                                `
+<div>
+
+[role\_list](#role_list "role_list")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( ',' [NAME](#NAME "NAME") )\*
+
+````
 
 ````
 
@@ -613,8 +1316,20 @@ referenced by:
 
 ````sql
 
-    identified
-             ::= IDENTIFIED ( ( 'BY' | EXTERNALLY 'AS' ) NAME | 'GLOBALLY' ( 'AS' NAME )? )
+`                                `
+<div>
+
+[identified](#identified "identified")
+
+````
+
+<div>
+
+         ::= [IDENTIFIED](#IDENTIFIED "IDENTIFIED") ( ( 'BY' |
+[EXTERNALLY](#EXTERNALLY "EXTERNALLY") 'AS' ) [NAME](#NAME "NAME") |
+'GLOBALLY' ( 'AS' [NAME](#NAME "NAME") )? )
+
+````
 
 ````
 
@@ -622,6 +1337,32 @@ referenced by:
 
 -   [create\_user\_def](#create_user_def "create_user_def")
 -   [spec\_item](#spec_item "spec_item")
+
+
+## user\_opts\_list: ##
+
+![](diagram/user_opts_list.png)
+
+````sql
+
+`                                `
+<div>
+
+[user\_opts\_list](#user_opts_list "user_opts_list")
+
+````
+
+<div>
+
+         ::= [user\_opt](#user_opt "user_opt")+
+
+````
+
+````
+
+referenced by:
+
+-   [create\_user\_def](#create_user_def "create_user_def")
 
 
 ## user\_opt: ##
@@ -630,24 +1371,46 @@ referenced by:
 
 ````sql
 
-    user_opt ::= ( ( 'DEFAULT' | 'TEMPORARY' ) 'TABLESPACE' | 'PROFILE' ) NAME
-               | quota+
+`                                `
+<div>
+
+[user\_opt](#user_opt "user_opt") ::= ( ( 'DEFAULT' | 'TEMPORARY' )
+'TABLESPACE' | 'PROFILE' ) [NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | [quota\_list](#quota_list "quota_list")
+
+````
 
 ````
 
 referenced by:
 
--   [create\_user\_def](#create_user_def "create_user_def")
 -   [spec\_item](#spec_item "spec_item")
+-   [user\_opts\_list](#user_opts_list "user_opts_list")
 
 
-## quota: ##
+## quota\_list: ##
 
-![](diagram/quota.png)
+![](diagram/quota_list.png)
 
 ````sql
 
-    quota    ::= 'QUOTA' ( 'UNLIMITED' | INTNUM NAME? ) 'ON' NAME
+`                                `
+<div>
+
+[quota\_list](#quota_list "quota_list")
+
+````
+
+<div>
+
+         ::= [quota](#quota "quota")+
+
+````
 
 ````
 
@@ -656,13 +1419,40 @@ referenced by:
 -   [user\_opt](#user_opt "user_opt")
 
 
+## quota: ##
+
+![](diagram/quota.png)
+
+````sql
+
+`                                `
+<div>
+
+[quota](#quota "quota")    ::= 'QUOTA' ( 'UNLIMITED' |
+[INTNUM](#INTNUM "INTNUM") [NAME](#NAME "NAME")? ) 'ON'
+[NAME](#NAME "NAME")
+
+````
+
+````
+
+referenced by:
+
+-   [quota\_list](#quota_list "quota_list")
+
+
 ## INTNUM: ##
 
 ![](diagram/INTNUM.png)
 
 ````sql
 
-    INTNUM   ::= [0-9]+
+`                                `
+<div>
+
+[INTNUM](#INTNUM "INTNUM")   ::= \[0-9\]+
+
+````
 
 ````
 
@@ -673,20 +1463,109 @@ referenced by:
 -   [sgn\_num](#sgn_num "sgn_num")
 
 
+## table\_list: ##
+
+![](diagram/table_list.png)
+
+````sql
+
+`                                `
+<div>
+
+[table\_list](#table_list "table_list")
+
+````
+
+<div>
+
+         ::= [table](#table "table") ( ',' [table](#table "table") )\*
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_table\_def](#drop_table_def "drop_table_def")
+
+
+## exists: ##
+
+![](diagram/exists.png)
+
+````sql
+
+`                                `
+<div>
+
+[exists](#exists "exists")   ::= 'IF' 'EXISTS'
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_table\_def](#drop_table_def "drop_table_def")
+
+
+## base\_table\_element\_commalist: ##
+
+![](diagram/base_table_element_commalist.png)
+
+````sql
+
+`                                `
+<div>
+
+[base\_table\_element\_commalist](#base_table_element_commalist "base_table_element_commalist")
+
+````
+
+<div>
+
+         ::=
+[base\_table\_element](#base_table_element "base_table_element") ( ','
+[base\_table\_element](#base_table_element "base_table_element") )\*
+
+````
+
+````
+
+no references
+
+
 ## base\_table\_element: ##
 
 ![](diagram/base_table_element.png)
 
 ````sql
 
-    base_table_element
-             ::= column_def
-               | table_constraint_def
+`                                `
+<div>
+
+[base\_table\_element](#base_table_element "base_table_element")
+
+````
+
+<div>
+
+         ::= [column\_def](#column_def "column_def")
+
+````
+
+<div>
+
+           |
+[table\_constraint\_def](#table_constraint_def "table_constraint_def")
+
+````
 
 ````
 
 referenced by:
 
+-   [base\_table\_element\_commalist](#base_table_element_commalist "base_table_element_commalist")
 -   [create\_table\_def](#create_table_def "create_table_def")
 
 
@@ -696,8 +1575,20 @@ referenced by:
 
 ````sql
 
-    column_def
-             ::= column data_type column_def_opt*
+`                                `
+<div>
+
+[column\_def](#column_def "column_def")
+
+````
+
+<div>
+
+         ::= [column](#column "column")
+[data\_type](#data_type "data_type")
+[column\_def\_opt](#column_def_opt "column_def_opt")\*
+
+````
 
 ````
 
@@ -706,23 +1597,76 @@ referenced by:
 -   [base\_table\_element](#base_table_element "base_table_element")
 
 
+## column\_def\_list: ##
+
+![](diagram/column_def_list.png)
+
+````sql
+
+`                                `
+<div>
+
+[column\_def\_list](#column_def_list "column_def_list")
+
+````
+
+<div>
+
+         ::= [column\_def\_opt](#column_def_opt "column_def_opt")+
+
+````
+
+````
+
+no references
+
+
 ## column\_def\_opt: ##
 
 ![](diagram/column_def_opt.png)
 
 ````sql
 
-    column_def_opt
-             ::= 'NOT' 'NULL' ( 'UNIQUE' | 'PRIMARY' 'KEY' )?
-               | 'DEFAULT' ( function_ref | literal | NAME | 'NULL' | 'USER' )
-               | 'CHECK' '(' search_condition ')'
-               | 'REFERENCES' table ( '(' column_commalist ')' )?
+`                                `
+<div>
+
+[column\_def\_opt](#column_def_opt "column_def_opt")
+
+````
+
+<div>
+
+         ::= 'NOT' 'NULL' ( 'UNIQUE' | 'PRIMARY' 'KEY' )?
+
+````
+
+<div>
+
+           | 'DEFAULT' ( [function\_ref](#function_ref "function_ref") |
+[literal](#literal "literal") | [NAME](#NAME "NAME") | 'NULL' | 'USER' )
+
+````
+
+<div>
+
+           | 'CHECK' '('
+[search\_condition](#search_condition "search_condition") ')'
+
+````
+
+<div>
+
+           | 'REFERENCES' [table](#table "table") ( '('
+[column\_commalist](#column_commalist "column_commalist") ')' )?
+
+````
 
 ````
 
 referenced by:
 
 -   [column\_def](#column_def "column_def")
+-   [column\_def\_list](#column_def_list "column_def_list")
 
 
 ## table\_constraint\_def: ##
@@ -731,9 +1675,30 @@ referenced by:
 
 ````sql
 
-    table_constraint_def
-             ::= ( ( ( 'CONSTRAINT' NAME )? 'UNIQUE' | 'PRIMARY' 'KEY' ) '(' column_commalist | 'CHECK' '(' search_condition ) ')'
-               | 'FOREIGN' 'KEY' '(' column_commalist ')' 'REFERENCES' table ( '(' column_commalist ')' )?
+`                                `
+<div>
+
+[table\_constraint\_def](#table_constraint_def "table_constraint_def")
+
+````
+
+<div>
+
+         ::= ( ( ( 'CONSTRAINT' [NAME](#NAME "NAME") )? 'UNIQUE' |
+'PRIMARY' 'KEY' ) '('
+[column\_commalist](#column_commalist "column_commalist") | 'CHECK' '('
+[search\_condition](#search_condition "search_condition") ) ')'
+
+````
+
+<div>
+
+           | 'FOREIGN' 'KEY' '('
+[column\_commalist](#column_commalist "column_commalist") ')'
+'REFERENCES' [table](#table "table") ( '('
+[column\_commalist](#column_commalist "column_commalist") ')' )?
+
+````
 
 ````
 
@@ -748,8 +1713,19 @@ referenced by:
 
 ````sql
 
-    column_commalist
-             ::= column ( ',' column )*
+`                                `
+<div>
+
+[column\_commalist](#column_commalist "column_commalist")
+
+````
+
+<div>
+
+         ::= [column](#column "column") ( ',' [column](#column "column")
+)\*
+
+````
 
 ````
 
@@ -767,7 +1743,15 @@ referenced by:
 
 ````sql
 
-    view_def ::= 'CREATE' 'VIEW' table ( '(' column_commalist ')' )? 'AS' query_spec ( 'WITH' 'CHECK' 'OPTION' )?
+`                                `
+<div>
+
+[view\_def](#view_def "view_def") ::= 'CREATE' 'VIEW'
+[table](#table "table") ( '('
+[column\_commalist](#column_commalist "column_commalist") ')' )? 'AS'
+[query\_spec](#query_spec "query_spec") ( 'WITH' 'CHECK' 'OPTION' )?
+
+````
 
 ````
 
@@ -783,8 +1767,31 @@ referenced by:
 
 ````sql
 
-    grant_def
-             ::= 'GRANT' ( ( 'All' 'PRIVILEGES' | object_privilege ( ',' object_privilege )* ) on_obj_clause 'TO' ( grantee_identified_by | grantee_revokee ( ',' grantee_revokee )* ) ( 'WITH' ( 'GRANT' | 'HIERARCHY' ) 'OPTION' )? | ( 'All' 'PRIVILEGES' | system_privilege ( ',' system_privilege )* ) 'TO' ( grantee_identified_by | grantee_revokee ( ',' grantee_revokee )* ) ( 'WITH' ( 'ADMIN' | 'DELEGATE' ) 'OPTION' )? )
+`                                `
+<div>
+
+[grant\_def](#grant_def "grant_def")
+
+````
+
+<div>
+
+         ::= 'GRANT' ( ( 'All' 'PRIVILEGES' |
+[object\_privilege](#object_privilege "object_privilege") ( ','
+[object\_privilege](#object_privilege "object_privilege") )\* )
+[on\_obj\_clause](#on_obj_clause "on_obj_clause") 'TO' (
+[grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
+| [grantee\_revokee](#grantee_revokee "grantee_revokee") ( ','
+[grantee\_revokee](#grantee_revokee "grantee_revokee") )\* ) ( 'WITH' (
+'GRANT' | 'HIERARCHY' ) 'OPTION' )? | ( 'All' 'PRIVILEGES' |
+[system\_privilege](#system_privilege "system_privilege") ( ','
+[system\_privilege](#system_privilege "system_privilege") )\* ) 'TO' (
+[grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
+| [grantee\_revokee](#grantee_revokee "grantee_revokee") ( ','
+[grantee\_revokee](#grantee_revokee "grantee_revokee") )\* ) ( 'WITH' (
+'ADMIN' | 'DELEGATE' ) 'OPTION' )? )
+
+````
 
 ````
 
@@ -800,8 +1807,28 @@ referenced by:
 
 ````sql
 
-    revoke_def
-             ::= 'REVOKE' ( ( 'All' 'PRIVILEGES' | object_privilege ( ',' object_privilege )* ) on_obj_clause 'FROM' grantee_revokee ( ',' grantee_revokee )* ( 'CASCADE' 'CONSTRAINTS' | 'FORCE' )? | ( 'All' 'PRIVILEGES' | system_privilege ( ',' system_privilege )* ) 'FROM' grantee_revokee ( ',' grantee_revokee )* )
+`                                `
+<div>
+
+[revoke\_def](#revoke_def "revoke_def")
+
+````
+
+<div>
+
+         ::= 'REVOKE' ( ( 'All' 'PRIVILEGES' |
+[object\_privilege](#object_privilege "object_privilege") ( ','
+[object\_privilege](#object_privilege "object_privilege") )\* )
+[on\_obj\_clause](#on_obj_clause "on_obj_clause") 'FROM'
+[grantee\_revokee](#grantee_revokee "grantee_revokee") ( ','
+[grantee\_revokee](#grantee_revokee "grantee_revokee") )\* ( 'CASCADE'
+'CONSTRAINTS' | 'FORCE' )? | ( 'All' 'PRIVILEGES' |
+[system\_privilege](#system_privilege "system_privilege") ( ','
+[system\_privilege](#system_privilege "system_privilege") )\* ) 'FROM'
+[grantee\_revokee](#grantee_revokee "grantee_revokee") ( ','
+[grantee\_revokee](#grantee_revokee "grantee_revokee") )\* )
+
+````
 
 ````
 
@@ -810,29 +1837,245 @@ referenced by:
 -   [manipulative\_statement](#manipulative_statement "manipulative_statement")
 
 
-## object\_privilege: ##
+## grantee\_identified\_by: ##
 
-![](diagram/object_privilege.png)
+![](diagram/grantee_identified_by.png)
 
 ````sql
 
-    object_privilege
-             ::= 'ALL'
-               | 'ALTER'
-               | 'DELETE'
-               | 'EXECUTE'
-               | 'INDEX'
-               | 'INSERT'
-               | 'REFERENCES'
-               | 'SELECT'
-               | 'UPDATE'
+`                                `
+<div>
+
+[grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") 'IDENTIFIED' 'BY'
+[STRING](#STRING "STRING")
+
+````
 
 ````
 
 referenced by:
 
 -   [grant\_def](#grant_def "grant_def")
+
+
+## grantee\_revokee: ##
+
+![](diagram/grantee_revokee.png)
+
+````sql
+
+`                                `
+<div>
+
+[grantee\_revokee](#grantee_revokee "grantee_revokee")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | 'PUBLIC'
+
+````
+
+````
+
+referenced by:
+
+-   [grant\_def](#grant_def "grant_def")
+-   [grantee\_revokee\_commalist](#grantee_revokee_commalist "grantee_revokee_commalist")
 -   [revoke\_def](#revoke_def "revoke_def")
+
+
+## grantee\_revokee\_commalist: ##
+
+![](diagram/grantee_revokee_commalist.png)
+
+````sql
+
+`                                `
+<div>
+
+[grantee\_revokee\_commalist](#grantee_revokee_commalist "grantee_revokee_commalist")
+
+````
+
+<div>
+
+         ::= [grantee\_revokee](#grantee_revokee "grantee_revokee") (
+',' [grantee\_revokee](#grantee_revokee "grantee_revokee") )\*
+
+````
+
+````
+
+no references
+
+
+## object\_privilege: ##
+
+![](diagram/object_privilege.png)
+
+````sql
+
+`                                `
+<div>
+
+[object\_privilege](#object_privilege "object_privilege")
+
+````
+
+<div>
+
+         ::= 'ALL'
+
+````
+
+<div>
+
+           | 'ALTER'
+
+````
+
+<div>
+
+           | 'DELETE'
+
+````
+
+<div>
+
+           | 'EXECUTE'
+
+````
+
+<div>
+
+           | 'INDEX'
+
+````
+
+<div>
+
+           | 'INSERT'
+
+````
+
+<div>
+
+           | 'REFERENCES'
+
+````
+
+<div>
+
+           | 'SELECT'
+
+````
+
+<div>
+
+           | 'UPDATE'
+
+````
+
+````
+
+referenced by:
+
+-   [grant\_def](#grant_def "grant_def")
+-   [object\_privilege\_list](#object_privilege_list "object_privilege_list")
+-   [revoke\_def](#revoke_def "revoke_def")
+
+
+## object\_privilege\_list: ##
+
+![](diagram/object_privilege_list.png)
+
+````sql
+
+`                                `
+<div>
+
+[object\_privilege\_list](#object_privilege_list "object_privilege_list")
+
+````
+
+<div>
+
+         ::= [object\_privilege](#object_privilege "object_privilege") (
+',' [object\_privilege](#object_privilege "object_privilege") )\*
+
+````
+
+````
+
+no references
+
+
+## object\_with\_grant\_option: ##
+
+![](diagram/object_with_grant_option.png)
+
+````sql
+
+`                                `
+<div>
+
+[object\_with\_grant\_option](#object_with_grant_option "object_with_grant_option")
+
+````
+
+<div>
+
+         ::= 'WITH' ( 'GRANT' | 'HIERARCHY' ) 'OPTION'
+
+````
+
+````
+
+no references
+
+
+## object\_with\_revoke\_option: ##
+
+![](diagram/object_with_revoke_option.png)
+
+````sql
+
+`                                `
+<div>
+
+[object\_with\_revoke\_option](#object_with_revoke_option "object_with_revoke_option")
+
+````
+
+<div>
+
+         ::= 'CASCADE' 'CONSTRAINTS'
+
+````
+
+<div>
+
+           | 'FORCE'
+
+````
+
+````
+
+no references
 
 
 ## on\_obj\_clause: ##
@@ -841,8 +2084,19 @@ referenced by:
 
 ````sql
 
-    on_obj_clause
-             ::= 'ON' ( table | 'DIRECTORY' NAME )
+`                                `
+<div>
+
+[on\_obj\_clause](#on_obj_clause "on_obj_clause")
+
+````
+
+<div>
+
+         ::= 'ON' ( [table](#table "table") | 'DIRECTORY'
+[NAME](#NAME "NAME") )
+
+````
 
 ````
 
@@ -858,13 +2112,49 @@ referenced by:
 
 ````sql
 
-    system_privilege
-             ::= 'ADMIN'
-               | 'ALL'
-               | ( 'ALTER' | 'CREATE' | 'DROP' ) 'ANY' ( 'INDEX' | 'MATERIALIZED'? 'VIEW' | 'TABLE' )
-               | 'CREATE' ( 'MATERIALIZED'? 'VIEW' | 'TABLE' )
-               | ( 'DELETE' | 'INSERT' | 'SELECT' | 'UPDATE' ) 'ANY' 'TABLE'
-               | NAME
+`                                `
+<div>
+
+[system\_privilege](#system_privilege "system_privilege")
+
+````
+
+<div>
+
+         ::= 'ADMIN'
+
+````
+
+<div>
+
+           | 'ALL'
+
+````
+
+<div>
+
+           | ( 'ALTER' | 'CREATE' | 'DROP' ) 'ANY' ( 'INDEX' |
+'MATERIALIZED'? 'VIEW' | 'TABLE' )
+
+````
+
+<div>
+
+           | 'CREATE' ( 'MATERIALIZED'? 'VIEW' | 'TABLE' )
+
+````
+
+<div>
+
+           | ( 'DELETE' | 'INSERT' | 'SELECT' | 'UPDATE' ) 'ANY' 'TABLE'
+
+````
+
+<div>
+
+           | [NAME](#NAME "NAME")
+
+````
 
 ````
 
@@ -872,40 +2162,56 @@ referenced by:
 
 -   [grant\_def](#grant_def "grant_def")
 -   [revoke\_def](#revoke_def "revoke_def")
+-   [system\_privilege\_list](#system_privilege_list "system_privilege_list")
 
 
-## grantee\_revokee: ##
+## system\_privilege\_list: ##
 
-![](diagram/grantee_revokee.png)
-
-````sql
-
-    grantee_revokee
-             ::= NAME
-               | 'PUBLIC'
-
-````
-
-referenced by:
-
--   [grant\_def](#grant_def "grant_def")
--   [revoke\_def](#revoke_def "revoke_def")
-
-
-## grantee\_identified\_by: ##
-
-![](diagram/grantee_identified_by.png)
+![](diagram/system_privilege_list.png)
 
 ````sql
 
-    grantee_identified_by
-             ::= NAME 'IDENTIFIED' 'BY' STRING
+`                                `
+<div>
+
+[system\_privilege\_list](#system_privilege_list "system_privilege_list")
 
 ````
 
-referenced by:
+<div>
 
--   [grant\_def](#grant_def "grant_def")
+         ::= [system\_privilege](#system_privilege "system_privilege") (
+',' [system\_privilege](#system_privilege "system_privilege") )\*
+
+````
+
+````
+
+no references
+
+
+## system\_with\_grant\_option: ##
+
+![](diagram/system_with_grant_option.png)
+
+````sql
+
+`                                `
+<div>
+
+[system\_with\_grant\_option](#system_with_grant_option "system_with_grant_option")
+
+````
+
+<div>
+
+         ::= 'WITH' ( 'ADMIN' | 'DELEGATE' ) 'OPTION'
+
+````
+
+````
+
+no references
 
 
 ## cursor\_def: ##
@@ -914,8 +2220,19 @@ referenced by:
 
 ````sql
 
-    cursor_def
-             ::= 'CURSOR' cursor 'IS' query_exp
+`                                `
+<div>
+
+[cursor\_def](#cursor_def "cursor_def")
+
+````
+
+<div>
+
+         ::= 'CURSOR' [cursor](#cursor "cursor") 'IS'
+[query\_exp](#query_exp "query_exp")
+
+````
 
 ````
 
@@ -930,8 +2247,19 @@ referenced by:
 
 ````sql
 
-    order_by_clause
-             ::= 'ORDER' 'BY' ordering_spec ( ',' ordering_spec )*
+`                                `
+<div>
+
+[order\_by\_clause](#order_by_clause "order_by_clause")
+
+````
+
+<div>
+
+         ::= 'ORDER' 'BY'
+[ordering\_spec\_commalist](#ordering_spec_commalist "ordering_spec_commalist")
+
+````
 
 ````
 
@@ -940,14 +2268,25 @@ referenced by:
 -   [table\_exp](#table_exp "table_exp")
 
 
-## ordering\_spec: ##
+## ordering\_spec\_commalist: ##
 
-![](diagram/ordering_spec.png)
+![](diagram/ordering_spec_commalist.png)
 
 ````sql
 
-    ordering_spec
-             ::= scalar_exp ( 'ASC' | 'DESC' )?
+`                                `
+<div>
+
+[ordering\_spec\_commalist](#ordering_spec_commalist "ordering_spec_commalist")
+
+````
+
+<div>
+
+         ::= [ordering\_spec](#ordering_spec "ordering_spec") ','
+[ordering\_spec](#ordering_spec "ordering_spec")
+
+````
 
 ````
 
@@ -956,32 +2295,306 @@ referenced by:
 -   [order\_by\_clause](#order_by_clause "order_by_clause")
 
 
+## ordering\_spec: ##
+
+![](diagram/ordering_spec.png)
+
+````sql
+
+`                                `
+<div>
+
+[ordering\_spec](#ordering_spec "ordering_spec")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp")
+[asc\_desc](#asc_desc "asc_desc")?
+
+````
+
+````
+
+referenced by:
+
+-   [ordering\_spec\_commalist](#ordering_spec_commalist "ordering_spec_commalist")
+
+
+## asc\_desc: ##
+
+![](diagram/asc_desc.png)
+
+````sql
+
+`                                `
+<div>
+
+[asc\_desc](#asc_desc "asc_desc") ::= 'ASC'
+
+````
+
+<div>
+
+           | 'DESC'
+
+````
+
+````
+
+referenced by:
+
+-   [ordering\_spec](#ordering_spec "ordering_spec")
+
+
 ## manipulative\_statement: ##
 
 ![](diagram/manipulative_statement.png)
 
 ````sql
 
-    manipulative_statement
-             ::= alter_user_def
-               | create_index_def
-               | create_role_def
-               | create_table_def
-               | create_user_def
-               | delete_statement_positioned
-               | delete_statement_searched
-               | drop_index_def
-               | drop_role_def
-               | drop_table_def
-               | drop_user_def
-               | grant_def
-               | insert_statement
-               | revoke_def
-               | select_statement
-               | truncate_table
-               | update_statement_positioned
-               | update_statement_searched
-               | view_def
+`                                `
+<div>
+
+[manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+````
+
+<div>
+
+         ::= [alter\_user\_def](#alter_user_def "alter_user_def")
+
+````
+
+<div>
+
+           | [create\_index\_def](#create_index_def "create_index_def")
+
+````
+
+<div>
+
+           | [create\_role\_def](#create_role_def "create_role_def")
+
+````
+
+<div>
+
+           | [create\_table\_def](#create_table_def "create_table_def")
+
+````
+
+<div>
+
+           | [create\_user\_def](#create_user_def "create_user_def")
+
+````
+
+<div>
+
+           |
+[delete\_statement\_positioned](#delete_statement_positioned "delete_statement_positioned")
+
+````
+
+<div>
+
+           |
+[delete\_statement\_searched](#delete_statement_searched "delete_statement_searched")
+
+````
+
+<div>
+
+           | [drop\_cluster\_def](#drop_cluster_def "drop_cluster_def")
+
+````
+
+<div>
+
+           | [drop\_context\_def](#drop_context_def "drop_context_def")
+
+````
+
+<div>
+
+           |
+[drop\_database\_def](#drop_database_def "drop_database_def")
+
+````
+
+<div>
+
+           |
+[drop\_database\_link\_def](#drop_database_link_def "drop_database_link_def")
+
+````
+
+<div>
+
+           |
+[drop\_directory\_def](#drop_directory_def "drop_directory_def")
+
+````
+
+<div>
+
+           |
+[drop\_function\_def](#drop_function_def "drop_function_def")
+
+````
+
+<div>
+
+           | [drop\_index\_def](#drop_index_def "drop_index_def")
+
+````
+
+<div>
+
+           |
+[drop\_materialized\_view\_def](#drop_materialized_view_def "drop_materialized_view_def")
+
+````
+
+<div>
+
+           | [drop\_package\_def](#drop_package_def "drop_package_def")
+
+````
+
+<div>
+
+           |
+[drop\_procedure\_def](#drop_procedure_def "drop_procedure_def")
+
+````
+
+<div>
+
+           | [drop\_profile\_def](#drop_profile_def "drop_profile_def")
+
+````
+
+<div>
+
+           | [drop\_role\_def](#drop_role_def "drop_role_def")
+
+````
+
+<div>
+
+           |
+[drop\_sequence\_def](#drop_sequence_def "drop_sequence_def")
+
+````
+
+<div>
+
+           | [drop\_synonym\_def](#drop_synonym_def "drop_synonym_def")
+
+````
+
+<div>
+
+           | [drop\_table\_def](#drop_table_def "drop_table_def")
+
+````
+
+<div>
+
+           |
+[drop\_tablespace\_def](#drop_tablespace_def "drop_tablespace_def")
+
+````
+
+<div>
+
+           | [drop\_trigger\_def](#drop_trigger_def "drop_trigger_def")
+
+````
+
+<div>
+
+           | [drop\_type\_def](#drop_type_def "drop_type_def")
+
+````
+
+<div>
+
+           |
+[drop\_type\_body\_def](#drop_type_body_def "drop_type_body_def")
+
+````
+
+<div>
+
+           | [drop\_user\_def](#drop_user_def "drop_user_def")
+
+````
+
+<div>
+
+           | [drop\_view\_def](#drop_view_def "drop_view_def")
+
+````
+
+<div>
+
+           | [grant\_def](#grant_def "grant_def")
+
+````
+
+<div>
+
+           | [insert\_statement](#insert_statement "insert_statement")
+
+````
+
+<div>
+
+           | [revoke\_def](#revoke_def "revoke_def")
+
+````
+
+<div>
+
+           | [select\_statement](#select_statement "select_statement")
+
+````
+
+<div>
+
+           | [truncate\_cluster](#truncate_cluster "truncate_cluster")
+
+````
+
+<div>
+
+           | [truncate\_table](#truncate_table "truncate_table")
+
+````
+
+<div>
+
+           |
+[update\_statement\_positioned](#update_statement_positioned "update_statement_positioned")
+
+````
+
+<div>
+
+           |
+[update\_statement\_searched](#update_statement_searched "update_statement_searched")
+
+````
+
+<div>
+
+           | [view\_def](#view_def "view_def")
+
+````
 
 ````
 
@@ -990,30 +2603,24 @@ referenced by:
 -   [sql](#sql "sql")
 
 
-## truncate\_table: ##
-
-![](diagram/truncate_table.png)
-
-````sql
-
-    truncate_table
-             ::= 'TRUNCATE' 'TABLE' table ( ( 'PRESERVE' | 'PURGE' ) 'MATERIALIZED' 'VIEW' 'LOG' )? ( ( 'DROP' | 'REUSE' ) 'STORAGE' )?
-
-````
-
-referenced by:
-
--   [manipulative\_statement](#manipulative_statement "manipulative_statement")
-
-
 ## close\_statement: ##
 
 ![](diagram/close_statement.png)
 
 ````sql
 
-    close_statement
-             ::= 'CLOSE' cursor
+`                                `
+<div>
+
+[close\_statement](#close_statement "close_statement")
+
+````
+
+<div>
+
+         ::= 'CLOSE' [cursor](#cursor "cursor")
+
+````
 
 ````
 
@@ -1028,8 +2635,18 @@ referenced by:
 
 ````sql
 
-    commit_statement
-             ::= 'COMMIT' 'WORK'?
+`                                `
+<div>
+
+[commit\_statement](#commit_statement "commit_statement")
+
+````
+
+<div>
+
+         ::= 'COMMIT' 'WORK'?
+
+````
 
 ````
 
@@ -1044,8 +2661,20 @@ referenced by:
 
 ````sql
 
-    delete_statement_positioned
-             ::= 'DELETE' 'FROM' table_dblink 'WHERE' 'CURRENT' 'OF' cursor returning?
+`                                `
+<div>
+
+[delete\_statement\_positioned](#delete_statement_positioned "delete_statement_positioned")
+
+````
+
+<div>
+
+         ::= 'DELETE' 'FROM'
+[table\_dblink](#table_dblink "table_dblink") 'WHERE' 'CURRENT' 'OF'
+[cursor](#cursor "cursor") [returning](#returning "returning")?
+
+````
 
 ````
 
@@ -1061,8 +2690,21 @@ referenced by:
 
 ````sql
 
-    delete_statement_searched
-             ::= 'DELETE' 'FROM' table_dblink where_clause? returning?
+`                                `
+<div>
+
+[delete\_statement\_searched](#delete_statement_searched "delete_statement_searched")
+
+````
+
+<div>
+
+         ::= 'DELETE' 'FROM'
+[table\_dblink](#table_dblink "table_dblink")
+[where\_clause](#where_clause "where_clause")?
+[returning](#returning "returning")?
+
+````
 
 ````
 
@@ -1072,14 +2714,948 @@ referenced by:
 -   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
+## drop\_cluster\_def: ##
+
+![](diagram/drop_cluster_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_cluster\_def](#drop_cluster_def "drop_cluster_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'CLUSTER'
+[cluster\_name](#cluster_name "cluster_name")
+[drop\_cluster\_extensions](#drop_cluster_extensions "drop_cluster_extensions")?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_cluster\_extensions: ##
+
+![](diagram/drop_cluster_extensions.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_cluster\_extensions](#drop_cluster_extensions "drop_cluster_extensions")
+
+````
+
+<div>
+
+         ::= 'INCLUDING' 'TABLES' ( 'CASCADE' 'CONSTRAINTS' )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_cluster\_def](#drop_cluster_def "drop_cluster_def")
+
+
+## cluster\_name: ##
+
+![](diagram/cluster_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[cluster\_name](#cluster_name "cluster_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_cluster\_def](#drop_cluster_def "drop_cluster_def")
+-   [truncate\_cluster](#truncate_cluster "truncate_cluster")
+
+
+## drop\_context\_def: ##
+
+![](diagram/drop_context_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_context\_def](#drop_context_def "drop_context_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'CONTEXT' [NAME](#NAME "NAME")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_database\_def: ##
+
+![](diagram/drop_database_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_database\_def](#drop_database_def "drop_database_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'DATABASE'
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_database\_link\_def: ##
+
+![](diagram/drop_database_link_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_database\_link\_def](#drop_database_link_def "drop_database_link_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'PUBLIC'? 'DATABASE' 'LINK' 'DBLINK'
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_directory\_def: ##
+
+![](diagram/drop_directory_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_directory\_def](#drop_directory_def "drop_directory_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'DIRECTORY' [NAME](#NAME "NAME")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_function\_def: ##
+
+![](diagram/drop_function_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_function\_def](#drop_function_def "drop_function_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'FUNCTION'
+[function\_name](#function_name "function_name")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## function\_name: ##
+
+![](diagram/function_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[function\_name](#function_name "function_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_function\_def](#drop_function_def "drop_function_def")
+
+
+## drop\_index\_def: ##
+
+![](diagram/drop_index_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_index\_def](#drop_index_def "drop_index_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'INDEX' ( [index\_name](#index_name "index_name") (
+'FROM' [table](#table "table") )? | 'FROM' [table](#table "table") )
+[drop\_index\_extensions](#drop_index_extensions "drop_index_extensions")?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_index\_extensions: ##
+
+![](diagram/drop_index_extensions.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_index\_extensions](#drop_index_extensions "drop_index_extensions")
+
+````
+
+<div>
+
+         ::= ( 'DEFERRED' | 'IMMEDIATE' ) 'INVALIDATION'
+
+````
+
+<div>
+
+           | 'FORCE' ( ( 'DEFERRED' | 'IMMEDIATE' ) 'INVALIDATION' )?
+
+````
+
+<div>
+
+           | 'ONLINE' ( 'FORCE'? ( 'DEFERRED' | 'IMMEDIATE' )
+'INVALIDATION' )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_index\_def](#drop_index_def "drop_index_def")
+
+
+## drop\_materialized\_view\_def: ##
+
+![](diagram/drop_materialized_view_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_materialized\_view\_def](#drop_materialized_view_def "drop_materialized_view_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'MATERIALIZED' 'VIEW'
+[materialized\_view\_name](#materialized_view_name "materialized_view_name")
+( 'PRESERVE' 'TABLE' )?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## materialized\_view\_name: ##
+
+![](diagram/materialized_view_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[materialized\_view\_name](#materialized_view_name "materialized_view_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_materialized\_view\_def](#drop_materialized_view_def "drop_materialized_view_def")
+
+
+## drop\_package\_def: ##
+
+![](diagram/drop_package_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_package\_def](#drop_package_def "drop_package_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'PACKAGE' 'BODY'?
+[package\_name](#package_name "package_name")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## package\_name: ##
+
+![](diagram/package_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[package\_name](#package_name "package_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_package\_def](#drop_package_def "drop_package_def")
+
+
+## drop\_procedure\_def: ##
+
+![](diagram/drop_procedure_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_procedure\_def](#drop_procedure_def "drop_procedure_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'PROCEDURE'
+[procedure\_name](#procedure_name "procedure_name")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## procedure\_name: ##
+
+![](diagram/procedure_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[procedure\_name](#procedure_name "procedure_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_procedure\_def](#drop_procedure_def "drop_procedure_def")
+
+
+## drop\_profile\_def: ##
+
+![](diagram/drop_profile_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_profile\_def](#drop_profile_def "drop_profile_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'PROFILE' [NAME](#NAME "NAME") 'CASCADE'?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_role\_def: ##
+
+![](diagram/drop_role_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_role\_def](#drop_role_def "drop_role_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'ROLE' [NAME](#NAME "NAME")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_sequence\_def: ##
+
+![](diagram/drop_sequence_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_sequence\_def](#drop_sequence_def "drop_sequence_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'SEQUENCE'
+[sequence\_name](#sequence_name "sequence_name")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## sequence\_name: ##
+
+![](diagram/sequence_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[sequence\_name](#sequence_name "sequence_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_sequence\_def](#drop_sequence_def "drop_sequence_def")
+
+
+## drop\_synonym\_def: ##
+
+![](diagram/drop_synonym_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_synonym\_def](#drop_synonym_def "drop_synonym_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'PUBLIC'? 'SYNONYM'
+[synonym\_name](#synonym_name "synonym_name") 'FORCE'?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## synonym\_name: ##
+
+![](diagram/synonym_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[synonym\_name](#synonym_name "synonym_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_synonym\_def](#drop_synonym_def "drop_synonym_def")
+
+
+## drop\_table\_def: ##
+
+![](diagram/drop_table_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_table\_def](#drop_table_def "drop_table_def")
+
+````
+
+<div>
+
+         ::= 'DROP' [NAME](#NAME "NAME")? 'TABLE'
+[exists](#exists "exists")? [table\_list](#table_list "table_list")
+[drop\_table\_extensions](#drop_table_extensions "drop_table_extensions")?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_table\_extensions: ##
+
+![](diagram/drop_table_extensions.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_table\_extensions](#drop_table_extensions "drop_table_extensions")
+
+````
+
+<div>
+
+         ::= 'CASCADE' 'CONSTRAINTS' 'PURGE'?
+
+````
+
+<div>
+
+           | 'PURGE'
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_table\_def](#drop_table_def "drop_table_def")
+
+
+## drop\_tablespace\_def: ##
+
+![](diagram/drop_tablespace_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_tablespace\_def](#drop_tablespace_def "drop_tablespace_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'TABLESPACE' [NAME](#NAME "NAME")
+[drop\_tablespace\_extensions](#drop_tablespace_extensions "drop_tablespace_extensions")?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_tablespace\_extensions: ##
+
+![](diagram/drop_tablespace_extensions.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_tablespace\_extensions](#drop_tablespace_extensions "drop_tablespace_extensions")
+
+````
+
+<div>
+
+         ::= ( ( 'DROP' | 'KEEP' ) 'QUOTA' )? 'INCLUDING' 'CONTENTS' ( (
+'AND' | 'KEEP' ) 'DATAFILES' )? ( 'CASCADE' 'CONSTRAINTS' )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_tablespace\_def](#drop_tablespace_def "drop_tablespace_def")
+
+
+## drop\_trigger\_def: ##
+
+![](diagram/drop_trigger_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_trigger\_def](#drop_trigger_def "drop_trigger_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'TRIGGER'
+[trigger\_name](#trigger_name "trigger_name")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## trigger\_name: ##
+
+![](diagram/trigger_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[trigger\_name](#trigger_name "trigger_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_trigger\_def](#drop_trigger_def "drop_trigger_def")
+
+
+## drop\_type\_def: ##
+
+![](diagram/drop_type_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_type\_def](#drop_type_def "drop_type_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'TYPE' [type\_name](#type_name "type_name") (
+'FORCE' | 'VALIDATE' )?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## type\_name: ##
+
+![](diagram/type_name.png)
+
+````sql
+
+`                                `
+<div>
+
+[type\_name](#type_name "type_name")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [drop\_type\_body\_def](#drop_type_body_def "drop_type_body_def")
+-   [drop\_type\_def](#drop_type_def "drop_type_def")
+
+
+## drop\_type\_body\_def: ##
+
+![](diagram/drop_type_body_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_type\_body\_def](#drop_type_body_def "drop_type_body_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'TYPE' 'BODY' [type\_name](#type_name "type_name")
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_user\_def: ##
+
+![](diagram/drop_user_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_user\_def](#drop_user_def "drop_user_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'USER' [NAME](#NAME "NAME") 'CASCADE'?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## drop\_view\_def: ##
+
+![](diagram/drop_view_def.png)
+
+````sql
+
+`                                `
+<div>
+
+[drop\_view\_def](#drop_view_def "drop_view_def")
+
+````
+
+<div>
+
+         ::= 'DROP' 'VIEW' [table](#table "table") ( 'CASCADE'
+'CONSTRAINTS' )?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
 ## fetch\_statement: ##
 
 ![](diagram/fetch_statement.png)
 
 ````sql
 
-    fetch_statement
-             ::= 'FETCH' cursor 'INTO' target_commalist
+`                                `
+<div>
+
+[fetch\_statement](#fetch_statement "fetch_statement")
+
+````
+
+<div>
+
+         ::= 'FETCH' [cursor](#cursor "cursor") 'INTO'
+[target\_commalist](#target_commalist "target_commalist")
+
+````
 
 ````
 
@@ -1094,8 +3670,22 @@ referenced by:
 
 ````sql
 
-    insert_statement
-             ::= 'INSERT' 'INTO' table_table_alias ( ( '(' column_commalist ')' )? ( ( 'VALUES' '(' scalar_opt_as_exp ( ',' scalar_opt_as_exp )* | '(' query_spec ) ')' | query_spec ) returning? )?
+`                                `
+<div>
+
+[insert\_statement](#insert_statement "insert_statement")
+
+````
+
+<div>
+
+         ::= 'INSERT' 'INTO'
+[table\_dblink](#table_dblink "table_dblink") ( ( '('
+[column\_commalist](#column_commalist "column_commalist") ')' )?
+[values\_or\_query\_spec](#values_or_query_spec "values_or_query_spec")
+)? [returning](#returning "returning")?
+
+````
 
 ````
 
@@ -1105,14 +3695,112 @@ referenced by:
 -   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
+## values\_or\_query\_spec: ##
+
+![](diagram/values_or_query_spec.png)
+
+````sql
+
+`                                `
+<div>
+
+[values\_or\_query\_spec](#values_or_query_spec "values_or_query_spec")
+
+````
+
+<div>
+
+         ::= ( 'VALUES' '('
+[insert\_atom\_commalist](#insert_atom_commalist "insert_atom_commalist")
+| '(' [query\_spec](#query_spec "query_spec") ) ')'
+
+````
+
+<div>
+
+           | [query\_spec](#query_spec "query_spec")
+
+````
+
+````
+
+referenced by:
+
+-   [insert\_statement](#insert_statement "insert_statement")
+
+
+## insert\_atom\_commalist: ##
+
+![](diagram/insert_atom_commalist.png)
+
+````sql
+
+`                                `
+<div>
+
+[insert\_atom\_commalist](#insert_atom_commalist "insert_atom_commalist")
+
+````
+
+<div>
+
+         ::= [insert\_atom](#insert_atom "insert_atom") ( ','
+[insert\_atom](#insert_atom "insert_atom") )\*
+
+````
+
+````
+
+referenced by:
+
+-   [values\_or\_query\_spec](#values_or_query_spec "values_or_query_spec")
+
+
+## insert\_atom: ##
+
+![](diagram/insert_atom.png)
+
+````sql
+
+`                                `
+<div>
+
+[insert\_atom](#insert_atom "insert_atom")
+
+````
+
+<div>
+
+         ::=
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
+
+````
+
+referenced by:
+
+-   [insert\_atom\_commalist](#insert_atom_commalist "insert_atom_commalist")
+
+
 ## open\_statement: ##
 
 ![](diagram/open_statement.png)
 
 ````sql
 
-    open_statement
-             ::= 'OPEN' cursor
+`                                `
+<div>
+
+[open\_statement](#open_statement "open_statement")
+
+````
+
+<div>
+
+         ::= 'OPEN' [cursor](#cursor "cursor")
+
+````
 
 ````
 
@@ -1127,8 +3815,18 @@ referenced by:
 
 ````sql
 
-    rollback_statement
-             ::= 'ROLLBACK' 'WORK'?
+`                                `
+<div>
+
+[rollback\_statement](#rollback_statement "rollback_statement")
+
+````
+
+<div>
+
+         ::= 'ROLLBACK' 'WORK'?
+
+````
 
 ````
 
@@ -1143,8 +3841,18 @@ referenced by:
 
 ````sql
 
-    select_statement
-             ::= query_exp
+`                                `
+<div>
+
+[select\_statement](#select_statement "select_statement")
+
+````
+
+<div>
+
+         ::= [query\_exp](#query_exp "query_exp")
+
+````
 
 ````
 
@@ -1154,14 +3862,201 @@ referenced by:
 -   [statement\_pragma](#statement_pragma "statement_pragma")
 
 
+## hint: ##
+
+![](diagram/hint.png)
+
+````sql
+
+`                                `
+<div>
+
+[hint](#hint "hint")     ::= [HINT](#HINT "HINT")
+
+````
+
+````
+
+referenced by:
+
+-   [query\_spec](#query_spec "query_spec")
+
+
+## HINT: ##
+
+![](diagram/HINT.png)
+
+````sql
+
+`                                `
+<div>
+
+[HINT](#HINT "HINT")     ::= '/\*' \[\^\\\*/\]\* '\*/'
+
+````
+
+````
+
+referenced by:
+
+-   [hint](#hint "hint")
+
+
+## all\_distinct: ##
+
+![](diagram/all_distinct.png)
+
+````sql
+
+`                                `
+<div>
+
+[all\_distinct](#all_distinct "all_distinct")
+
+````
+
+<div>
+
+         ::= 'ALL'
+
+````
+
+<div>
+
+           | 'DISTINCT'
+
+````
+
+````
+
+no references
+
+
+## truncate\_cluster: ##
+
+![](diagram/truncate_cluster.png)
+
+````sql
+
+`                                `
+<div>
+
+[truncate\_cluster](#truncate_cluster "truncate_cluster")
+
+````
+
+<div>
+
+         ::= 'TRUNCATE' 'CLUSTER'
+[cluster\_name](#cluster_name "cluster_name")
+[storage](#storage "storage")?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## truncate\_table: ##
+
+![](diagram/truncate_table.png)
+
+````sql
+
+`                                `
+<div>
+
+[truncate\_table](#truncate_table "truncate_table")
+
+````
+
+<div>
+
+         ::= 'TRUNCATE' 'TABLE' [table](#table "table")
+[materialized](#materialized "materialized")?
+[storage](#storage "storage")? 'CASCADE'?
+
+````
+
+````
+
+referenced by:
+
+-   [manipulative\_statement](#manipulative_statement "manipulative_statement")
+
+
+## materialized: ##
+
+![](diagram/materialized.png)
+
+````sql
+
+`                                `
+<div>
+
+[materialized](#materialized "materialized")
+
+````
+
+<div>
+
+         ::= ( 'PRESERVE' | 'PURGE' ) 'MATERIALIZED' 'VIEW' 'LOG'
+
+````
+
+````
+
+referenced by:
+
+-   [truncate\_table](#truncate_table "truncate_table")
+
+
+## storage: ##
+
+![](diagram/storage.png)
+
+````sql
+
+`                                `
+<div>
+
+[storage](#storage "storage")  ::= ( 'DROP' 'ALL'? | 'REUSE' ) 'STORAGE'
+
+````
+
+````
+
+referenced by:
+
+-   [truncate\_cluster](#truncate_cluster "truncate_cluster")
+-   [truncate\_table](#truncate_table "truncate_table")
+
+
 ## update\_statement\_positioned: ##
 
 ![](diagram/update_statement_positioned.png)
 
 ````sql
 
-    update_statement_positioned
-             ::= 'UPDATE' table_dblink 'SET' assignment_commalist 'WHERE' 'CURRENT' 'OF' cursor returning?
+`                                `
+<div>
+
+[update\_statement\_positioned](#update_statement_positioned "update_statement_positioned")
+
+````
+
+<div>
+
+         ::= 'UPDATE' [table\_dblink](#table_dblink "table_dblink")
+'SET'
+[assignment\_commalist](#assignment_commalist "assignment_commalist")
+'WHERE' 'CURRENT' 'OF' [cursor](#cursor "cursor")
+[returning](#returning "returning")?
+
+````
 
 ````
 
@@ -1177,8 +4072,19 @@ referenced by:
 
 ````sql
 
-    assignment_commalist
-             ::= assignment ( ',' assignment )*
+`                                `
+<div>
+
+[assignment\_commalist](#assignment_commalist "assignment_commalist")
+
+````
+
+<div>
+
+         ::= [assignment](#assignment "assignment") ( ','
+[assignment](#assignment "assignment") )\*
+
+````
 
 ````
 
@@ -1194,8 +4100,19 @@ referenced by:
 
 ````sql
 
-    assignment
-             ::= column '=' scalar_opt_as_exp
+`                                `
+<div>
+
+[assignment](#assignment "assignment")
+
+````
+
+<div>
+
+         ::= [column](#column "column") '='
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
 
 ````
 
@@ -1210,8 +4127,22 @@ referenced by:
 
 ````sql
 
-    update_statement_searched
-             ::= 'UPDATE' table_dblink 'SET' assignment_commalist where_clause? returning?
+`                                `
+<div>
+
+[update\_statement\_searched](#update_statement_searched "update_statement_searched")
+
+````
+
+<div>
+
+         ::= 'UPDATE' [table\_dblink](#table_dblink "table_dblink")
+'SET'
+[assignment\_commalist](#assignment_commalist "assignment_commalist")
+[where\_clause](#where_clause "where_clause")?
+[returning](#returning "returning")?
+
+````
 
 ````
 
@@ -1227,15 +4158,26 @@ referenced by:
 
 ````sql
 
-    target_commalist
-             ::= target ( ',' target )*
+`                                `
+<div>
+
+[target\_commalist](#target_commalist "target_commalist")
+
+````
+
+<div>
+
+         ::= [target](#target "target") ( ',' [target](#target "target")
+)\*
+
+````
 
 ````
 
 referenced by:
 
 -   [fetch\_statement](#fetch_statement "fetch_statement")
--   [query\_spec](#query_spec "query_spec")
+-   [into](#into "into")
 
 
 ## target: ##
@@ -1244,8 +4186,18 @@ referenced by:
 
 ````sql
 
-    target   ::= NAME
-               | parameter_ref
+`                                `
+<div>
+
+[target](#target "target")   ::= [NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | [parameter\_ref](#parameter_ref "parameter_ref")
+
+````
 
 ````
 
@@ -1260,8 +4212,19 @@ referenced by:
 
 ````sql
 
-    query_exp
-             ::= query_term ( ( 'UNION' 'ALL'? | 'INTERSECT' | 'MINUS' ) query_term )*
+`                                `
+<div>
+
+[query\_exp](#query_exp "query_exp")
+
+````
+
+<div>
+
+         ::= [query\_term](#query_term "query_term") ( ( 'UNION' 'ALL'?
+| 'INTERSECT' | 'MINUS' ) [query\_term](#query_term "query_term") )\*
+
+````
 
 ````
 
@@ -1279,8 +4242,20 @@ referenced by:
 
 ````sql
 
-    returning
-             ::= ( 'RETURNING' | 'RETURN' ) selection 'INTO' selection
+`                                `
+<div>
+
+[returning](#returning "returning")
+
+````
+
+<div>
+
+         ::= ( 'RETURNING' | 'RETURN' )
+[selection](#selection "selection") 'INTO'
+[selection](#selection "selection")
+
+````
 
 ````
 
@@ -1299,9 +4274,25 @@ referenced by:
 
 ````sql
 
-    query_term
-             ::= query_spec
-               | '(' query_exp ')' JSON?
+`                                `
+<div>
+
+[query\_term](#query_term "query_term")
+
+````
+
+<div>
+
+         ::= [query\_spec](#query_spec "query_spec")
+
+````
+
+<div>
+
+           | '(' [query\_exp](#query_exp "query_exp") ')'
+[JSON](#JSON "JSON")?
+
+````
 
 ````
 
@@ -1318,25 +4309,43 @@ referenced by:
 
 ````sql
 
-    query_spec
-             ::= 'SELECT' HINT? ( 'ALL' | 'DISTINCT' )? selection ( 'INTO' target_commalist )? table_exp
+`                                `
+<div>
+
+[query\_spec](#query_spec "query_spec")
+
+````
+
+<div>
+
+         ::= 'SELECT' [hint](#hint "hint")? ( 'ALL' | 'DISTINCT' )?
+[selection](#selection "selection") [into](#into "into")?
+[table\_exp](#table_exp "table_exp")
+
+````
 
 ````
 
 referenced by:
 
--   [insert\_statement](#insert_statement "insert_statement")
 -   [query\_term](#query_term "query_term")
+-   [values\_or\_query\_spec](#values_or_query_spec "values_or_query_spec")
 -   [view\_def](#view_def "view_def")
 
 
-## HINT: ##
+## into: ##
 
-![](diagram/HINT.png)
+![](diagram/into.png)
 
 ````sql
 
-    HINT     ::= '/*' [^\*/]* '*/'
+`                                `
+<div>
+
+[into](#into "into")     ::= 'INTO'
+[target\_commalist](#target_commalist "target_commalist")
+
+````
 
 ````
 
@@ -1351,8 +4360,19 @@ referenced by:
 
 ````sql
 
-    selection
-             ::= select_field_commalist
+`                                `
+<div>
+
+[selection](#selection "selection")
+
+````
+
+<div>
+
+         ::=
+[select\_field\_commalist](#select_field_commalist "select_field_commalist")
+
+````
 
 ````
 
@@ -1368,10 +4388,32 @@ referenced by:
 
 ````sql
 
-    select_field
-             ::= case_when_exp ( 'AS'? NAME )?
-               | scalar_opt_as_exp
-               | '*'
+`                                `
+<div>
+
+[select\_field](#select_field "select_field")
+
+````
+
+<div>
+
+         ::= [case\_when\_exp](#case_when_exp "case_when_exp") ( 'AS'?
+[NAME](#NAME "NAME") )?
+
+````
+
+<div>
+
+           |
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
+
+<div>
+
+           | '\*'
+
+````
 
 ````
 
@@ -1386,8 +4428,19 @@ referenced by:
 
 ````sql
 
-    select_field_commalist
-             ::= select_field ( ',' select_field )*
+`                                `
+<div>
+
+[select\_field\_commalist](#select_field_commalist "select_field_commalist")
+
+````
+
+<div>
+
+         ::= [select\_field](#select_field "select_field") ( ','
+[select\_field](#select_field "select_field") )\*
+
+````
 
 ````
 
@@ -1397,21 +4450,65 @@ referenced by:
 -   [selection](#selection "selection")
 
 
+## case\_when\_opt\_as\_exp: ##
+
+![](diagram/case_when_opt_as_exp.png)
+
+````sql
+
+`                                `
+<div>
+
+[case\_when\_opt\_as\_exp](#case_when_opt_as_exp "case_when_opt_as_exp")
+
+````
+
+<div>
+
+         ::= [case\_when\_exp](#case_when_exp "case_when_exp") ( 'AS'?
+[NAME](#NAME "NAME") )?
+
+````
+
+````
+
+no references
+
+
 ## case\_when\_exp: ##
 
 ![](diagram/case_when_exp.png)
 
 ````sql
 
-    case_when_exp
-             ::= '(' case_when_exp ')'
-               | 'CASE' scalar_opt_as_exp? case_when_then_list ( 'ELSE' scalar_opt_as_exp )? 'END'
+`                                `
+<div>
+
+[case\_when\_exp](#case_when_exp "case_when_exp")
+
+````
+
+<div>
+
+         ::= '(' [case\_when\_exp](#case_when_exp "case_when_exp") ')'
+
+````
+
+<div>
+
+           | 'CASE'
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")?
+[case\_when\_then\_list](#case_when_then_list "case_when_then_list")
+[else](#else "else")? 'END'
+
+````
 
 ````
 
 referenced by:
 
 -   [case\_when\_exp](#case_when_exp "case_when_exp")
+-   [case\_when\_opt\_as\_exp](#case_when_opt_as_exp "case_when_opt_as_exp")
 -   [fun\_arg](#fun_arg "fun_arg")
 -   [select\_field](#select_field "select_field")
 
@@ -1422,8 +4519,18 @@ referenced by:
 
 ````sql
 
-    case_when_then_list
-             ::= case_when_then+
+`                                `
+<div>
+
+[case\_when\_then\_list](#case_when_then_list "case_when_then_list")
+
+````
+
+<div>
+
+         ::= [case\_when\_then](#case_when_then "case_when_then")+
+
+````
 
 ````
 
@@ -1438,8 +4545,20 @@ referenced by:
 
 ````sql
 
-    case_when_then
-             ::= 'WHEN' search_condition 'THEN' scalar_opt_as_exp
+`                                `
+<div>
+
+[case\_when\_then](#case_when_then "case_when_then")
+
+````
+
+<div>
+
+         ::= 'WHEN'
+[search\_condition](#search_condition "search_condition") 'THEN'
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
 
 ````
 
@@ -1448,22 +4567,25 @@ referenced by:
 -   [case\_when\_then\_list](#case_when_then_list "case_when_then_list")
 
 
-## from\_column: ##
+## else: ##
 
-![](diagram/from_column.png)
+![](diagram/else.png)
 
 ````sql
 
-    from_column
-             ::= table_ref
-               | '(' join_clause ')'
-               | join_clause
+`                                `
+<div>
+
+[else](#else "else")     ::= 'ELSE'
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
 
 ````
 
 referenced by:
 
--   [table\_exp](#table_exp "table_exp")
+-   [case\_when\_exp](#case_when_exp "case_when_exp")
 
 
 ## table\_exp: ##
@@ -1472,8 +4594,23 @@ referenced by:
 
 ````sql
 
-    table_exp
-             ::= 'FROM' from_column+ where_clause? hierarchical_query_clause? ( 'GROUP' 'BY' column_ref_commalist )? ( 'HAVING' search_condition )? order_by_clause?
+`                                `
+<div>
+
+[table\_exp](#table_exp "table_exp")
+
+````
+
+<div>
+
+         ::= [from\_clause](#from_clause "from_clause")
+[where\_clause](#where_clause "where_clause")?
+[hierarchical\_query\_clause](#hierarchical_query_clause "hierarchical_query_clause")?
+[group\_by\_clause](#group_by_clause "group_by_clause")?
+[having\_clause](#having_clause "having_clause")?
+[order\_by\_clause](#order_by_clause "order_by_clause")?
+
+````
 
 ````
 
@@ -1482,20 +4619,96 @@ referenced by:
 -   [query\_spec](#query_spec "query_spec")
 
 
-## join: ##
+## from\_clause: ##
 
-![](diagram/join.png)
+![](diagram/from_clause.png)
 
 ````sql
 
-    join     ::= inner_cross_join
-               | outer_join
+`                                `
+<div>
+
+[from\_clause](#from_clause "from_clause")
+
+````
+
+<div>
+
+         ::= 'FROM'
+[from\_column\_commalist](#from_column_commalist "from_column_commalist")
+
+````
 
 ````
 
 referenced by:
 
--   [join\_clause](#join_clause "join_clause")
+-   [table\_exp](#table_exp "table_exp")
+
+
+## from\_column: ##
+
+![](diagram/from_column.png)
+
+````sql
+
+`                                `
+<div>
+
+[from\_column](#from_column "from_column")
+
+````
+
+<div>
+
+         ::= [table\_ref](#table_ref "table_ref")
+
+````
+
+<div>
+
+           | '(' [join\_clause](#join_clause "join_clause") ')'
+
+````
+
+<div>
+
+           | [join\_clause](#join_clause "join_clause")
+
+````
+
+````
+
+referenced by:
+
+-   [from\_column\_commalist](#from_column_commalist "from_column_commalist")
+
+
+## from\_column\_commalist: ##
+
+![](diagram/from_column_commalist.png)
+
+````sql
+
+`                                `
+<div>
+
+[from\_column\_commalist](#from_column_commalist "from_column_commalist")
+
+````
+
+<div>
+
+         ::= [from\_column](#from_column "from_column") ( ','
+[from\_column](#from_column "from_column") )\*
+
+````
+
+````
+
+referenced by:
+
+-   [from\_clause](#from_clause "from_clause")
 
 
 ## join\_clause: ##
@@ -1504,8 +4717,19 @@ referenced by:
 
 ````sql
 
-    join_clause
-             ::= table_ref join+
+`                                `
+<div>
+
+[join\_clause](#join_clause "join_clause")
+
+````
+
+<div>
+
+         ::= [table\_ref](#table_ref "table_ref")
+[join\_list](#join_list "join_list")
+
+````
 
 ````
 
@@ -1514,15 +4738,85 @@ referenced by:
 -   [from\_column](#from_column "from_column")
 
 
+## join: ##
+
+![](diagram/join.png)
+
+````sql
+
+`                                `
+<div>
+
+[join](#join "join")     ::=
+[inner\_cross\_join](#inner_cross_join "inner_cross_join")
+
+````
+
+<div>
+
+           | [outer\_join](#outer_join "outer_join")
+
+````
+
+````
+
+referenced by:
+
+-   [join\_list](#join_list "join_list")
+
+
+## join\_list: ##
+
+![](diagram/join_list.png)
+
+````sql
+
+`                                `
+<div>
+
+[join\_list](#join_list "join_list")
+
+````
+
+<div>
+
+         ::= [join](#join "join")+
+
+````
+
+````
+
+referenced by:
+
+-   [join\_clause](#join_clause "join_clause")
+
+
 ## inner\_cross\_join: ##
 
 ![](diagram/inner_cross_join.png)
 
 ````sql
 
-    inner_cross_join
-             ::= 'INNER'? 'JOIN' join_ref join_on_or_using_clause
-               | ( 'CROSS' | 'NATURAL' 'INNER'? ) 'JOIN' join_ref
+`                                `
+<div>
+
+[inner\_cross\_join](#inner_cross_join "inner_cross_join")
+
+````
+
+<div>
+
+         ::= 'INNER'? 'JOIN' [join\_ref](#join_ref "join_ref")
+[join\_on\_or\_using\_clause](#join_on_or_using_clause "join_on_or_using_clause")
+
+````
+
+<div>
+
+           | ( 'CROSS' | 'NATURAL' 'INNER'? ) 'JOIN'
+[join\_ref](#join_ref "join_ref")
+
+````
 
 ````
 
@@ -1537,9 +4831,27 @@ referenced by:
 
 ````sql
 
-    join_on_or_using_clause
-             ::= 'ON' search_condition
-               | 'USING' '(' select_field_commalist ')'
+`                                `
+<div>
+
+[join\_on\_or\_using\_clause](#join_on_or_using_clause "join_on_or_using_clause")
+
+````
+
+<div>
+
+         ::= 'ON'
+[search\_condition](#search_condition "search_condition")
+
+````
+
+<div>
+
+           | 'USING' '('
+[select\_field\_commalist](#select_field_commalist "select_field_commalist")
+')'
+
+````
 
 ````
 
@@ -1555,8 +4867,23 @@ referenced by:
 
 ````sql
 
-    outer_join
-             ::= query_partition_clause? 'NATURAL'? outer_join_type 'JOIN' join_ref query_partition_clause? join_on_or_using_clause?
+`                                `
+<div>
+
+[outer\_join](#outer_join "outer_join")
+
+````
+
+<div>
+
+         ::=
+[query\_partition\_clause](#query_partition_clause "query_partition_clause")?
+'NATURAL'? [outer\_join\_type](#outer_join_type "outer_join_type")
+'JOIN' [join\_ref](#join_ref "join_ref")
+[query\_partition\_clause](#query_partition_clause "query_partition_clause")?
+[join\_on\_or\_using\_clause](#join_on_or_using_clause "join_on_or_using_clause")?
+
+````
 
 ````
 
@@ -1571,8 +4898,21 @@ referenced by:
 
 ````sql
 
-    query_partition_clause
-             ::= 'PARTITION' 'BY' ( '(' scalar_exp_commalist ')' | scalar_exp_commalist )
+`                                `
+<div>
+
+[query\_partition\_clause](#query_partition_clause "query_partition_clause")
+
+````
+
+<div>
+
+         ::= 'PARTITION' 'BY' ( '('
+[scalar\_exp\_commalist](#scalar_exp_commalist "scalar_exp_commalist")
+')' |
+[scalar\_exp\_commalist](#scalar_exp_commalist "scalar_exp_commalist") )
+
+````
 
 ````
 
@@ -1587,8 +4927,18 @@ referenced by:
 
 ````sql
 
-    outer_join_type
-             ::= ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'?
+`                                `
+<div>
+
+[outer\_join\_type](#outer_join_type "outer_join_type")
+
+````
+
+<div>
+
+         ::= ( 'FULL' | 'LEFT' | 'RIGHT' ) 'OUTER'?
+
+````
 
 ````
 
@@ -1603,9 +4953,25 @@ referenced by:
 
 ````sql
 
-    table_ref
-             ::= table_dblink
-               | query_term NAME?
+`                                `
+<div>
+
+[table\_ref](#table_ref "table_ref")
+
+````
+
+<div>
+
+         ::= [table\_dblink](#table_dblink "table_dblink")
+
+````
+
+<div>
+
+           | [query\_term](#query_term "query_term")
+[NAME](#NAME "NAME")?
+
+````
 
 ````
 
@@ -1621,8 +4987,20 @@ referenced by:
 
 ````sql
 
-    join_ref ::= table_dblink
-               | query_term NAME?
+`                                `
+<div>
+
+[join\_ref](#join_ref "join_ref") ::=
+[table\_dblink](#table_dblink "table_dblink")
+
+````
+
+<div>
+
+           | [query\_term](#query_term "query_term")
+[NAME](#NAME "NAME")?
+
+````
 
 ````
 
@@ -1638,8 +5016,22 @@ referenced by:
 
 ````sql
 
-    hierarchical_query_clause
-             ::= ( 'START' 'WITH' search_condition 'CONNECT' 'BY' 'NOCYCLE'? | 'CONNECT' 'BY' 'NOCYCLE'? search_condition 'START' 'WITH' ) search_condition
+`                                `
+<div>
+
+[hierarchical\_query\_clause](#hierarchical_query_clause "hierarchical_query_clause")
+
+````
+
+<div>
+
+         ::= ( 'START' 'WITH'
+[search\_condition](#search_condition "search_condition") 'CONNECT' 'BY'
+'NOCYCLE'? | 'CONNECT' 'BY' 'NOCYCLE'?
+[search\_condition](#search_condition "search_condition") 'START' 'WITH'
+) [search\_condition](#search_condition "search_condition")
+
+````
 
 ````
 
@@ -1654,8 +5046,19 @@ referenced by:
 
 ````sql
 
-    where_clause
-             ::= 'WHERE' search_condition
+`                                `
+<div>
+
+[where\_clause](#where_clause "where_clause")
+
+````
+
+<div>
+
+         ::= 'WHERE'
+[search\_condition](#search_condition "search_condition")
+
+````
 
 ````
 
@@ -1666,14 +5069,81 @@ referenced by:
 -   [update\_statement\_searched](#update_statement_searched "update_statement_searched")
 
 
+## group\_by\_clause: ##
+
+![](diagram/group_by_clause.png)
+
+````sql
+
+`                                `
+<div>
+
+[group\_by\_clause](#group_by_clause "group_by_clause")
+
+````
+
+<div>
+
+         ::= 'GROUP' 'BY'
+[column\_ref\_commalist](#column_ref_commalist "column_ref_commalist")
+
+````
+
+````
+
+referenced by:
+
+-   [table\_exp](#table_exp "table_exp")
+
+
 ## column\_ref\_commalist: ##
 
 ![](diagram/column_ref_commalist.png)
 
 ````sql
 
-    column_ref_commalist
-             ::= ( column_ref | function_ref ) ( ',' ( column_ref | function_ref ) )*
+`                                `
+<div>
+
+[column\_ref\_commalist](#column_ref_commalist "column_ref_commalist")
+
+````
+
+<div>
+
+         ::= ( [column\_ref](#column_ref "column_ref") |
+[function\_ref](#function_ref "function_ref") ) ( ',' (
+[column\_ref](#column_ref "column_ref") |
+[function\_ref](#function_ref "function_ref") ) )\*
+
+````
+
+````
+
+referenced by:
+
+-   [group\_by\_clause](#group_by_clause "group_by_clause")
+
+
+## having\_clause: ##
+
+![](diagram/having_clause.png)
+
+````sql
+
+`                                `
+<div>
+
+[having\_clause](#having_clause "having_clause")
+
+````
+
+<div>
+
+         ::= 'HAVING'
+[search\_condition](#search_condition "search_condition")
+
+````
 
 ````
 
@@ -1688,10 +5158,33 @@ referenced by:
 
 ````sql
 
-    search_condition
-             ::= ( search_condition ( 'AND' | 'OR' ) | 'NOT' ) search_condition
-               | '(' search_condition ')'
-               | predicate
+`                                `
+<div>
+
+[search\_condition](#search_condition "search_condition")
+
+````
+
+<div>
+
+         ::= ( [search\_condition](#search_condition "search_condition")
+( 'AND' | 'OR' ) | 'NOT' )
+[search\_condition](#search_condition "search_condition")
+
+````
+
+<div>
+
+           | '('
+[search\_condition](#search_condition "search_condition") ')'
+
+````
+
+<div>
+
+           | [predicate](#predicate "predicate")
+
+````
 
 ````
 
@@ -1699,11 +5192,11 @@ referenced by:
 
 -   [case\_when\_then](#case_when_then "case_when_then")
 -   [column\_def\_opt](#column_def_opt "column_def_opt")
+-   [having\_clause](#having_clause "having_clause")
 -   [hierarchical\_query\_clause](#hierarchical_query_clause "hierarchical_query_clause")
 -   [join\_on\_or\_using\_clause](#join_on_or_using_clause "join_on_or_using_clause")
 -   [search\_condition](#search_condition "search_condition")
 -   [table\_constraint\_def](#table_constraint_def "table_constraint_def")
--   [table\_exp](#table_exp "table_exp")
 -   [where\_clause](#where_clause "where_clause")
 
 
@@ -1713,14 +5206,57 @@ referenced by:
 
 ````sql
 
-    predicate
-             ::= comparison_predicate
-               | between_predicate
-               | like_predicate
-               | test_for_null
-               | in_predicate
-               | all_or_any_predicate
-               | existence_test
+`                                `
+<div>
+
+[predicate](#predicate "predicate")
+
+````
+
+<div>
+
+         ::=
+[comparison\_predicate](#comparison_predicate "comparison_predicate")
+
+````
+
+<div>
+
+           |
+[between\_predicate](#between_predicate "between_predicate")
+
+````
+
+<div>
+
+           | [like\_predicate](#like_predicate "like_predicate")
+
+````
+
+<div>
+
+           | [test\_for\_null](#test_for_null "test_for_null")
+
+````
+
+<div>
+
+           | [in\_predicate](#in_predicate "in_predicate")
+
+````
+
+<div>
+
+           |
+[all\_or\_any\_predicate](#all_or_any_predicate "all_or_any_predicate")
+
+````
+
+<div>
+
+           | [existence\_test](#existence_test "existence_test")
+
+````
 
 ````
 
@@ -1735,9 +5271,29 @@ referenced by:
 
 ````sql
 
-    comparison_predicate
-             ::= scalar_opt_as_exp
-               | ( scalar_exp ( '=' | COMPARISON ) 'PRIOR' | 'PRIOR' scalar_exp ( '=' | COMPARISON ) ) scalar_exp
+`                                `
+<div>
+
+[comparison\_predicate](#comparison_predicate "comparison_predicate")
+
+````
+
+<div>
+
+         ::=
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
+
+<div>
+
+           | ( [scalar\_exp](#scalar_exp "scalar_exp") ( '=' |
+[COMPARISON](#COMPARISON "COMPARISON") ) 'PRIOR' | 'PRIOR'
+[scalar\_exp](#scalar_exp "scalar_exp") ( '=' |
+[COMPARISON](#COMPARISON "COMPARISON") ) )
+[scalar\_exp](#scalar_exp "scalar_exp")
+
+````
 
 ````
 
@@ -1752,14 +5308,54 @@ referenced by:
 
 ````sql
 
-    COMPARISON
-             ::= '!='
-               | '^='
-               | '<>'
-               | '<'
-               | '>'
-               | '<='
-               | '>='
+`                                `
+<div>
+
+[COMPARISON](#COMPARISON "COMPARISON")
+
+````
+
+<div>
+
+         ::= '!='
+
+````
+
+<div>
+
+           | '\^='
+
+````
+
+<div>
+
+           | '&lt;&gt;'
+
+````
+
+<div>
+
+           | '&lt;'
+
+````
+
+<div>
+
+           | '&gt;'
+
+````
+
+<div>
+
+           | '&lt;='
+
+````
+
+<div>
+
+           | '&gt;='
+
+````
 
 ````
 
@@ -1768,7 +5364,7 @@ referenced by:
 -   [all\_or\_any\_predicate](#all_or_any_predicate "all_or_any_predicate")
 -   [comparison\_predicate](#comparison_predicate "comparison_predicate")
 -   [fun\_arg](#fun_arg "fun_arg")
--   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+-   [scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
 
 
 ## between\_predicate: ##
@@ -1777,14 +5373,53 @@ referenced by:
 
 ````sql
 
-    between_predicate
-             ::= scalar_exp 'NOT'? 'BETWEEN' scalar_exp 'AND' scalar_exp
+`                                `
+<div>
+
+[between\_predicate](#between_predicate "between_predicate")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp") ( 'BETWEEN' |
+[not\_between](#not_between "not_between") )
+[scalar\_exp](#scalar_exp "scalar_exp") 'AND'
+[scalar\_exp](#scalar_exp "scalar_exp")
+
+````
 
 ````
 
 referenced by:
 
 -   [predicate](#predicate "predicate")
+
+
+## not\_between: ##
+
+![](diagram/not_between.png)
+
+````sql
+
+`                                `
+<div>
+
+[not\_between](#not_between "not_between")
+
+````
+
+<div>
+
+         ::= 'NOT' 'BETWEEN'
+
+````
+
+````
+
+referenced by:
+
+-   [between\_predicate](#between_predicate "between_predicate")
 
 
 ## like\_predicate: ##
@@ -1793,14 +5428,66 @@ referenced by:
 
 ````sql
 
-    like_predicate
-             ::= scalar_exp 'NOT'? 'LIKE' scalar_exp ( 'ESCAPE' atom )?
+`                                `
+<div>
+
+[like\_predicate](#like_predicate "like_predicate")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp") ( 'LIKE' |
+[not\_like](#not_like "not_like") )
+[scalar\_exp](#scalar_exp "scalar_exp") [escape](#escape "escape")?
+
+````
 
 ````
 
 referenced by:
 
 -   [predicate](#predicate "predicate")
+
+
+## not\_like: ##
+
+![](diagram/not_like.png)
+
+````sql
+
+`                                `
+<div>
+
+[not\_like](#not_like "not_like") ::= 'NOT' 'LIKE'
+
+````
+
+````
+
+referenced by:
+
+-   [like\_predicate](#like_predicate "like_predicate")
+
+
+## escape: ##
+
+![](diagram/escape.png)
+
+````sql
+
+`                                `
+<div>
+
+[escape](#escape "escape")   ::= 'ESCAPE' [atom](#atom "atom")
+
+````
+
+````
+
+referenced by:
+
+-   [like\_predicate](#like_predicate "like_predicate")
 
 
 ## test\_for\_null: ##
@@ -1809,14 +5496,72 @@ referenced by:
 
 ````sql
 
-    test_for_null
-             ::= scalar_exp 'IS' 'NOT'? 'NULL'
+`                                `
+<div>
+
+[test\_for\_null](#test_for_null "test_for_null")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp") (
+[is\_null](#is_null "is_null") |
+[is\_not\_null](#is_not_null "is_not_null") )
+
+````
 
 ````
 
 referenced by:
 
 -   [predicate](#predicate "predicate")
+
+
+## is\_not\_null: ##
+
+![](diagram/is_not_null.png)
+
+````sql
+
+`                                `
+<div>
+
+[is\_not\_null](#is_not_null "is_not_null")
+
+````
+
+<div>
+
+         ::= 'IS' 'NOT' 'NULL'
+
+````
+
+````
+
+referenced by:
+
+-   [test\_for\_null](#test_for_null "test_for_null")
+
+
+## is\_null: ##
+
+![](diagram/is_null.png)
+
+````sql
+
+`                                `
+<div>
+
+[is\_null](#is_null "is_null")  ::= 'IS' 'NULL'
+
+````
+
+````
+
+referenced by:
+
+-   [test\_for\_null](#test_for_null "test_for_null")
 
 
 ## in\_predicate: ##
@@ -1825,14 +5570,47 @@ referenced by:
 
 ````sql
 
-    in_predicate
-             ::= scalar_exp 'NOT'? 'IN' ( '(' ( subquery | scalar_exp_commalist ) ')' | scalar_exp )
+`                                `
+<div>
+
+[in\_predicate](#in_predicate "in_predicate")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp") ( 'IN' |
+[not\_in](#not_in "not_in") ) ( '(' ( [subquery](#subquery "subquery") |
+[scalar\_exp\_commalist](#scalar_exp_commalist "scalar_exp_commalist") )
+')' | [scalar\_exp](#scalar_exp "scalar_exp") )
+
+````
 
 ````
 
 referenced by:
 
 -   [predicate](#predicate "predicate")
+
+
+## not\_in: ##
+
+![](diagram/not_in.png)
+
+````sql
+
+`                                `
+<div>
+
+[not\_in](#not_in "not_in")   ::= 'NOT' 'IN'
+
+````
+
+````
+
+referenced by:
+
+-   [in\_predicate](#in_predicate "in_predicate")
 
 
 ## all\_or\_any\_predicate: ##
@@ -1841,8 +5619,21 @@ referenced by:
 
 ````sql
 
-    all_or_any_predicate
-             ::= scalar_exp ( '=' | COMPARISON ) ( 'ANY' | 'ALL' | 'SOME' ) subquery
+`                                `
+<div>
+
+[all\_or\_any\_predicate](#all_or_any_predicate "all_or_any_predicate")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp") ( '=' |
+[COMPARISON](#COMPARISON "COMPARISON") )
+[any\_all\_some](#any_all_some "any_all_some")
+[subquery](#subquery "subquery")
+
+````
 
 ````
 
@@ -1851,14 +5642,62 @@ referenced by:
 -   [predicate](#predicate "predicate")
 
 
+## any\_all\_some: ##
+
+![](diagram/any_all_some.png)
+
+````sql
+
+`                                `
+<div>
+
+[any\_all\_some](#any_all_some "any_all_some")
+
+````
+
+<div>
+
+         ::= 'ANY'
+
+````
+
+<div>
+
+           | 'ALL'
+
+````
+
+<div>
+
+           | 'SOME'
+
+````
+
+````
+
+referenced by:
+
+-   [all\_or\_any\_predicate](#all_or_any_predicate "all_or_any_predicate")
+
+
 ## existence\_test: ##
 
 ![](diagram/existence_test.png)
 
 ````sql
 
-    existence_test
-             ::= 'EXISTS' subquery
+`                                `
+<div>
+
+[existence\_test](#existence_test "existence_test")
+
+````
+
+<div>
+
+         ::= 'EXISTS' [subquery](#subquery "subquery")
+
+````
 
 ````
 
@@ -1873,8 +5712,21 @@ referenced by:
 
 ````sql
 
-    table_coll_expr
-             ::= TABLE '(' ( column_ref | function_ref | subquery ) ')'
+`                                `
+<div>
+
+[table\_coll\_expr](#table_coll_expr "table_coll_expr")
+
+````
+
+<div>
+
+         ::= [TABLE](#TABLE "TABLE") '(' (
+[column\_ref](#column_ref "column_ref") |
+[function\_ref](#function_ref "function_ref") |
+[subquery](#subquery "subquery") ) ')'
+
+````
 
 ````
 
@@ -1889,7 +5741,13 @@ referenced by:
 
 ````sql
 
-    subquery ::= query_exp
+`                                `
+<div>
+
+[subquery](#subquery "subquery") ::=
+[query\_exp](#query_exp "query_exp")
+
+````
 
 ````
 
@@ -1903,25 +5761,73 @@ referenced by:
 -   [table\_coll\_expr](#table_coll_expr "table_coll_expr")
 
 
+## scalar\_opt\_as\_exp\_1: ##
+
+![](diagram/scalar_opt_as_exp_1.png)
+
+````sql
+
+`                                `
+<div>
+
+[scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
+
+````
+
+<div>
+
+         ::= [scalar\_exp](#scalar_exp "scalar_exp") ( ( '=' |
+[COMPARISON](#COMPARISON "COMPARISON") )
+[scalar\_exp](#scalar_exp "scalar_exp") | [AS](#AS "AS")?
+[NAME](#NAME "NAME") )?
+
+````
+
+````
+
+referenced by:
+
+-   [assignment\_statement](#assignment_statement "assignment_statement")
+-   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+
 ## scalar\_opt\_as\_exp: ##
 
 ![](diagram/scalar_opt_as_exp.png)
 
 ````sql
 
-    scalar_opt_as_exp
-             ::= scalar_exp ( ( '=' | COMPARISON ) scalar_exp | AS? NAME )?
+`                                `
+<div>
+
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+
+````
+
+<div>
+
+         ::=
+[scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
+
+````
+
+<div>
+
+           |
+[scalar\_opt\_as\_exp\_2](#scalar_opt_as_exp_2 "scalar_opt_as_exp_2")
+
+````
 
 ````
 
 referenced by:
 
 -   [assignment](#assignment "assignment")
--   [assignment\_statement](#assignment_statement "assignment_statement")
 -   [case\_when\_exp](#case_when_exp "case_when_exp")
 -   [case\_when\_then](#case_when_then "case_when_then")
 -   [comparison\_predicate](#comparison_predicate "comparison_predicate")
--   [insert\_statement](#insert_statement "insert_statement")
+-   [else](#else "else")
+-   [insert\_atom](#insert_atom "insert_atom")
 -   [scalar\_exp\_commalist](#scalar_exp_commalist "scalar_exp_commalist")
 -   [select\_field](#select_field "select_field")
 
@@ -1932,8 +5838,19 @@ referenced by:
 
 ````sql
 
-    scalar_exp
-             ::= scalar_sub_exp ( '||' scalar_sub_exp )*
+`                                `
+<div>
+
+[scalar\_exp](#scalar_exp "scalar_exp")
+
+````
+
+<div>
+
+         ::= [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp") ( '||'
+[scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp") )\*
+
+````
 
 ````
 
@@ -1946,7 +5863,7 @@ referenced by:
 -   [in\_predicate](#in_predicate "in_predicate")
 -   [like\_predicate](#like_predicate "like_predicate")
 -   [ordering\_spec](#ordering_spec "ordering_spec")
--   [scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp")
+-   [scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
 -   [test\_for\_null](#test_for_null "test_for_null")
 
 
@@ -1956,14 +5873,58 @@ referenced by:
 
 ````sql
 
-    scalar_sub_exp
-             ::= ( scalar_sub_exp ( '+' | '-' | '*' | '/' | 'div' ) | '+' | '-' ) scalar_sub_exp
-               | 'NULL'
-               | atom
-               | subquery
-               | column_ref
-               | function_ref
-               | '(' scalar_sub_exp ')' JSON?
+`                                `
+<div>
+
+[scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+
+````
+
+<div>
+
+         ::= ( [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp") (
+'+' | '-' | '\*' | '/' | 'div' ) |
+[unary\_add\_or\_subtract](#unary_add_or_subtract "unary_add_or_subtract")
+) [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+
+````
+
+<div>
+
+           | 'NULL'
+
+````
+
+<div>
+
+           | [atom](#atom "atom")
+
+````
+
+<div>
+
+           | [subquery](#subquery "subquery")
+
+````
+
+<div>
+
+           | [column\_ref](#column_ref "column_ref")
+
+````
+
+<div>
+
+           | [function\_ref](#function_ref "function_ref")
+
+````
+
+<div>
+
+           | '(' [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+')' [JSON](#JSON "JSON")?
+
+````
 
 ````
 
@@ -1973,14 +5934,58 @@ referenced by:
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
 
+## unary\_add\_or\_subtract: ##
+
+![](diagram/unary_add_or_subtract.png)
+
+````sql
+
+`                                `
+<div>
+
+[unary\_add\_or\_subtract](#unary_add_or_subtract "unary_add_or_subtract")
+
+````
+
+<div>
+
+         ::= '+'
+
+````
+
+<div>
+
+           | '-'
+
+````
+
+````
+
+referenced by:
+
+-   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
+
+
 ## scalar\_exp\_commalist: ##
 
 ![](diagram/scalar_exp_commalist.png)
 
 ````sql
 
-    scalar_exp_commalist
-             ::= scalar_opt_as_exp ( ',' scalar_opt_as_exp )*
+`                                `
+<div>
+
+[scalar\_exp\_commalist](#scalar_exp_commalist "scalar_exp_commalist")
+
+````
+
+<div>
+
+         ::=
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp") ( ','
+[scalar\_opt\_as\_exp](#scalar_opt_as_exp "scalar_opt_as_exp") )\*
+
+````
 
 ````
 
@@ -1996,16 +6001,32 @@ referenced by:
 
 ````sql
 
-    atom     ::= parameter_ref
-               | literal
-               | 'USER'
+`                                `
+<div>
+
+[atom](#atom "atom")     ::=
+[parameter\_ref](#parameter_ref "parameter_ref")
+
+````
+
+<div>
+
+           | [literal](#literal "literal")
+
+````
+
+<div>
+
+           | 'USER'
+
+````
 
 ````
 
 referenced by:
 
+-   [escape](#escape "escape")
 -   [fun\_arg](#fun_arg "fun_arg")
--   [like\_predicate](#like_predicate "like_predicate")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
 
@@ -2015,8 +6036,19 @@ referenced by:
 
 ````sql
 
-    parameter_ref
-             ::= parameter ( 'INDICATOR'? parameter )?
+`                                `
+<div>
+
+[parameter\_ref](#parameter_ref "parameter_ref")
+
+````
+
+<div>
+
+         ::= [parameter](#parameter "parameter") ( 'INDICATOR'?
+[parameter](#parameter "parameter") )?
+
+````
 
 ````
 
@@ -2032,8 +6064,25 @@ referenced by:
 
 ````sql
 
-    function_ref
-             ::= ( NAME ( '.' NAME ( '.' NAME )? )? '(' ( fun_args | fun_args_named )? ')' | 'FUNS' ( '(' ( fun_args | fun_args_named | '*' | 'DISTINCT' column_ref | 'ALL' scalar_exp )? ')' )? ) JSON*
+`                                `
+<div>
+
+[function\_ref](#function_ref "function_ref")
+
+````
+
+<div>
+
+         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") ( '.'
+[NAME](#NAME "NAME") )? )? '(' ( [fun\_args](#fun_args "fun_args") |
+[fun\_args\_named](#fun_args_named "fun_args_named") )? ')' | 'FUNS' (
+'(' ( [fun\_args](#fun_args "fun_args") |
+[fun\_args\_named](#fun_args_named "fun_args_named") | '\*' | 'DISTINCT'
+[column\_ref](#column_ref "column_ref") | 'ALL'
+[scalar\_exp](#scalar_exp "scalar_exp") )? ')' )? )
+[JSON](#JSON "JSON")\*
+
+````
 
 ````
 
@@ -2054,7 +6103,13 @@ referenced by:
 
 ````sql
 
-    fun_args ::= fun_arg ( ',' fun_arg )*
+`                                `
+<div>
+
+[fun\_args](#fun_args "fun_args") ::= [fun\_arg](#fun_arg "fun_arg") (
+',' [fun\_arg](#fun_arg "fun_arg") )\*
+
+````
 
 ````
 
@@ -2069,15 +6124,64 @@ referenced by:
 
 ````sql
 
-    fun_arg  ::= '(' fun_arg ')'
-               | atom
-               | case_when_exp
-               | column_ref
-               | fun_arg ( 'AS'? NAME | ( '*' | '+' | '-' | '/' | '=' | 'div' | '||' | COMPARISON ) fun_arg )
-               | function_ref
-               | 'NULL'
-               | subquery
-               | ( '+' | '-' ) fun_arg
+`                                `
+<div>
+
+[fun\_arg](#fun_arg "fun_arg")  ::= '(' [fun\_arg](#fun_arg "fun_arg")
+')'
+
+````
+
+<div>
+
+           | [atom](#atom "atom")
+
+````
+
+<div>
+
+           | [case\_when\_exp](#case_when_exp "case_when_exp")
+
+````
+
+<div>
+
+           | [column\_ref](#column_ref "column_ref")
+
+````
+
+<div>
+
+           | [fun\_arg](#fun_arg "fun_arg") ( 'AS'? [NAME](#NAME "NAME")
+| ( '\*' | '+' | '-' | '/' | '=' | 'div' | '||' |
+[COMPARISON](#COMPARISON "COMPARISON") ) [fun\_arg](#fun_arg "fun_arg")
+)
+
+````
+
+<div>
+
+           | [function\_ref](#function_ref "function_ref")
+
+````
+
+<div>
+
+           | 'NULL'
+
+````
+
+<div>
+
+           | [subquery](#subquery "subquery")
+
+````
+
+<div>
+
+           | ( '+' | '-' ) [fun\_arg](#fun_arg "fun_arg")
+
+````
 
 ````
 
@@ -2093,8 +6197,19 @@ referenced by:
 
 ````sql
 
-    fun_args_named
-             ::= fun_arg_named ( ',' fun_arg_named )*
+`                                `
+<div>
+
+[fun\_args\_named](#fun_args_named "fun_args_named")
+
+````
+
+<div>
+
+         ::= [fun\_arg\_named](#fun_arg_named "fun_arg_named") ( ','
+[fun\_arg\_named](#fun_arg_named "fun_arg_named") )\*
+
+````
 
 ````
 
@@ -2109,8 +6224,20 @@ referenced by:
 
 ````sql
 
-    fun_arg_named
-             ::= NAME '=>' ( literal | NAME | parameter )
+`                                `
+<div>
+
+[fun\_arg\_named](#fun_arg_named "fun_arg_named")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME") '=&gt;' (
+[literal](#literal "literal") | [NAME](#NAME "NAME") |
+[parameter](#parameter "parameter") )
+
+````
 
 ````
 
@@ -2125,9 +6252,24 @@ referenced by:
 
 ````sql
 
-    literal  ::= STRING
-               | INTNUM
-               | APPROXNUM
+`                                `
+<div>
+
+[literal](#literal "literal")  ::= [STRING](#STRING "STRING")
+
+````
+
+<div>
+
+           | [INTNUM](#INTNUM "INTNUM")
+
+````
+
+<div>
+
+           | [APPROXNUM](#APPROXNUM "APPROXNUM")
+
+````
 
 ````
 
@@ -2144,8 +6286,18 @@ referenced by:
 
 ````sql
 
-    APPROXNUM
-             ::= ( '.' [0-9] | [0-9]+ '.'? ) [0-9]* ( [eE] [+#x2D]? [0-9]+ )? [fFdD]?
+`                                `
+<div>
+
+[APPROXNUM](#APPROXNUM "APPROXNUM")
+
+````
+
+<div>
+
+         ::= ( '.' \[0-9\] | \[0-9\]+ '.'? ) \[0-9\]\* ( \[eE\]
+
+````
 
 ````
 
@@ -2160,9 +6312,19 @@ referenced by:
 
 ````sql
 
-    table    ::= NAME ( '.' NAME )?
-               | parameter
-               | STRING
+`                                `
+<div>
+
+[table](#table "table")    ::= [NAME](#NAME "NAME") ( '.'
+[NAME](#NAME "NAME") )?
+
+````
+
+<div>
+
+           | [parameter](#parameter "parameter")
+
+````
 
 ````
 
@@ -2171,10 +6333,11 @@ referenced by:
 -   [column\_def\_opt](#column_def_opt "column_def_opt")
 -   [create\_table\_def](#create_table_def "create_table_def")
 -   [drop\_index\_def](#drop_index_def "drop_index_def")
--   [drop\_table\_def](#drop_table_def "drop_table_def")
+-   [drop\_view\_def](#drop_view_def "drop_view_def")
 -   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
 -   [table\_alias](#table_alias "table_alias")
 -   [table\_constraint\_def](#table_constraint_def "table_constraint_def")
+-   [table\_list](#table_list "table_list")
 -   [truncate\_table](#truncate_table "truncate_table")
 -   [view\_def](#view_def "view_def")
 
@@ -2185,9 +6348,25 @@ referenced by:
 
 ````sql
 
-    table_alias
-             ::= ( NAME ( '.' NAME )? | parameter | STRING ) NAME
-               | table
+`                                `
+<div>
+
+[table\_alias](#table_alias "table_alias")
+
+````
+
+<div>
+
+         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )? |
+[parameter](#parameter "parameter") ) [NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | [table](#table "table")
+
+````
 
 ````
 
@@ -2203,10 +6382,32 @@ referenced by:
 
 ````sql
 
-    table_dblink
-             ::= ( NAME ( '.' NAME )? | parameter ) DBLINK NAME?
-               | table_alias
-               | table_coll_expr
+`                                `
+<div>
+
+[table\_dblink](#table_dblink "table_dblink")
+
+````
+
+<div>
+
+         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )? |
+[parameter](#parameter "parameter") ) [DBLINK](#DBLINK "DBLINK")
+[NAME](#NAME "NAME")?
+
+````
+
+<div>
+
+           | [table\_alias](#table_alias "table_alias")
+
+````
+
+<div>
+
+           | [table\_coll\_expr](#table_coll_expr "table_coll_expr")
+
+````
 
 ````
 
@@ -2214,6 +6415,7 @@ referenced by:
 
 -   [delete\_statement\_positioned](#delete_statement_positioned "delete_statement_positioned")
 -   [delete\_statement\_searched](#delete_statement_searched "delete_statement_searched")
+-   [insert\_statement](#insert_statement "insert_statement")
 -   [join\_ref](#join_ref "join_ref")
 -   [table\_ref](#table_ref "table_ref")
 -   [update\_statement\_positioned](#update_statement_positioned "update_statement_positioned")
@@ -2226,9 +6428,27 @@ referenced by:
 
 ````sql
 
-    column_ref
-             ::= ( NAME ( '.' NAME ( '.' NAME )? )? )? JSON
-               | NAME ( ( '.' NAME ( '.' NAME )? )? ( '(' '+' ')' )? | '.' ( NAME '.' )? '*' )
+`                                `
+<div>
+
+[column\_ref](#column_ref "column_ref")
+
+````
+
+<div>
+
+         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") ( '.'
+[NAME](#NAME "NAME") )? )? )? [JSON](#JSON "JSON")
+
+````
+
+<div>
+
+           | [NAME](#NAME "NAME") ( ( '.' [NAME](#NAME "NAME") ( '.'
+[NAME](#NAME "NAME") )? )? ( '(' '+' ')' )? | '.' ( [NAME](#NAME "NAME")
+'.' )? '\*' )
+
+````
 
 ````
 
@@ -2247,9 +6467,25 @@ referenced by:
 
 ````sql
 
-    data_type
-             ::= STRING
-               | NAME ( '(' sgn_num ( ',' sgn_num )? ')' )?
+`                                `
+<div>
+
+[data\_type](#data_type "data_type")
+
+````
+
+<div>
+
+         ::= [STRING](#STRING "STRING")
+
+````
+
+<div>
+
+           | [NAME](#NAME "NAME") ( '(' [sgn\_num](#sgn_num "sgn_num") (
+',' [sgn\_num](#sgn_num "sgn_num") )? ')' )?
+
+````
 
 ````
 
@@ -2264,7 +6500,12 @@ referenced by:
 
 ````sql
 
-    sgn_num  ::= '-'? INTNUM
+`                                `
+<div>
+
+[sgn\_num](#sgn_num "sgn_num")  ::= '-'? [INTNUM](#INTNUM "INTNUM")
+
+````
 
 ````
 
@@ -2279,8 +6520,12 @@ referenced by:
 
 ````sql
 
-    column   ::= NAME
-               | STRING
+`                                `
+<div>
+
+[column](#column "column")   ::= [NAME](#NAME "NAME")
+
+````
 
 ````
 
@@ -2297,7 +6542,12 @@ referenced by:
 
 ````sql
 
-    cursor   ::= NAME
+`                                `
+<div>
+
+[cursor](#cursor "cursor")   ::= [NAME](#NAME "NAME")
+
+````
 
 ````
 
@@ -2317,8 +6567,18 @@ referenced by:
 
 ````sql
 
-    parameter
-             ::= PARAMETER
+`                                `
+<div>
+
+[parameter](#parameter "parameter")
+
+````
+
+<div>
+
+         ::= [PARAMETER](#PARAMETER "PARAMETER")
+
+````
 
 ````
 
@@ -2338,8 +6598,18 @@ referenced by:
 
 ````sql
 
-    PARAMETER
-             ::= ':' [A-Za-z0-9_\.]+
+`                                `
+<div>
+
+[PARAMETER](#PARAMETER "PARAMETER")
+
+````
+
+<div>
+
+         ::= ':' \[A-Za-z0-9\_\\.\]+
+
+````
 
 ````
 
@@ -2354,9 +6624,24 @@ referenced by:
 
 ````sql
 
-    when_action
-             ::= 'GOTO' NAME
-               | 'CONTINUE'
+`                                `
+<div>
+
+[when\_action](#when_action "when_action")
+
+````
+
+<div>
+
+         ::= 'GOTO' [NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | 'CONTINUE'
+
+````
 
 ````
 
@@ -2367,8 +6652,8 @@ referenced by:
 
 ------------------------------------------------------------------------
 
-  --- ---------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
-      ... generated by [Railroad Diagram Generator](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui"){.signature}   [![](diagram/rr-1.54.1745.png)](http://www.bottlecaps.de/rr/ui "http://www.bottlecaps.de/rr/ui")
-  --- ---------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------
+  --- ------------------------------------------------------------------------------------------------------------------------------ ----------------------------------------------------------------------------------------------------------------------------
+      ... generated by [Railroad Diagram Generator](https://www.bottlecaps.de/rr/ui "https://www.bottlecaps.de/rr/ui"){.signature}   [![](diagram/rr-1.58.1777.png)](https://www.bottlecaps.de/rr/ui "https://www.bottlecaps.de/rr/ui")
+  --- ------------------------------------------------------------------------------------------------------------------------------ ----------------------------------------------------------------------------------------------------------------------------
 
 

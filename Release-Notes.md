@@ -4,6 +4,14 @@ Release Date: dd.mm.2019
 
 ### Grammar changes
 
+- **assignment_statement**
+
+```
+New: assignment_statement -> parameter ':=' scalar_opt_as_exp_1 : {':=', '$1', '$3'}.
+
+Old: assignment_statement -> parameter ':=' scalar_opt_as_exp : {':=', '$1', '$3'}.
+```
+
 - **cluster_name**
 
 ```
@@ -11,6 +19,15 @@ New: cluster_name -> NAME          : unwrap_bin('$1').
      cluster_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
 
 Old: n/a
+```
+
+- **cluster_name**
+
+```
+New: column -> NAME : unwrap_bin('$1').
+
+Old: column -> NAME   : unwrap_bin('$1').
+     column -> STRING : unwrap_bin('$1').
 ```
 
 - **drop_cluster_def**
@@ -247,11 +264,21 @@ New: drop_type_body_def -> DROP TYPE BODY type_name : {'drop type body', '$4'}.
 Old: n/a
 ```
 
+- **drop_user_def**
+
+```
+New: drop_user_def -> DROP USER NAME         : {'drop user', unwrap_bin('$3'), {}}.
+     drop_user_def -> DROP USER NAME CASCADE : {'drop user', unwrap_bin('$3'), 'cascade'}.
+
+Old: drop_user_def -> DROP USER NAME         : {'drop user', unwrap_bin('$3'), []}.
+     drop_user_def -> DROP USER NAME CASCADE : {'drop user', unwrap_bin('$3'), ['cascade']}.
+```
+
 - **drop_view_def**
 
 ```
 New: drop_view_def -> DROP VIEW table                     : {'drop view', '$3', {}}.
-     drop_view_def -> DROP VIEW table CASCADE CONSTRAINTS : {'drop view', '$3', 'cascade constraint'}.
+     drop_view_def -> DROP VIEW table CASCADE CONSTRAINTS : {'drop view', '$3', 'cascade constraints'}.
 
 Old: n/a
 ```
@@ -363,6 +390,38 @@ Old: restrict_cascade -> RESTRICT : restrict.
      restrict_cascade -> CASCADE  : cascade.
 ```
 
+- **scalar_opt_as_exp**
+
+```
+New: scalar_opt_as_exp -> scalar_opt_as_exp_1 : '$1'.
+     scalar_opt_as_exp -> scalar_opt_as_exp_2 : '$1'.
+
+Old: scalar_opt_as_exp -> scalar_exp                       : '$1'.
+     scalar_opt_as_exp -> scalar_exp '='        scalar_exp : {'=',          '$1', '$3'}.
+     scalar_opt_as_exp -> scalar_exp COMPARISON scalar_exp : {unwrap('$2'), '$1', '$3'}.
+     scalar_opt_as_exp -> scalar_exp    NAME               : {as, '$1', unwrap_bin('$2')}.
+     scalar_opt_as_exp -> scalar_exp AS NAME               : {as, '$1', unwrap_bin('$3')}.
+```
+
+- **scalar_opt_as_exp_1**
+
+```
+New: scalar_opt_as_exp_1 -> scalar_exp                       : '$1'.
+     scalar_opt_as_exp_1 -> scalar_exp '='        scalar_exp : {'=',          '$1', '$3'}.
+     scalar_opt_as_exp_1 -> scalar_exp COMPARISON scalar_exp : {unwrap('$2'), '$1', '$3'}.
+
+Old: n/a
+```
+
+- **scalar_opt_as_exp_2**
+
+```
+New: scalar_opt_as_exp_2 -> scalar_exp    NAME : {as, '$1', unwrap_bin('$2')}.
+     scalar_opt_as_exp_2 -> scalar_exp AS NAME : {as, '$1', unwrap_bin('$3')}.
+
+Old: n/a
+```
+
 - **sequence_name**
 
 ```
@@ -381,6 +440,43 @@ New: storage ->  DROP      STORAGE : {storage, drop}.
 
 Old: storage ->  DROP  STORAGE : {storage, drop}.
      storage ->  REUSE STORAGE : {storage, reuse}.
+```
+
+- **synonym_name**
+
+```
+New: synonym_name -> NAME          : unwrap_bin('$1').
+     synonym_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')])..
+
+Old: n/a
+```
+
+- **table**
+
+```
+New: table -> NAME          : unwrap_bin('$1').
+     table -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+     table -> parameter     : '$1'.
+
+Old: table -> NAME          : unwrap_bin('$1').
+     table -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+     table -> parameter     : '$1'.
+     table -> STRING        : unwrap_bin('$1').
+```
+
+- **table_alias**
+
+```
+New: table_alias -> NAME          NAME : {as, unwrap_bin('$1'),                                unwrap_bin('$2')}.
+     table_alias -> NAME '.' NAME NAME : {as, list_to_binary([unwrap('$1'),".",unwrap('$3')]), unwrap_bin('$4')}.
+     table_alias -> parameter     NAME : {as, '$1',                                            unwrap_bin('$2')}.
+     table_alias -> table              : '$1'.
+
+Old: table_alias -> NAME          NAME : {as, unwrap_bin('$1'),                                unwrap_bin('$2')}.
+     table_alias -> NAME '.' NAME NAME : {as, list_to_binary([unwrap('$1'),".",unwrap('$3')]), unwrap_bin('$4')}.
+     table_alias -> parameter     NAME : {as, '$1',                                            unwrap_bin('$2')}.
+     table_alias -> STRING        NAME : {as, unwrap_bin('$1'),                                unwrap_bin('$2')}.
+     table_alias -> table              : '$1'.
 ```
 
 - **trigger_name**
@@ -427,6 +523,12 @@ New: type_name -> NAME          : unwrap_bin('$1').
 
 Old: n/a
 ```
+
+### Modified features
+
+- A forward slash at the beginning of a new line is ignored. 
+
+----------
 
 ## Version 4.4.0
 
