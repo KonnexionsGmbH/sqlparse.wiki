@@ -21,7 +21,7 @@ New: cluster_name -> NAME          : unwrap_bin('$1').
 Old: n/a
 ```
 
-- **cluster_name**
+- **column**
 
 ```
 New: column -> NAME : unwrap_bin('$1').
@@ -92,11 +92,11 @@ Old: n/a
 - **drop_index_def**
 
 ```
-New: drop_index_def -> DROP INDEX            FROM table                       : {'drop index', {},   '$4', {}}.
+New: drop_index_def -> DROP INDEX            FROM table                       : {'drop index', {},   '$4'}.
      drop_index_def -> DROP INDEX            FROM table drop_index_extensions : {'drop index', {},   '$4', '$5'}.
-     drop_index_def -> DROP INDEX index_name                                  : {'drop index', '$3', [],   {}}.
+     drop_index_def -> DROP INDEX index_name                                  : {'drop index', '$3', []}.
      drop_index_def -> DROP INDEX index_name            drop_index_extensions : {'drop index', '$3', [],   '$4'}.
-     drop_index_def -> DROP INDEX index_name FROM table                       : {'drop index', '$3', '$5', {}}.
+     drop_index_def -> DROP INDEX index_name FROM table                       : {'drop index', '$3', '$5'}.
      drop_index_def -> DROP INDEX index_name FROM table drop_index_extensions : {'drop index', '$3', '$5', '$6'}.
 
 Old: drop_index_def -> DROP INDEX            FROM table : {'drop index', {},   '$4'}.
@@ -179,13 +179,13 @@ Old: n/a
 - **drop_table_def**
 
 ```
-New: drop_table_def -> DROP      TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},   {},   []}.
+New: drop_table_def -> DROP      TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},         []}.
      drop_table_def -> DROP      TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$3'}, {},   '$4', []}.
-     drop_table_def -> DROP      TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP      TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3',       []}.
      drop_table_def -> DROP      TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
-     drop_table_def -> DROP NAME TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},   {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},         unwrap('$2')}.
      drop_table_def -> DROP NAME TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$4'}, {},   '$5', unwrap('$2')}.
-     drop_table_def -> DROP NAME TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4', {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4',       unwrap('$2')}.
      drop_table_def -> DROP NAME TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$5'}, '$4', '$6', unwrap('$2')}.
 
 Old: drop_table_def -> DROP      TABLE        table_list                  : {'drop table', {'tables', '$3'}, {},   {},   []}.
@@ -262,16 +262,6 @@ Old: n/a
 New: drop_type_body_def -> DROP TYPE BODY type_name : {'drop type body', '$4'}.
 
 Old: n/a
-```
-
-- **drop_user_def**
-
-```
-New: drop_user_def -> DROP USER NAME         : {'drop user', unwrap_bin('$3'), {}}.
-     drop_user_def -> DROP USER NAME CASCADE : {'drop user', unwrap_bin('$3'), 'cascade'}.
-
-Old: drop_user_def -> DROP USER NAME         : {'drop user', unwrap_bin('$3'), []}.
-     drop_user_def -> DROP USER NAME CASCADE : {'drop user', unwrap_bin('$3'), ['cascade']}.
 ```
 
 - **drop_view_def**
@@ -500,13 +490,13 @@ Old: n/a
 - **truncate_table**
 
 ```
-New: truncate_table -> TRUNCATE TABLE table                              : {'truncate table', '$3', {},   {},   {}}.
+New: truncate_table -> TRUNCATE TABLE table                              : {'truncate table', '$3', {},   {}}.
      truncate_table -> TRUNCATE TABLE table                      CASCADE : {'truncate table', '$3', {},   {},   cascade}.
-     truncate_table -> TRUNCATE TABLE table              storage         : {'truncate table', '$3', {},   '$4', {}}.
+     truncate_table -> TRUNCATE TABLE table              storage         : {'truncate table', '$3', {},   '$4'}.
      truncate_table -> TRUNCATE TABLE table              storage CASCADE : {'truncate table', '$3', {},   '$4', cascade}.
-     truncate_table -> TRUNCATE TABLE table materialized                 : {'truncate table', '$3', '$4', {},   {}}.
+     truncate_table -> TRUNCATE TABLE table materialized                 : {'truncate table', '$3', '$4', {}}.
      truncate_table -> TRUNCATE TABLE table materialized         CASCADE : {'truncate table', '$3', '$4', {},   cascade}.
-     truncate_table -> TRUNCATE TABLE table materialized storage         : {'truncate table', '$3', '$4', '$5', {}}.
+     truncate_table -> TRUNCATE TABLE table materialized storage         : {'truncate table', '$3', '$4', '$5'}.
      truncate_table -> TRUNCATE TABLE table materialized storage CASCADE : {'truncate table', '$3', '$4', '$5', cascade}.
 
 Old: truncate_table -> TRUNCATE TABLE table                      : {'truncate table', '$3', {},   {}}.
