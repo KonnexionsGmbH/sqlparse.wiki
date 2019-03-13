@@ -6437,16 +6437,15 @@ referenced by:
 
 <div>
 
-         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") ( '.'
-[NAME](#NAME "NAME") )? )? )? [JSON](#JSON "JSON")
+         ::= ( [NAME](#NAME "NAME") '.' ( [NAME](#NAME "NAME") '.' )? )?
+( 'FUNCTION' | [NAME](#NAME "NAME") | 'TYPE' ) ( [JSON](#JSON "JSON") |
+'(' '+' ')' )?
 
 ````
 
 <div>
 
-           | [NAME](#NAME "NAME") ( ( '.' [NAME](#NAME "NAME") ( '.'
-[NAME](#NAME "NAME") )? )? ( '(' '+' ')' )? | '.' ( [NAME](#NAME "NAME")
-'.' )? '\*' )
+           | [NAME](#NAME "NAME") '.' ( [NAME](#NAME "NAME") '.' )? '\*'
 
 ````
 

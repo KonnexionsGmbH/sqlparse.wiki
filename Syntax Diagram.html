@@ -3764,15 +3764,15 @@
             
             <li><a href="#update_statement_searched" title="update_statement_searched">update_statement_searched</a></li>
             </ul>
-         </p><br><p style="font-size: 14px; font-weight:bold"><a name="column_ref">column_ref:</a></p><img border="0" src="diagram/column_ref.png" height="317" width="691" usemap="#column_ref.map"><map name="column_ref.map"><area shape="rect" coords="69,33,123,65" href="#NAME" title="NAME"><area shape="rect" coords="207,65,261,97" href="#NAME" title="NAME"><area shape="rect" coords="345,97,399,129" href="#NAME" title="NAME"><area shape="rect" coords="479,1,531,33" href="#JSON" title="JSON"><area shape="rect" coords="49,141,103,173" href="#NAME" title="NAME"><area shape="rect" coords="207,173,261,205" href="#NAME" title="NAME"><area shape="rect" coords="345,205,399,237" href="#NAME" title="NAME"><area shape="rect" coords="207,281,261,313" href="#NAME" title="NAME"></map><p>
+         </p><br><p style="font-size: 14px; font-weight:bold"><a name="column_ref">column_ref:</a></p><img border="0" src="diagram/column_ref.png" height="201" width="729" usemap="#column_ref.map"><map name="column_ref.map"><area shape="rect" coords="69,33,123,65" href="#NAME" title="NAME"><area shape="rect" coords="207,65,261,97" href="#NAME" title="NAME"><area shape="rect" coords="385,45,439,77" href="#NAME" title="NAME"><area shape="rect" coords="537,33,589,65" href="#JSON" title="JSON"><area shape="rect" coords="49,133,103,165" href="#NAME" title="NAME"><area shape="rect" coords="187,165,241,197" href="#NAME" title="NAME"></map><p>
          
          <div class="ebnf"><code>
                
                <div><a href="#column_ref" title="column_ref" shape="rect">column_ref</a></div>
                
-               <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? )? )? <a href="#JSON" title="JSON" shape="rect">JSON</a></div>
+               <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::= ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' )? )? ( 'FUNCTION' | <a href="#NAME" title="NAME" shape="rect">NAME</a> | 'TYPE' ) ( <a href="#JSON" title="JSON" shape="rect">JSON</a> | '(' '+' ')' )?</div>
                
-               <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| <a href="#NAME" title="NAME" shape="rect">NAME</a> ( ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> ( '.' <a href="#NAME" title="NAME" shape="rect">NAME</a> )? )? ( '(' '+' ')' )? | '.' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' )? '*' )</div></code></div>
+               <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' ( <a href="#NAME" title="NAME" shape="rect">NAME</a> '.' )? '*'</div></code></div>
          </p>
       
       <p>referenced by:
