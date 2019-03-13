@@ -5,7 +5,7 @@
 ![GitHub](https://img.shields.io/github/license/K2InformaticsGmbH/sqlparse.svg)
 ![GitHub release](https://img.shields.io/github/release/K2InformaticsGmbH/sqlparse.svg)
 ![GitHub Release Date](https://img.shields.io/github/release-date/K2InformaticsGmbH/sqlparse.svg)
-![GitHub commits since latest release](https://img.shields.io/github/commits-since/K2InformaticsGmbH/sqlparse/4.4.0.svg)
+![GitHub commits since latest release](https://img.shields.io/github/commits-since/K2InformaticsGmbH/sqlparse/4.5.0.svg)
 
 ### The documentation consists of the following parts:
 
