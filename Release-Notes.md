@@ -1,3 +1,722 @@
+## Version 4.6.0
+
+Release Date: 13.03.2019
+
+### Grammar changes
+
+- **alter_user_def**
+
+```
+New: alter_user_def -> ALTER USER user_list  proxy_clause      : {'alter user', '$3', '$4'}.
+     alter_user_def -> ALTER USER identifier spec_list         : {'alter user', '$3', {spec, '$4'}}.
+     alter_user_def -> ALTER USER identifier NAME         NAME : {'alter user', '$3', {spec, [case {string:to_lower(unwrap('$4')), string:to_lower(unwrap('$5'))} of
+
+Old: alter_user_def -> ALTER USER user_list proxy_clause : {'alter user', '$3', '$4'}.
+     alter_user_def -> ALTER USER NAME spec_list         : {'alter user', unwrap_bin('$3'), {spec, '$4'}}.
+     alter_user_def -> ALTER USER NAME NAME NAME         : {'alter user', unwrap_bin('$3'), {'spec', [case {string:to_lower(unwrap('$4')), string:to_lower(unwrap('$5'))} of
+```
+
+- **cluster_name**
+
+```
+New: cluster_name -> identifier                : '$1'.
+     cluster_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: cluster_name -> NAME          : unwrap_bin('$1').
+     cluster_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **column**
+
+```
+New: column -> identifier : '$1'.
+
+Old: column -> NAME : unwrap_bin('$1').
+```
+
+- **column_def_opt**
+
+```
+New: column_def_opt -> NOT NULLX                                 : 'not null'.
+     column_def_opt -> NOT NULLX UNIQUE                          : 'not null unique'.
+     column_def_opt -> NOT NULLX PRIMARY KEY                     : 'not null primary key'.
+     column_def_opt -> DEFAULT function_ref                      : {default, '$2'}.
+     column_def_opt -> DEFAULT identifier                        : {default, '$2'}.
+     column_def_opt -> DEFAULT literal                           : {default, '$2'}.
+     column_def_opt -> DEFAULT NULLX                             : {default, 'null'}.
+     column_def_opt -> DEFAULT USER                              : {default, 'user'}.
+     column_def_opt -> CHECK '(' search_condition ')'            : {check, '$3'}.
+     column_def_opt -> REFERENCES table                          : {ref, '$2'}.
+     column_def_opt -> REFERENCES table '(' column_commalist ')' : {ref, {'$2', '$4'}}.
+
+Old: column_def_opt -> NOT NULLX                                 : 'not null'.
+     column_def_opt -> NOT NULLX UNIQUE                          : 'not null unique'.
+     column_def_opt -> NOT NULLX PRIMARY KEY                     : 'not null primary key'.
+     column_def_opt -> DEFAULT function_ref                      : {default, '$2'}.
+     column_def_opt -> DEFAULT literal                           : {default, '$2'}.
+     column_def_opt -> DEFAULT NAME                              : {default, unwrap_bin('$2')}.
+     column_def_opt -> DEFAULT NULLX                             : {default, 'null'}.
+     column_def_opt -> DEFAULT USER                              : {default, 'user'}.
+     column_def_opt -> CHECK '(' search_condition ')'            : {check, '$3'}.
+     column_def_opt -> REFERENCES table                          : {ref, '$2'}.
+     column_def_opt -> REFERENCES table '(' column_commalist ')' : {ref, {'$2', '$4'}}.
+```
+
+- **column_ref**
+
+```
+New: column_ref ->                               identifier             : '$1'.
+     column_ref ->                               identifier '(' '+' ')' : list_to_binary(['$1',"(+)"]).
+     column_ref ->                               identifier JSON        : jpparse(list_to_binary(['$1',unwrap('$2')])).
+     column_ref ->                               identifier '.' '*'     : list_to_binary(['$1',".*"]).
+     column_ref ->                identifier '.' identifier             : list_to_binary(['$1',".",'$3']).
+     column_ref ->                identifier '.' identifier '(' '+' ')' : list_to_binary(['$1',".",'$3',"(+)"]).
+     column_ref ->                identifier '.' identifier JSON        : jpparse(list_to_binary(['$1',".",'$3',unwrap('$4')])).
+     column_ref ->                identifier '.' identifier '.' '*'     : list_to_binary(['$1',".",'$3',".*"]).
+     column_ref -> identifier '.' identifier '.' identifier             : list_to_binary(['$1',".",'$3',".",'$5']).
+     column_ref -> identifier '.' identifier '.' identifier '(' '+' ')' : list_to_binary(['$1',".",'$3',".",'$5',"(+)"]).
+     column_ref -> identifier '.' identifier '.' identifier JSON        : jpparse(list_to_binary(['$1',".",'$3',".",'$5',unwrap('$6')])).
+
+Old: column_ref -> NAME                   JSON        : jpparse(list_to_binary([unwrap('$1'),unwrap('$2')])).
+     column_ref -> NAME '.' NAME          JSON        : jpparse(list_to_binary([unwrap('$1'),".",unwrap('$3'),unwrap('$4')])).
+     column_ref -> NAME '.' NAME '.' NAME JSON        : jpparse(list_to_binary([unwrap('$1'),".",unwrap('$3'),".",unwrap('$5'),unwrap('$6')])).
+     column_ref -> NAME                               : unwrap_bin('$1').
+     column_ref -> NAME '.' NAME                      : list_to_binary([unwrap('$1'),".",unwrap('$3')]).
+     column_ref -> NAME '.' NAME '.' NAME             : list_to_binary([unwrap('$1'),".",unwrap('$3'),".",unwrap('$5')]).
+     column_ref -> NAME '(' '+' ')'                   : list_to_binary([unwrap('$1'),"(+)"]).
+     column_ref -> NAME '.' NAME '(' '+' ')'          : list_to_binary([unwrap('$1'),".",unwrap('$3'),"(+)"]).
+     column_ref -> NAME '.' NAME '.' NAME '(' '+' ')' : list_to_binary([unwrap('$1'),".",unwrap('$3'),".",unwrap('$5'),"(+)"]).
+     column_ref -> NAME '.' '*'                       : list_to_binary([unwrap('$1'),".*"]).
+     column_ref -> NAME '.' NAME '.' '*'              : list_to_binary([unwrap('$1'),".",unwrap('$3'),".*"]).
+```
+
+- **create_index_spec_column**
+
+```
+New: create_index_spec_column -> identifier      : '$1'.
+     create_index_spec_column -> identifier JSON : jpparse(list_to_binary(['$1',unwrap('$2')])).
+
+Old: create_index_spec_column -> NAME      : unwrap_bin('$1').
+     create_index_spec_column -> NAME JSON : jpparse(list_to_binary([unwrap('$1'),unwrap('$2')])).
+```
+
+- **create_role_def**
+
+```
+New: create_role_def -> CREATE ROLE identifier : {'create role', '$3'}.
+
+Old: create_role_def -> CREATE ROLE NAME : {'create role', unwrap_bin('$3')}.
+```
+
+- **create_user_def**
+
+```
+New: create_user_def -> CREATE USER identifier identified                : {'create user', '$3', '$4', []}.
+     create_user_def -> CREATE USER identifier identified user_opts_list : {'create user', '$3', '$4', '$5'}.
+
+Old: create_user_def -> CREATE USER NAME identified                : {'create user', unwrap_bin('$3'), '$4', []}.
+     create_user_def -> CREATE USER NAME identified user_opts_list : {'create user', unwrap_bin('$3'), '$4', '$5'}.
+```
+
+- **cursor**
+
+```
+New: cursor -> identifier : {cur, binary_to_list('$1')}.
+
+Old: cursor -> NAME : {cur, unwrap('$1')}.
+```
+
+- **data_type**
+
+```
+New: data_type -> BFILE                                 : unwrap_bin('$1').
+     data_type -> BINARY_DOUBLE                         : unwrap_bin('$1').
+     data_type -> BINARY_FLOAT                          : unwrap_bin('$1').
+     data_type -> BLOB                                  : unwrap_bin('$1').
+     data_type -> CHAR                                  : unwrap_bin('$1').
+     data_type -> CLOB                                  : unwrap_bin('$1').
+     data_type -> DATE                                  : unwrap_bin('$1').
+     data_type -> FLOAT                                 : unwrap_bin('$1').
+     data_type -> LONG                                  : unwrap_bin('$1').
+     data_type -> LONG RAW                              : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$2')]).
+     data_type -> NAME                                  : unwrap_bin('$1').
+     data_type -> NAME '.' NAME                         : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$3')]).
+     data_type -> NAME '.' NAME '.' NAME                : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$3'),".",unwrap_bin('$5')]).
+     data_type -> NCLOB                                 : unwrap_bin('$1').
+     data_type -> NUMBER                                : unwrap_bin('$1').
+     data_type -> RAW                                   : unwrap_bin('$1').
+     data_type -> ROWID                                 : unwrap_bin('$1').
+     data_type -> TIMESTAMP                             : unwrap_bin('$1').
+     data_type -> UROWID                                : unwrap_bin('$1').
+     data_type -> VARCHAR2                              : unwrap_bin('$1').
+     data_type -> XMLTYPE                               : unwrap_bin('$1').
+     data_type -> CHAR      '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> FLOAT     '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME      '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NCHAR     '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NUMBER    '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NVARCHAR2 '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> RAW       '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> TIMESTAMP '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> UROWID    '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> VARCHAR2  '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME      '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+     data_type -> NUMBER    '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+
+Old: data_type -> STRING                           : unwrap_bin('$1').
+     data_type -> NAME                             : unwrap_bin('$1').
+     data_type -> NAME '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+```
+
+- **drop_context_def**
+
+```
+New: drop_context_def -> DROP CONTEXT identifier : {'drop context', '$3'}.
+
+Old: drop_context_def -> DROP CONTEXT NAME : {'drop context', unwrap_bin('$3')}.
+```
+
+- **drop_directory_def**
+
+```
+New: drop_directory_def -> DROP DIRECTORY identifier : {'drop directory', '$3'}.
+
+Old: drop_directory_def -> DROP DIRECTORY NAME : {'drop directory', unwrap_bin('$3')}.
+```
+
+- **drop_profile_def**
+
+```
+New: drop_profile_def -> DROP PROFILE identifier         : {'drop profile', '$3', {}}.
+     drop_profile_def -> DROP PROFILE identifier CASCADE : {'drop profile', '$3', cascade}.
+
+Old: drop_profile_def -> DROP PROFILE NAME         : {'drop profile', unwrap_bin('$3'), {}}.
+     drop_profile_def -> DROP PROFILE NAME CASCADE : {'drop profile', unwrap_bin('$3'), cascade}.
+```
+
+- **drop_role_def**
+
+```
+New: drop_role_def -> DROP ROLE identifier : {'drop role', '$3'}.
+
+Old: drop_role_def -> DROP ROLE NAME : {'drop role', unwrap_bin('$3')}.
+```
+
+- **drop_table_def**
+
+```
+New: drop_table_def -> DROP            TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},   {},   []}.
+     drop_table_def -> DROP            TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$3'}, {},   '$4', []}.
+     drop_table_def -> DROP            TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP            TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
+     drop_table_def -> DROP identifier TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},   {},   binary_to_list('$2')}.
+     drop_table_def -> DROP identifier TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$4'}, {},   '$5', binary_to_list('$2')}.
+     drop_table_def -> DROP identifier TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4', {},   binary_to_list('$2')}.
+     drop_table_def -> DROP identifier TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$5'}, '$4', '$6', binary_to_list('$2')}.
+
+Old: drop_table_def -> DROP      TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},   {},   []}.
+     drop_table_def -> DROP      TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$3'}, {},   '$4', []}.
+     drop_table_def -> DROP      TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP      TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
+     drop_table_def -> DROP NAME TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},   {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$4'}, {},   '$5', unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4', {},   unwrap('$2')}.
+     drop_table_def -> DROP NAME TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$5'}, '$4', '$6', unwrap('$2')}.
+```
+
+- **drop_tablespace_def**
+
+```
+New: drop_tablespace_def -> DROP TABLESPACE identifier                            : {'drop tablespace', '$3', {}}.
+     drop_tablespace_def -> DROP TABLESPACE identifier drop_tablespace_extensions : {'drop tablespace', '$3', '$4'}.
+
+Old: drop_tablespace_def -> DROP TABLESPACE NAME                            : {'drop tablespace', unwrap_bin('$3'), {}}.
+     drop_tablespace_def -> DROP TABLESPACE NAME drop_tablespace_extensions : {'drop tablespace', unwrap_bin('$3'), '$4'}.
+```
+
+- **drop_user_def**
+
+```
+New: drop_user_def -> DROP USER identifier         : {'drop user', '$3', []}.
+     drop_user_def -> DROP USER identifier CASCADE : {'drop user', '$3', ['cascade']}.
+
+Old: drop_user_def -> DROP USER NAME         : {'drop user', unwrap_bin('$3'), {}}.
+     drop_user_def -> DROP USER NAME CASCADE : {'drop user', unwrap_bin('$3'), cascade}.
+```
+
+- **fun_arg_named**
+
+```
+New: fun_arg_named -> identifier '=>' identifier : {'=>', '$1', '$3'}.
+     fun_arg_named -> identifier '=>' literal    : {'=>', '$1', '$3'}.
+     fun_arg_named -> identifier '=>' parameter  : {'=>', '$1', '$3'}.
+
+Old: fun_arg_named -> NAME '=>' literal   : {'=>', unwrap_bin('$1'), '$3'}.
+     fun_arg_named -> NAME '=>' NAME      : {'=>', unwrap_bin('$1'), unwrap_bin('$3')}.
+     fun_arg_named -> NAME '=>' parameter : {'=>', unwrap_bin('$1'), '$3'}.
+```
+
+- **function_ref**
+
+```
+New: function_ref -> function_ref JSON                                               : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
+     function_ref -> FUNS                                                            : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '('                     ')'                                : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '(' '*'                 ')'                                : {'fun', unwrap_bin('$1'), [<<"*">>]}.
+     function_ref -> FUNS '(' ALL      scalar_exp ')'                                : {'fun', unwrap_bin('$1'), [{all,      '$4'}]}.
+     function_ref -> FUNS '(' DISTINCT column_ref ')'                                : {'fun', unwrap_bin('$1'), [{distinct, '$4'}]}.
+     function_ref -> FUNS '(' fun_args            ')'                                : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> FUNS '(' fun_args_named      ')'                                : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> identifier                               '('                ')' : {'fun', '$1', []}.
+     function_ref -> identifier                               '(' fun_args       ')' : {'fun', '$1', make_list('$3')}.
+     function_ref -> identifier                               '(' fun_args_named ')' : {'fun', '$1', make_list('$3')}.
+     function_ref -> identifier '.' identifier                '('                ')' : {'fun', list_to_binary(['$1', ".", '$3']), []}.
+     function_ref -> identifier '.' identifier                '(' fun_args       ')' : {'fun', list_to_binary(['$1', ".", '$3']), make_list('$5')}.
+     function_ref -> identifier '.' identifier                '(' fun_args_named ')' : {'fun', list_to_binary(['$1', ".", '$3']), make_list('$5')}.
+     function_ref -> identifier '.' identifier '.' identifier '('                ')' : {'fun', list_to_binary(['$1', ".", '$3', ".", '$5']), []}.
+     function_ref -> identifier '.' identifier '.' identifier '(' fun_args       ')' : {'fun', list_to_binary(['$1', ".", '$3', ".", '$5']), make_list('$7')}.
+     function_ref -> identifier '.' identifier '.' identifier '(' fun_args_named ')' : {'fun', list_to_binary(['$1', ".", '$3', ".", '$5']), make_list('$7')}.
+
+Old: function_ref -> function_ref JSON                             : {'$1', jpparse(list_to_binary([unwrap('$2')])), []}.
+     function_ref -> FUNS                                          : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '('                     ')'              : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> FUNS '(' '*'                 ')'              : {'fun', unwrap_bin('$1'), [<<"*">>]}.
+     function_ref -> FUNS '(' ALL      scalar_exp ')'              : {'fun', unwrap_bin('$1'), [{all,      '$4'}]}.
+     function_ref -> FUNS '(' DISTINCT column_ref ')'              : {'fun', unwrap_bin('$1'), [{distinct, '$4'}]}.
+     function_ref -> FUNS '(' fun_args            ')'              : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> FUNS '(' fun_args_named      ')'              : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME                   '('                ')' : {'fun', unwrap_bin('$1'), []}.
+     function_ref -> NAME                   '(' fun_args       ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME                   '(' fun_args_named ')' : {'fun', unwrap_bin('$1'), make_list('$3')}.
+     function_ref -> NAME '.' NAME          '('                ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), []}.
+     function_ref -> NAME '.' NAME          '(' fun_args       ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
+     function_ref -> NAME '.' NAME          '(' fun_args_named ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3')]), make_list('$5')}.
+     function_ref -> NAME '.' NAME '.' NAME '('                ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), []}.
+     function_ref -> NAME '.' NAME '.' NAME '(' fun_args       ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+     function_ref -> NAME '.' NAME '.' NAME '(' fun_args_named ')' : {'fun', list_to_binary([unwrap('$1'), ".", unwrap('$3'), ".", unwrap('$5')]), make_list('$7')}.
+```
+
+- **grantee_identified_by**
+
+```
+New: grantee_identified_by -> identifier IDENTIFIED BY STRING : {'identified by', '$1', unwrap_bin('$4')}.
+
+Old: grantee_identified_by -> NAME IDENTIFIED BY STRING : {'identified by', unwrap_bin('$1'), unwrap_bin('$4')}.
+```
+
+- **grantee_revokee**
+
+```
+New: grantee_revokee -> identifier : '$1'.
+     grantee_revokee -> PUBLIC     : 'public'.
+
+Old: grantee_revokee -> NAME   : unwrap_bin('$1').
+     grantee_revokee -> PUBLIC : 'public'.
+```
+
+- **identified**
+
+```
+New: identified -> IDENTIFIED            BY identifier : {'identified by',       '$3'}.
+     identified -> IDENTIFIED EXTERNALLY               : {'identified extern',   {}}.
+     identified -> IDENTIFIED EXTERNALLY AS identifier : {'identified extern',   '$4'}.
+     identified -> IDENTIFIED GLOBALLY                 : {'identified globally', {}}.
+     identified -> IDENTIFIED GLOBALLY   AS identifier : {'identified globally', '$4'}.
+
+Old: identified -> IDENTIFIED            BY NAME : {'identified by',       unwrap_bin('$3')}.
+     identified -> IDENTIFIED EXTERNALLY         : {'identified extern',   {}}.
+     identified -> IDENTIFIED EXTERNALLY AS NAME : {'identified extern',   unwrap_bin('$4')}.
+     identified -> IDENTIFIED GLOBALLY           : {'identified globally', {}}.
+     identified -> IDENTIFIED GLOBALLY   AS NAME : {'identified globally', unwrap_bin('$4')}.
+```
+
+- **identifier**
+
+```
+New: identifier -> NAME            : unwrap_bin('$1').
+     
+     identifier -> ADMIN           : unwrap_bin('$1').
+     identifier -> AUTHENTICATION  : unwrap_bin('$1').
+     identifier -> AUTHORIZATION   : unwrap_bin('$1').
+     identifier -> BAG             : unwrap_bin('$1').
+     identifier -> BEGIN           : unwrap_bin('$1').
+     identifier -> BFILE           : unwrap_bin('$1').
+     identifier -> BINARY_DOUBLE   : unwrap_bin('$1').
+     identifier -> BINARY_FLOAT    : unwrap_bin('$1').
+     identifier -> BITMAP          : unwrap_bin('$1').
+     identifier -> BLOB            : unwrap_bin('$1').
+     identifier -> BODY            : unwrap_bin('$1').
+     identifier -> CALL            : unwrap_bin('$1').
+     identifier -> CASCADE         : unwrap_bin('$1').
+     identifier -> CASE            : unwrap_bin('$1').
+     identifier -> CHAR            : unwrap_bin('$1').
+     identifier -> CLOB            : unwrap_bin('$1').
+     identifier -> CLOSE           : unwrap_bin('$1').
+     identifier -> COMMIT          : unwrap_bin('$1').
+     identifier -> COMPARISON      : unwrap_bin('$1').
+     identifier -> CONSTRAINT      : unwrap_bin('$1').
+     identifier -> CONSTRAINTS     : unwrap_bin('$1').
+     identifier -> CONTENTS        : unwrap_bin('$1').
+     identifier -> CONTEXT         : unwrap_bin('$1').
+     identifier -> CONTINUE        : unwrap_bin('$1').
+     identifier -> CROSS           : unwrap_bin('$1').
+     identifier -> CURRENT         : unwrap_bin('$1').
+     identifier -> CURSOR          : unwrap_bin('$1').
+     identifier -> DATABASE        : unwrap_bin('$1').
+     identifier -> DATAFILES       : unwrap_bin('$1').
+     identifier -> DATE           : unwrap_bin('$1').
+     identifier -> DBLINK          : unwrap_bin('$1').
+     identifier -> DEFERRED        : unwrap_bin('$1').
+     identifier -> DELEGATE        : unwrap_bin('$1').
+     identifier -> DIRECTORY       : unwrap_bin('$1').
+     identifier -> END             : unwrap_bin('$1').
+     identifier -> ENTERPRISE      : unwrap_bin('$1').
+     identifier -> ESCAPE          : unwrap_bin('$1').
+     identifier -> EXCEPT          : unwrap_bin('$1').
+     identifier -> EXECUTE         : unwrap_bin('$1').
+     identifier -> EXTERNALLY      : unwrap_bin('$1').
+     identifier -> FETCH           : unwrap_bin('$1').
+     identifier -> FILTER_WITH     : unwrap_bin('$1').
+     identifier -> FLOAT           : unwrap_bin('$1').
+     identifier -> FORCE           : unwrap_bin('$1').
+     identifier -> FOREIGN         : unwrap_bin('$1').
+     identifier -> FOUND           : unwrap_bin('$1').
+     identifier -> FULL            : unwrap_bin('$1').
+     identifier -> FUNCTION        : unwrap_bin('$1').
+     identifier -> GLOBALLY        : unwrap_bin('$1').
+     identifier -> GOTO            : unwrap_bin('$1').
+     identifier -> HASHMAP         : unwrap_bin('$1').
+     identifier -> HIERARCHY       : unwrap_bin('$1').
+     identifier -> IF              : unwrap_bin('$1').
+     identifier -> IMMEDIATE       : unwrap_bin('$1').
+     identifier -> INCLUDING       : unwrap_bin('$1').
+     identifier -> INDICATOR       : unwrap_bin('$1').
+     identifier -> INNER           : unwrap_bin('$1').
+     identifier -> INVALIDATION    : unwrap_bin('$1').
+     identifier -> JOIN            : unwrap_bin('$1').
+     identifier -> JSON            : unwrap_bin('$1').
+     identifier -> KEEP            : unwrap_bin('$1').
+     identifier -> KEY             : unwrap_bin('$1').
+     identifier -> KEYLIST         : unwrap_bin('$1').
+     identifier -> LEFT            : unwrap_bin('$1').
+     identifier -> LINK            : unwrap_bin('$1').
+     identifier -> LOCAL           : unwrap_bin('$1').
+     identifier -> LOG             : unwrap_bin('$1').
+     identifier -> LONG            : unwrap_bin('$1').
+     identifier -> MATERIALIZED    : unwrap_bin('$1').
+     identifier -> NATURAL         : unwrap_bin('$1').
+     identifier -> NCHAR           : unwrap_bin('$1').
+     identifier -> NCLOB           : unwrap_bin('$1').
+     identifier -> NO              : unwrap_bin('$1').
+     identifier -> NONE            : unwrap_bin('$1').
+     identifier -> NORM_WITH       : unwrap_bin('$1').
+     identifier -> NUMBER          : unwrap_bin('$1').
+     identifier -> NVARCHAR2       : unwrap_bin('$1').
+     identifier -> ONLINE          : unwrap_bin('$1').
+     identifier -> OPEN            : unwrap_bin('$1').
+     identifier -> ORDERED_SET     : unwrap_bin('$1').
+     identifier -> OUTER           : unwrap_bin('$1').
+     identifier -> PACKAGE         : unwrap_bin('$1').
+     identifier -> PARTITION       : unwrap_bin('$1').
+     identifier -> PRESERVE        : unwrap_bin('$1').
+     identifier -> PRIMARY         : unwrap_bin('$1').
+     identifier -> PRIVILEGES      : unwrap_bin('$1').
+     identifier -> PROCEDURE       : unwrap_bin('$1').
+     identifier -> PROFILE         : unwrap_bin('$1').
+     identifier -> PURGE           : unwrap_bin('$1').
+     identifier -> RAW             : unwrap_bin('$1').
+     identifier -> ROWID           : unwrap_bin('$1').
+     identifier -> QUOTA           : unwrap_bin('$1').
+     identifier -> REFERENCES      : unwrap_bin('$1').
+     identifier -> REQUIRED        : unwrap_bin('$1').
+     identifier -> RETURN          : unwrap_bin('$1').
+     identifier -> RETURNING       : unwrap_bin('$1').
+     identifier -> REUSE           : unwrap_bin('$1').
+     identifier -> RIGHT           : unwrap_bin('$1').
+     identifier -> ROLE            : unwrap_bin('$1').
+     identifier -> ROLES           : unwrap_bin('$1').
+     identifier -> ROLLBACK        : unwrap_bin('$1').
+     identifier -> SCHEMA          : unwrap_bin('$1').
+     identifier -> SEQUENCE        : unwrap_bin('$1').
+     identifier -> SQLERROR        : unwrap_bin('$1').
+     identifier -> STORAGE         : unwrap_bin('$1').
+     identifier -> TIMESTAMP       : unwrap_bin('$1').
+     identifier -> TYPE            : unwrap_bin('$1').
+     identifier -> UNLIMITED       : unwrap_bin('$1').
+     identifier -> UROWID          : unwrap_bin('$1').
+     identifier -> USERS           : unwrap_bin('$1').
+     identifier -> USING           : unwrap_bin('$1').
+     identifier -> VALIDATE        : unwrap_bin('$1').
+     identifier -> VARCHAR2        : unwrap_bin('$1').
+     identifier -> WHEN            : unwrap_bin('$1').
+     identifier -> WHENEVER        : unwrap_bin('$1').
+     identifier -> WORK            : unwrap_bin('$1').
+     identifier -> XMLTYPE         : unwrap_bin('$1').
+
+Old: n/a
+```
+
+- **index_name**
+
+```
+New: index_name -> identifier                : '$1'.
+     index_name -> identifier '.' identifier : list_to_binary(['$1', ".", '$3']).
+
+Old: index_name -> NAME          : unwrap_bin('$1').
+     index_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **join_ref**
+
+```
+New: join_ref -> table_dblink      : '$1'.
+     join_ref -> query_term        : '$1'.
+     join_ref -> query_term   NAME : {as, '$1', unwrap_bin('$2')}.
+
+Old: join_ref -> table_dblink    : '$1'.
+     join_ref -> query_term      : '$1'.
+     join_ref -> query_term NAME : {as, '$1', unwrap_bin('$2')}.
+```
+
+- **materialized_view_name**
+
+```
+New: materialized_view_name -> identifier                : '$1'.
+     materialized_view_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: materialized_view_name -> NAME          : unwrap_bin('$1').
+     materialized_view_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **on_obj_clause**
+
+```
+New: on_obj_clause -> ON DIRECTORY identifier : {'on directory','$3'}.
+     on_obj_clause -> ON table                : {on,            '$2'}.
+
+Old: on_obj_clause -> ON DIRECTORY NAME : {'on directory', unwrap_bin('$3')}.
+     on_obj_clause -> ON table          : {on,            '$2'}.
+```
+
+- **package_name**
+
+```
+New: package_name -> identifier                : '$1'.
+     package_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: package_name -> NAME          : unwrap_bin('$1').
+     package_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **procedure_name**
+
+```
+New: procedure_name -> identifier                : '$1'.
+     procedure_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: procedure_name -> NAME          : unwrap_bin('$1').
+     procedure_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **quota**
+
+```
+New: quota -> QUOTA UNLIMITED         ON identifier : {'unlimited on', '$4'}.
+     quota -> QUOTA INTNUM            ON identifier : {limited, unwrap_bin('$2'), <<"">>, '$4'}.
+     quota -> QUOTA INTNUM identifier ON identifier : {limited, unwrap_bin('$2'), '$3',   '$5'}.
+
+Old: quota -> QUOTA UNLIMITED   ON NAME : {'unlimited on', unwrap_bin('$4')}.
+     quota -> QUOTA INTNUM      ON NAME : {limited, unwrap_bin('$2'), <<"">>,           unwrap_bin('$4')}.
+     quota -> QUOTA INTNUM NAME ON NAME : {limited, unwrap_bin('$2'), unwrap_bin('$3'), unwrap_bin('$5')}.
+```
+
+- **schema**
+
+```
+New: schema -> CREATE SCHEMA AUTHORIZATION identifier                     : {'create schema authorization', binary_to_list('$4'), []}.
+     schema -> CREATE SCHEMA AUTHORIZATION identifier schema_element_list : {'create schema authorization', binary_to_list('$4'), '$5'}.
+
+Old: schema -> CREATE SCHEMA AUTHORIZATION NAME                     : {'create schema authorization', unwrap('$4'), []}.
+     schema -> CREATE SCHEMA AUTHORIZATION NAME schema_element_list : {'create schema authorization', unwrap('$4'), '$5'}.
+```
+
+- **sequence_name**
+
+```
+New: sequence_name -> identifier                : '$1'.
+     sequence_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: sequence_name -> NAME          : unwrap_bin('$1').
+     sequence_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **synonym_name**
+
+```
+New: synonym_name -> identifier                : '$1'.
+     synonym_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: synonym_name -> NAME          : unwrap_bin('$1').
+     synonym_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **table**
+
+```
+New: table -> identifier                : '$1'.
+     table -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+     table -> parameter                 : '$1'.
+
+Old: table -> NAME          : unwrap_bin('$1').
+     table -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+     table -> parameter     : '$1'.
+```
+
+- **table_alias**
+
+```
+New: table_alias -> identifier                NAME : {as, '$1',                            unwrap_bin('$2')}.
+     table_alias -> identifier '.' identifier NAME : {as, list_to_binary(['$1',".",'$3']), unwrap_bin('$4')}.
+     table_alias -> parameter                 NAME : {as, '$1',                            unwrap_bin('$2')}.
+     table_alias -> table                          : '$1'.
+
+Old: table_alias -> NAME          NAME : {as, unwrap_bin('$1'),                                unwrap_bin('$2')}.
+     table_alias -> NAME '.' NAME NAME : {as, list_to_binary([unwrap('$1'),".",unwrap('$3')]), unwrap_bin('$4')}.
+     table_alias -> parameter     NAME : {as, '$1',                                            unwrap_bin('$2')}.
+     table_alias -> table              : '$1'.
+```
+
+- **table_constraint_def**
+
+```
+New: table_constraint_def ->                       UNIQUE      '(' column_commalist ')'                                           : {unique,        [],   '$3'}.
+     table_constraint_def ->                       PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', [],   '$4'}.
+     table_constraint_def ->                       FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', [],   '$4', {'ref', '$7'}}.
+     table_constraint_def ->                       FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', [],   '$4', {'ref', {'$7', '$9'}}}.
+     table_constraint_def ->                       CHECK '(' search_condition ')'                                                 : {check,         [],   '$3'}.
+     table_constraint_def -> CONSTRAINT identifier UNIQUE      '(' column_commalist ')'                                           : {unique,        '$2', '$5'}.
+     table_constraint_def -> CONSTRAINT identifier PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', '$2', '$6'}.
+     table_constraint_def -> CONSTRAINT identifier FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', '$2', '$6', {'ref', '$9'}}.
+     table_constraint_def -> CONSTRAINT identifier FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', '$2', '$6', {'ref', {'$9', '$11'}}}.
+     table_constraint_def -> CONSTRAINT identifier CHECK '(' search_condition ')'                                                 : {check,         '$2', '$5'}.
+
+Old: table_constraint_def ->                 UNIQUE      '(' column_commalist ')'                                           : {unique,        [],               '$3'}.
+     table_constraint_def ->                 PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', [],               '$4'}.
+     table_constraint_def ->                 FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', [],               '$4', {'ref', '$7'}}.
+     table_constraint_def ->                 FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', [],               '$4', {'ref', {'$7', '$9'}}}.
+     table_constraint_def ->                 CHECK '(' search_condition ')'                                                 : {check,         [],               '$3'}.
+     table_constraint_def -> CONSTRAINT NAME UNIQUE      '(' column_commalist ')'                                           : {unique,        unwrap_bin('$2'), '$5'}.
+     table_constraint_def -> CONSTRAINT NAME PRIMARY KEY '(' column_commalist ')'                                           : {'primary key', unwrap_bin('$2'), '$6'}.
+     table_constraint_def -> CONSTRAINT NAME FOREIGN KEY '(' column_commalist ')' REFERENCES table                          : {'foreign key', unwrap_bin('$2'), '$6', {'ref', '$9'}}.
+     table_constraint_def -> CONSTRAINT NAME FOREIGN KEY '(' column_commalist ')' REFERENCES table '(' column_commalist ')' : {'foreign key', unwrap_bin('$2'), '$6', {'ref', {'$9', '$11'}}}.
+     table_constraint_def -> CONSTRAINT NAME CHECK '(' search_condition ')'                                                 : {check,         unwrap_bin('$2'), '$5'}.
+```
+
+- **table_dblink**
+
+```
+New: table_dblink -> identifier          DBLINK                 : {    '$1',                                              {dblink, unwrap_bin('$2')}}.
+     table_dblink -> identifier          DBLINK            NAME : {as, '$1',                            unwrap_bin('$3'), {dblink, unwrap_bin('$2')}}.
+     table_dblink -> identifier      '.' identifier DBLINK      : {    list_to_binary(['$1',".",'$3']),                   {dblink, unwrap_bin('$4')}}.
+     table_dblink -> identifier      '.' identifier DBLINK NAME : {as, list_to_binary(['$1',".",'$3']), unwrap_bin('$5'), {dblink, unwrap_bin('$4')}}.
+     table_dblink -> parameter           DBLINK                 : {    '$1',                                              {dblink, unwrap_bin('$2')}}.
+     table_dblink -> parameter           DBLINK            NAME : {as, '$1',                            unwrap_bin('$3'), {dblink, unwrap_bin('$2')}}.
+     table_dblink -> table_alias                                : '$1'.
+     table_dblink -> table_coll_expr                            : '$1'.
+
+Old: table_dblink -> NAME          DBLINK      : {    unwrap_bin('$1'),                                                    {dblink, unwrap_bin('$2')}}.
+     table_dblink -> NAME          DBLINK NAME : {as, unwrap_bin('$1'),                                  unwrap_bin('$3'), {dblink, unwrap_bin('$2')}}.
+     table_dblink -> NAME '.' NAME DBLINK      : {    list_to_binary([unwrap('$1'), ".", unwrap('$3')]),                   {dblink, unwrap_bin('$4')}}.
+     table_dblink -> NAME '.' NAME DBLINK NAME : {as, list_to_binary([unwrap('$1'), ".", unwrap('$3')]), unwrap_bin('$5'), {dblink, unwrap_bin('$4')}}.
+     table_dblink -> parameter     DBLINK      : {    '$1',                                                                {dblink, unwrap_bin('$2')}}.
+     table_dblink -> parameter     DBLINK NAME : {as, '$1',                                              unwrap_bin('$3'), {dblink, unwrap_bin('$2')}}.
+     table_dblink -> table_alias               : '$1'.
+     table_dblink -> table_coll_expr           : '$1'.
+```
+
+- **table_ref**
+
+```
+New: table_ref -> table_dblink      : '$1'.
+     table_ref -> query_term        : '$1'.
+     table_ref -> query_term   NAME : {as, '$1', unwrap_bin('$2')}.
+
+Old: table_ref -> table_dblink    : '$1'.
+     table_ref -> query_term      : '$1'.
+     table_ref -> query_term NAME : {as, '$1', unwrap_bin('$2')}.
+```
+
+- **target**
+
+```
+New: target -> identifier    : '$1'.
+     target -> parameter_ref : '$1'.
+
+Old: target -> NAME          : unwrap_bin('$1').
+     target -> parameter_ref : '$1'.
+```
+
+- **trigger_name**
+
+```
+New: trigger_name -> identifier                : '$1'.
+     trigger_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: trigger_name -> NAME          : unwrap_bin('$1').
+     trigger_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **type_name**
+
+```
+New: type_name -> identifier                : '$1'.
+     type_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+
+Old: type_name -> NAME          : unwrap_bin('$1').
+     type_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
+```
+
+- **user_list**
+
+```
+New: user_list -> identifier               : ['$1'].
+     user_list -> identifier ',' user_list : ['$1' | '$3'].
+
+Old: user_list -> NAME               : [unwrap_bin('$1')].
+     user_list -> NAME ',' user_list : [unwrap_bin('$1') | '$3'].
+```
+
+- **user_opt**
+
+```
+New: user_opt -> DEFAULT   TABLESPACE identifier : [{'default tablespace',   '$3'}].
+     user_opt -> TEMPORARY TABLESPACE identifier : [{'temporary tablespace', '$3'}].
+     user_opt -> quota_list                      : [{quotas,  '$1'}].
+     user_opt -> PROFILE identifier              : [{profile, '$2'}].
+
+Old: user_opt -> DEFAULT   TABLESPACE NAME : [{'default tablespace', unwrap_bin('$3')}].
+     user_opt -> TEMPORARY TABLESPACE NAME : [{'temporary tablespace', unwrap_bin('$3')}].
+     user_opt -> quota_list                : [{quotas, '$1'}].
+     user_opt -> PROFILE NAME              : [{profile, unwrap_bin('$2')}].
+```
+
+- **when_action**
+
+```
+New: when_action -> GOTO identifier : {goto, binary_to_list('$2')}.
+     when_action -> CONTINUE        : 'continue'.
+
+Old: when_action -> GOTO NAME : {goto, unwrap('$2')}.
+     when_action -> CONTINUE  : 'continue'.
+```
+
+### Modified features
+
+- At most places in the grammar, all keywords that are not reserved by Oracle are now allowed as identifiers.
+
+----------
+
 ## Version 4.5.0
 
 Release Date: 13.03.2019
@@ -721,11 +1440,11 @@ New: sql -> manipulative_statement : '$1'.
      sql -> schema                 : '$1'.
 
 Old: sql -> cursor_def                     : '$1'.
- 	 sql -> manipulative_statement         : '$1'.
-	 sql -> procedure_call                 : '$1'.
-	 sql -> schema                         : '$1'.
-	 sql -> WHENEVER NOT FOUND when_action : {when_not_found, '$4'}.
-	 sql -> WHENEVER SQLERROR  when_action : {when_sql_err, '$3'}.
+     sql -> manipulative_statement         : '$1'.
+     sql -> procedure_call                 : '$1'.
+     sql -> schema                         : '$1'.
+     sql -> WHENEVER NOT FOUND when_action : {when_not_found, '$4'}.
+     sql -> WHENEVER SQLERROR  when_action : {when_sql_err, '$3'}.
 ```
 
 - **statement_pragma**
