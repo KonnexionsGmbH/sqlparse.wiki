@@ -19,7 +19,7 @@ Old: alter_user_def -> ALTER USER user_list proxy_clause : {'alter user', '$3', 
 - **cluster_name**
 
 ```
-New: cluster_name -> identifier                : '$1'.
+New: cluster_name ->                identifier : '$1'.
      cluster_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: cluster_name -> NAME          : unwrap_bin('$1').
@@ -138,10 +138,9 @@ New: data_type -> BFILE                                 : unwrap_bin('$1').
      data_type -> DATE                                  : unwrap_bin('$1').
      data_type -> FLOAT                                 : unwrap_bin('$1').
      data_type -> LONG                                  : unwrap_bin('$1').
-     data_type -> LONG RAW                              : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$2')]).
+     data_type -> LONG RAW                              : list_to_binary([unwrap_bin('$1')," ",unwrap_bin('$2')]).
      data_type -> NAME                                  : unwrap_bin('$1').
-     data_type -> NAME '.' NAME                         : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$3')]).
-     data_type -> NAME '.' NAME '.' NAME                : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$3'),".",unwrap_bin('$5')]).
+     data_type -> identifier '.' NAME                   : list_to_binary(['$1',".",unwrap_bin('$3')]).
      data_type -> NCLOB                                 : unwrap_bin('$1').
      data_type -> NUMBER                                : unwrap_bin('$1').
      data_type -> RAW                                   : unwrap_bin('$1').
@@ -257,6 +256,16 @@ Old: fun_arg_named -> NAME '=>' literal   : {'=>', unwrap_bin('$1'), '$3'}.
      fun_arg_named -> NAME '=>' parameter : {'=>', unwrap_bin('$1'), '$3'}.
 ```
 
+- **function_name**
+
+```
+New: function_name ->                NAME : unwrap_bin('$1').
+     function_name -> identifier '.' NAME : list_to_binary(['$1',".",unwrap_bin('$3')]).
+
+Old: function_name -> NAME          : unwrap_bin('$1').
+     function_name -> NAME '.' NAME : list_to_binary([unwrap_bin('$1'),".",unwrap_bin('$3')]).
+```
+
 - **function_ref**
 
 ```
@@ -337,95 +346,142 @@ Old: identified -> IDENTIFIED            BY NAME : {'identified by',       unwra
 New: identifier -> NAME            : unwrap_bin('$1').
      
      identifier -> ADMIN           : unwrap_bin('$1').
+     % identifier -> ALL             : unwrap_bin('$1').    Oracle reserved
+     % identifier -> ALTER           : unwrap_bin('$1').    Oracle reserved
+     % identifier -> AND             : unwrap_bin('$1').    Oracle reserved
+     % identifier -> ANY             : unwrap_bin('$1').    Oracle reserved
+     % identifier -> APPROXNUM       : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> AS              : unwrap_bin('$1').    Oracle reserved
+     % identifier -> ASC             : unwrap_bin('$1').    Oracle reserved
      identifier -> AUTHENTICATION  : unwrap_bin('$1').
      identifier -> AUTHORIZATION   : unwrap_bin('$1').
      identifier -> BAG             : unwrap_bin('$1').
      identifier -> BEGIN           : unwrap_bin('$1').
+     % identifier -> BETWEEN         : unwrap_bin('$1').    Oracle reserved
      identifier -> BFILE           : unwrap_bin('$1').
      identifier -> BINARY_DOUBLE   : unwrap_bin('$1').
      identifier -> BINARY_FLOAT    : unwrap_bin('$1').
      identifier -> BITMAP          : unwrap_bin('$1').
      identifier -> BLOB            : unwrap_bin('$1').
      identifier -> BODY            : unwrap_bin('$1').
+     % identifier -> BY              : unwrap_bin('$1').    Oracle reserved
      identifier -> CALL            : unwrap_bin('$1').
      identifier -> CASCADE         : unwrap_bin('$1').
-     identifier -> CASE            : unwrap_bin('$1').
-     identifier -> CHAR            : unwrap_bin('$1').
+     % identifier -> CASE            : unwrap_bin('$1').    syntax problem
+     % identifier -> CHAR            : unwrap_bin('$1').    Oracle reserved
+     % identifier -> CHECK           : unwrap_bin('$1').    Oracle reserved
      identifier -> CLOB            : unwrap_bin('$1').
      identifier -> CLOSE           : unwrap_bin('$1').
+     % identifier -> CLUSTER         : unwrap_bin('$1').    Oracle reserved
      identifier -> COMMIT          : unwrap_bin('$1').
+     % identifier -> CONNECT         : unwrap_bin('$1').    Oracle reserved
      identifier -> COMPARISON      : unwrap_bin('$1').
-     identifier -> CONSTRAINT      : unwrap_bin('$1').
+     % identifier -> CONSTRAINT      : unwrap_bin('$1').    syntax problem
      identifier -> CONSTRAINTS     : unwrap_bin('$1').
      identifier -> CONTENTS        : unwrap_bin('$1').
      identifier -> CONTEXT         : unwrap_bin('$1').
      identifier -> CONTINUE        : unwrap_bin('$1').
+     % identifier -> CREATE          : unwrap_bin('$1').    Oracle reserved
      identifier -> CROSS           : unwrap_bin('$1').
      identifier -> CURRENT         : unwrap_bin('$1').
      identifier -> CURSOR          : unwrap_bin('$1').
      identifier -> DATABASE        : unwrap_bin('$1').
      identifier -> DATAFILES       : unwrap_bin('$1').
-     identifier -> DATE           : unwrap_bin('$1').
+     % identifier -> DATE            : unwrap_bin('$1').    Oracle reserved
      identifier -> DBLINK          : unwrap_bin('$1').
+     % identifier -> DEFAULT         : unwrap_bin('$1').    Oracle reserved
      identifier -> DEFERRED        : unwrap_bin('$1').
      identifier -> DELEGATE        : unwrap_bin('$1').
+     % identifier -> DELETE          : unwrap_bin('$1').    Oracle reserved
+     % identifier -> DESC            : unwrap_bin('$1').    Oracle reserved
      identifier -> DIRECTORY       : unwrap_bin('$1').
+     % identifier -> DISTINCT        : unwrap_bin('$1').    Oracle reserved
+     % identifier -> DROP            : unwrap_bin('$1').    Oracle reserved
+     % identifier -> ELSE            : unwrap_bin('$1').    Oracle reserved
      identifier -> END             : unwrap_bin('$1').
      identifier -> ENTERPRISE      : unwrap_bin('$1').
      identifier -> ESCAPE          : unwrap_bin('$1').
      identifier -> EXCEPT          : unwrap_bin('$1').
      identifier -> EXECUTE         : unwrap_bin('$1').
+     % identifier -> EXISTS          : unwrap_bin('$1').    Oracle reserved
      identifier -> EXTERNALLY      : unwrap_bin('$1').
      identifier -> FETCH           : unwrap_bin('$1').
      identifier -> FILTER_WITH     : unwrap_bin('$1').
-     identifier -> FLOAT           : unwrap_bin('$1').
+     % identifier -> FLOAT           : unwrap_bin('$1').    Oracle reserved
      identifier -> FORCE           : unwrap_bin('$1').
      identifier -> FOREIGN         : unwrap_bin('$1').
      identifier -> FOUND           : unwrap_bin('$1').
+     % identifier -> FROM            : unwrap_bin('$1').    Oracle reserved
      identifier -> FULL            : unwrap_bin('$1').
      identifier -> FUNCTION        : unwrap_bin('$1').
+     % identifier -> FUNS            : unwrap_bin('$1').    reduce/reduce problem
      identifier -> GLOBALLY        : unwrap_bin('$1').
      identifier -> GOTO            : unwrap_bin('$1').
+     % identifier -> GRANT           : unwrap_bin('$1').    Oracle reserved
+     % identifier -> GROUP           : unwrap_bin('$1').    Oracle reserved
      identifier -> HASHMAP         : unwrap_bin('$1').
+     % identifier -> HAVING          : unwrap_bin('$1').    Oracle reserved
      identifier -> HIERARCHY       : unwrap_bin('$1').
+     % identifier -> HINT            : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> IDENTIFIED      : unwrap_bin('$1').    Oracle reserved
      identifier -> IF              : unwrap_bin('$1').
      identifier -> IMMEDIATE       : unwrap_bin('$1').
+     % identifier -> IN              : unwrap_bin('$1').    Oracle reserved
      identifier -> INCLUDING       : unwrap_bin('$1').
+     % identifier -> INDEX           : unwrap_bin('$1').    Oracle reserved
      identifier -> INDICATOR       : unwrap_bin('$1').
      identifier -> INNER           : unwrap_bin('$1').
+     % identifier -> INSERT          : unwrap_bin('$1').    Oracle reserved
+     % identifier -> INTERSECT       : unwrap_bin('$1').    Oracle reserved
+     % identifier -> INTNUM          : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> INTO            : unwrap_bin('$1').    Oracle reserved
      identifier -> INVALIDATION    : unwrap_bin('$1').
+     % identifier -> IS              : unwrap_bin('$1').    Oracle reserved
      identifier -> JOIN            : unwrap_bin('$1').
      identifier -> JSON            : unwrap_bin('$1').
      identifier -> KEEP            : unwrap_bin('$1').
      identifier -> KEY             : unwrap_bin('$1').
      identifier -> KEYLIST         : unwrap_bin('$1').
      identifier -> LEFT            : unwrap_bin('$1').
+     % identifier -> LIKE            : unwrap_bin('$1').    Oracle reserved
      identifier -> LINK            : unwrap_bin('$1').
      identifier -> LOCAL           : unwrap_bin('$1').
      identifier -> LOG             : unwrap_bin('$1').
-     identifier -> LONG            : unwrap_bin('$1').
+     % identifier -> LONG            : unwrap_bin('$1').    Oracle reserved
      identifier -> MATERIALIZED    : unwrap_bin('$1').
+     % identifier -> MINUS           : unwrap_bin('$1').    Oracle reserved
      identifier -> NATURAL         : unwrap_bin('$1').
      identifier -> NCHAR           : unwrap_bin('$1').
      identifier -> NCLOB           : unwrap_bin('$1').
      identifier -> NO              : unwrap_bin('$1').
+     % identifier -> NOCYCLE         : unwrap_bin('$1').    reduce/reduce problem
      identifier -> NONE            : unwrap_bin('$1').
      identifier -> NORM_WITH       : unwrap_bin('$1').
-     identifier -> NUMBER          : unwrap_bin('$1').
+     % identifier -> NOT             : unwrap_bin('$1').    Oracle reserved
+     % identifier -> NULLX           : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> NUMBER          : unwrap_bin('$1').    Oracle reserved
      identifier -> NVARCHAR2       : unwrap_bin('$1').
+     % identifier -> OF              : unwrap_bin('$1').    Oracle reserved
+     % identifier -> ON              : unwrap_bin('$1').    Oracle reserved
      identifier -> ONLINE          : unwrap_bin('$1').
      identifier -> OPEN            : unwrap_bin('$1').
+     % identifier -> OPTION          : unwrap_bin('$1').    Oracle reserved
+     % identifier -> OR              : unwrap_bin('$1').    Oracle reserved
+     % identifier -> ORDER           : unwrap_bin('$1').    Oracle reserved
      identifier -> ORDERED_SET     : unwrap_bin('$1').
      identifier -> OUTER           : unwrap_bin('$1').
      identifier -> PACKAGE         : unwrap_bin('$1').
+     % identifier -> PARAMETER       : unwrap_bin('$1').    reduce/reduce problem
      identifier -> PARTITION       : unwrap_bin('$1').
      identifier -> PRESERVE        : unwrap_bin('$1').
      identifier -> PRIMARY         : unwrap_bin('$1').
+     % identifier -> PRIO            : unwrap_bin('$1').    Oracle reserved
      identifier -> PRIVILEGES      : unwrap_bin('$1').
      identifier -> PROCEDURE       : unwrap_bin('$1').
      identifier -> PROFILE         : unwrap_bin('$1').
+     % identifier -> PUBLIC          : unwrap_bin('$1').    Oracle reserved
      identifier -> PURGE           : unwrap_bin('$1').
-     identifier -> RAW             : unwrap_bin('$1').
+     % identifier -> RAW             : unwrap_bin('$1').    Oracle reserved
      identifier -> ROWID           : unwrap_bin('$1').
      identifier -> QUOTA           : unwrap_bin('$1').
      identifier -> REFERENCES      : unwrap_bin('$1').
@@ -433,24 +489,48 @@ New: identifier -> NAME            : unwrap_bin('$1').
      identifier -> RETURN          : unwrap_bin('$1').
      identifier -> RETURNING       : unwrap_bin('$1').
      identifier -> REUSE           : unwrap_bin('$1').
+     % identifier -> REVOKE          : unwrap_bin('$1').    Oracle reserved
      identifier -> RIGHT           : unwrap_bin('$1').
      identifier -> ROLE            : unwrap_bin('$1').
      identifier -> ROLES           : unwrap_bin('$1').
      identifier -> ROLLBACK        : unwrap_bin('$1').
      identifier -> SCHEMA          : unwrap_bin('$1').
+     % identifier -> SELECT          : unwrap_bin('$1').    Oracle reserved
      identifier -> SEQUENCE        : unwrap_bin('$1').
+     % identifier -> SET             : unwrap_bin('$1').    Oracle reserved
+     % identifier -> SOME            : unwrap_bin('$1').    reduce/reduce problem
      identifier -> SQLERROR        : unwrap_bin('$1').
+     % identifier -> START           : unwrap_bin('$1').    Oracle reserved
      identifier -> STORAGE         : unwrap_bin('$1').
+     % identifier -> STRING          : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> SYNONYM         : unwrap_bin('$1').    Oracle reserved
+     % identifier -> TABLE           : unwrap_bin('$1').    Oracle reserved
+     % identifier -> TABLES          : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> TABLESPACE      : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> TEMPORARY       : unwrap_bin('$1').    reduce/reduce problem
+     % identifier -> THEN            : unwrap_bin('$1').    Oracle reserved
+     % identifier -> THROUGH         : unwrap_bin('$1').    reduce/reduce problem
      identifier -> TIMESTAMP       : unwrap_bin('$1').
+     % identifier -> TO              : unwrap_bin('$1').    Oracle reserved
+     % identifier -> TRIGGER         : unwrap_bin('$1').    Oracle reserved
+     % identifier -> TRUNCATE        : unwrap_bin('$1').    reduce/reduce problem
      identifier -> TYPE            : unwrap_bin('$1').
+     % identifier -> UNION           : unwrap_bin('$1').    Oracle reserved
+     % identifier -> UNIQUE          : unwrap_bin('$1').    Oracle reserved
      identifier -> UNLIMITED       : unwrap_bin('$1').
+     % identifier -> UPDATE          : unwrap_bin('$1').    Oracle reserved
      identifier -> UROWID          : unwrap_bin('$1').
+     % identifier -> USER            : unwrap_bin('$1').    reduce/reduce problem
      identifier -> USERS           : unwrap_bin('$1').
      identifier -> USING           : unwrap_bin('$1').
      identifier -> VALIDATE        : unwrap_bin('$1').
-     identifier -> VARCHAR2        : unwrap_bin('$1').
-     identifier -> WHEN            : unwrap_bin('$1').
+     % identifier -> VALUES          : unwrap_bin('$1').    Oracle reserved
+     % identifier -> VARCHAR2        : unwrap_bin('$1').    Oracle reserved
+     % identifier -> VIEW            : unwrap_bin('$1').    Oracle reserved
+     % identifier -> WHEN            : unwrap_bin('$1').    syntax problem
      identifier -> WHENEVER        : unwrap_bin('$1').
+     % identifier -> WHERE           : unwrap_bin('$1').    Oracle reserved
+     % identifier -> WITH            : unwrap_bin('$1').    Oracle reserved
      identifier -> WORK            : unwrap_bin('$1').
      identifier -> XMLTYPE         : unwrap_bin('$1').
 
@@ -460,7 +540,7 @@ Old: n/a
 - **index_name**
 
 ```
-New: index_name -> identifier                : '$1'.
+New: index_name ->                identifier : '$1'.
      index_name -> identifier '.' identifier : list_to_binary(['$1', ".", '$3']).
 
 Old: index_name -> NAME          : unwrap_bin('$1').
@@ -482,7 +562,7 @@ Old: join_ref -> table_dblink    : '$1'.
 - **materialized_view_name**
 
 ```
-New: materialized_view_name -> identifier                : '$1'.
+New: materialized_view_name ->                identifier : '$1'.
      materialized_view_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: materialized_view_name -> NAME          : unwrap_bin('$1').
@@ -502,7 +582,7 @@ Old: on_obj_clause -> ON DIRECTORY NAME : {'on directory', unwrap_bin('$3')}.
 - **package_name**
 
 ```
-New: package_name -> identifier                : '$1'.
+New: package_name ->                identifier : '$1'.
      package_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: package_name -> NAME          : unwrap_bin('$1').
@@ -512,7 +592,7 @@ Old: package_name -> NAME          : unwrap_bin('$1').
 - **procedure_name**
 
 ```
-New: procedure_name -> identifier                : '$1'.
+New: procedure_name ->                identifier : '$1'.
      procedure_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: procedure_name -> NAME          : unwrap_bin('$1').
@@ -544,8 +624,8 @@ Old: schema -> CREATE SCHEMA AUTHORIZATION NAME                     : {'create s
 - **sequence_name**
 
 ```
-New: sequence_name -> identifier                : '$1'.
-     sequence_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+sequence_name ->                identifier : '$1'.
+sequence_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: sequence_name -> NAME          : unwrap_bin('$1').
      sequence_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
@@ -554,8 +634,8 @@ Old: sequence_name -> NAME          : unwrap_bin('$1').
 - **synonym_name**
 
 ```
-New: synonym_name -> identifier                : '$1'.
-     synonym_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+synonym_name ->                identifier : '$1'.
+synonym_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: synonym_name -> NAME          : unwrap_bin('$1').
      synonym_name -> NAME '.' NAME : list_to_binary([unwrap('$1'), ".", unwrap('$3')]).
@@ -660,7 +740,7 @@ Old: target -> NAME          : unwrap_bin('$1').
 - **trigger_name**
 
 ```
-New: trigger_name -> identifier                : '$1'.
+New: trigger_name ->                identifier : '$1'.
      trigger_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: trigger_name -> NAME          : unwrap_bin('$1').
@@ -670,7 +750,7 @@ Old: trigger_name -> NAME          : unwrap_bin('$1').
 - **type_name**
 
 ```
-New: type_name -> identifier                : '$1'.
+New: type_name ->                identifier : '$1'.
      type_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
 
 Old: type_name -> NAME          : unwrap_bin('$1').

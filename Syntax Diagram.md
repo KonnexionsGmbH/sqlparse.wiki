@@ -112,6 +112,7 @@ referenced by:
 
 referenced by:
 
+-   [identifier](#identifier "identifier")
 -   [table\_dblink](#table_dblink "table_dblink")
 
 
@@ -134,56 +135,20 @@ referenced by:
 
 -   [alter\_user\_def](#alter_user_def "alter_user_def")
 -   [case\_when\_opt\_as\_exp](#case_when_opt_as_exp "case_when_opt_as_exp")
--   [cluster\_name](#cluster_name "cluster_name")
--   [column](#column "column")
--   [column\_def\_opt](#column_def_opt "column_def_opt")
--   [column\_ref](#column_ref "column_ref")
--   [create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
--   [create\_role\_def](#create_role_def "create_role_def")
--   [create\_user\_def](#create_user_def "create_user_def")
--   [cursor](#cursor "cursor")
 -   [data\_type](#data_type "data_type")
--   [drop\_context\_def](#drop_context_def "drop_context_def")
--   [drop\_directory\_def](#drop_directory_def "drop_directory_def")
--   [drop\_profile\_def](#drop_profile_def "drop_profile_def")
--   [drop\_role\_def](#drop_role_def "drop_role_def")
--   [drop\_table\_def](#drop_table_def "drop_table_def")
--   [drop\_tablespace\_def](#drop_tablespace_def "drop_tablespace_def")
--   [drop\_user\_def](#drop_user_def "drop_user_def")
 -   [extra](#extra "extra")
 -   [fun\_arg](#fun_arg "fun_arg")
--   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
 -   [function\_name](#function_name "function_name")
--   [function\_ref](#function_ref "function_ref")
--   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
--   [grantee\_revokee](#grantee_revokee "grantee_revokee")
--   [identified](#identified "identified")
--   [index\_name](#index_name "index_name")
+-   [identifier](#identifier "identifier")
 -   [join\_ref](#join_ref "join_ref")
--   [materialized\_view\_name](#materialized_view_name "materialized_view_name")
--   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
--   [package\_name](#package_name "package_name")
--   [procedure\_name](#procedure_name "procedure_name")
--   [quota](#quota "quota")
 -   [role\_list](#role_list "role_list")
 -   [scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
--   [schema](#schema "schema")
 -   [select\_field](#select_field "select_field")
--   [sequence\_name](#sequence_name "sequence_name")
--   [synonym\_name](#synonym_name "synonym_name")
 -   [system\_privilege](#system_privilege "system_privilege")
--   [table](#table "table")
 -   [table\_alias](#table_alias "table_alias")
--   [table\_constraint\_def](#table_constraint_def "table_constraint_def")
 -   [table\_dblink](#table_dblink "table_dblink")
 -   [table\_ref](#table_ref "table_ref")
--   [target](#target "target")
 -   [tbl\_type](#tbl_type "tbl_type")
--   [trigger\_name](#trigger_name "trigger_name")
--   [type\_name](#type_name "type_name")
--   [user\_list](#user_list "user_list")
--   [user\_opt](#user_opt "user_opt")
--   [when\_action](#when_action "when_action")
 
 
 ## sql: ##
@@ -450,7 +415,7 @@ referenced by:
 <div>
 
 [schema](#schema "schema")   ::= 'CREATE' 'SCHEMA' 'AUTHORIZATION'
-[NAME](#NAME "NAME")
+[identifier](#identifier "identifier")
 [schema\_element\_list](#schema_element_list "schema_element_list")?
 
 ````
@@ -541,7 +506,7 @@ referenced by:
 
 <div>
 
-         ::= 'CREATE' 'ROLE' [NAME](#NAME "NAME")
+         ::= 'CREATE' 'ROLE' [identifier](#identifier "identifier")
 
 ````
 
@@ -598,7 +563,7 @@ referenced by:
 
 <div>
 
-         ::= 'CREATE' 'USER' [NAME](#NAME "NAME")
+         ::= 'CREATE' 'USER' [identifier](#identifier "identifier")
 [identified](#identified "identified")
 [user\_opts\_list](#user_opts_list "user_opts_list")?
 
@@ -702,7 +667,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -788,7 +754,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") [JSON](#JSON "JSON")?
+         ::= [identifier](#identifier "identifier")
+[JSON](#JSON "JSON")?
 
 ````
 
@@ -819,6 +786,7 @@ referenced by:
 -   [column\_ref](#column_ref "column_ref")
 -   [create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
 -   [function\_ref](#function_ref "function_ref")
+-   [identifier](#identifier "identifier")
 -   [query\_term](#query_term "query_term")
 -   [scalar\_sub\_exp](#scalar_sub_exp "scalar_sub_exp")
 
@@ -882,7 +850,6 @@ referenced by:
 
 -   [create\_index\_filter](#create_index_filter "create_index_filter")
 -   [create\_index\_norm](#create_index_norm "create_index_norm")
--   [data\_type](#data_type "data_type")
 -   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
 -   [literal](#literal "literal")
 
@@ -1039,7 +1006,8 @@ referenced by:
 <div>
 
          ::= 'ALTER' 'USER' ( [user\_list](#user_list "user_list")
-[proxy\_clause](#proxy_clause "proxy_clause") | [NAME](#NAME "NAME") (
+[proxy\_clause](#proxy_clause "proxy_clause") |
+[identifier](#identifier "identifier") (
 [spec\_list](#spec_list "spec_list") | [NAME](#NAME "NAME")
 [NAME](#NAME "NAME") ) )
 
@@ -1067,7 +1035,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( ',' [NAME](#NAME "NAME") )\*
+         ::= [identifier](#identifier "identifier") ( ','
+[identifier](#identifier "identifier") )\*
 
 ````
 
@@ -1326,8 +1295,9 @@ referenced by:
 <div>
 
          ::= [IDENTIFIED](#IDENTIFIED "IDENTIFIED") ( ( 'BY' |
-[EXTERNALLY](#EXTERNALLY "EXTERNALLY") 'AS' ) [NAME](#NAME "NAME") |
-'GLOBALLY' ( 'AS' [NAME](#NAME "NAME") )? )
+[EXTERNALLY](#EXTERNALLY "EXTERNALLY") 'AS' )
+[identifier](#identifier "identifier") | 'GLOBALLY' ( 'AS'
+[identifier](#identifier "identifier") )? )
 
 ````
 
@@ -1375,7 +1345,7 @@ referenced by:
 <div>
 
 [user\_opt](#user_opt "user_opt") ::= ( ( 'DEFAULT' | 'TEMPORARY' )
-'TABLESPACE' | 'PROFILE' ) [NAME](#NAME "NAME")
+'TABLESPACE' | 'PROFILE' ) [identifier](#identifier "identifier")
 
 ````
 
@@ -1429,8 +1399,8 @@ referenced by:
 <div>
 
 [quota](#quota "quota")    ::= 'QUOTA' ( 'UNLIMITED' |
-[INTNUM](#INTNUM "INTNUM") [NAME](#NAME "NAME")? ) 'ON'
-[NAME](#NAME "NAME")
+[INTNUM](#INTNUM "INTNUM") [identifier](#identifier "identifier")? )
+'ON' [identifier](#identifier "identifier")
 
 ````
 
@@ -1643,7 +1613,8 @@ no references
 <div>
 
            | 'DEFAULT' ( [function\_ref](#function_ref "function_ref") |
-[literal](#literal "literal") | [NAME](#NAME "NAME") | 'NULL' | 'USER' )
+[identifier](#identifier "identifier") | [literal](#literal "literal") |
+'NULL' | 'USER' )
 
 ````
 
@@ -1684,8 +1655,8 @@ referenced by:
 
 <div>
 
-         ::= ( ( ( 'CONSTRAINT' [NAME](#NAME "NAME") )? 'UNIQUE' |
-'PRIMARY' 'KEY' ) '('
+         ::= ( ( ( 'CONSTRAINT' [identifier](#identifier "identifier")
+)? 'UNIQUE' | 'PRIMARY' 'KEY' ) '('
 [column\_commalist](#column_commalist "column_commalist") | 'CHECK' '('
 [search\_condition](#search_condition "search_condition") ) ')'
 
@@ -1852,7 +1823,7 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") 'IDENTIFIED' 'BY'
+         ::= [identifier](#identifier "identifier") 'IDENTIFIED' 'BY'
 [STRING](#STRING "STRING")
 
 ````
@@ -1879,7 +1850,7 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME")
+         ::= [identifier](#identifier "identifier")
 
 ````
 
@@ -2094,7 +2065,7 @@ no references
 <div>
 
          ::= 'ON' ( [table](#table "table") | 'DIRECTORY'
-[NAME](#NAME "NAME") )
+[identifier](#identifier "identifier") )
 
 ````
 
@@ -2783,7 +2754,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -2810,7 +2782,7 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' 'CONTEXT' [NAME](#NAME "NAME")
+         ::= 'DROP' 'CONTEXT' [identifier](#identifier "identifier")
 
 ````
 
@@ -2888,7 +2860,7 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' 'DIRECTORY' [NAME](#NAME "NAME")
+         ::= 'DROP' 'DIRECTORY' [identifier](#identifier "identifier")
 
 ````
 
@@ -2941,7 +2913,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= ( [identifier](#identifier "identifier") '.' )?
+[NAME](#NAME "NAME")
 
 ````
 
@@ -3062,7 +3035,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3115,7 +3089,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3168,7 +3143,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3194,7 +3170,8 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' 'PROFILE' [NAME](#NAME "NAME") 'CASCADE'?
+         ::= 'DROP' 'PROFILE' [identifier](#identifier "identifier")
+'CASCADE'?
 
 ````
 
@@ -3220,7 +3197,7 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' 'ROLE' [NAME](#NAME "NAME")
+         ::= 'DROP' 'ROLE' [identifier](#identifier "identifier")
 
 ````
 
@@ -3273,7 +3250,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3326,7 +3304,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3352,7 +3331,7 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' [NAME](#NAME "NAME")? 'TABLE'
+         ::= 'DROP' [identifier](#identifier "identifier")? 'TABLE'
 [exists](#exists "exists")? [table\_list](#table_list "table_list")
 [drop\_table\_extensions](#drop_table_extensions "drop_table_extensions")?
 
@@ -3412,7 +3391,7 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' 'TABLESPACE' [NAME](#NAME "NAME")
+         ::= 'DROP' 'TABLESPACE' [identifier](#identifier "identifier")
 [drop\_tablespace\_extensions](#drop_tablespace_extensions "drop_tablespace_extensions")?
 
 ````
@@ -3493,7 +3472,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3546,7 +3526,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )?
+         ::= [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )?
 
 ````
 
@@ -3599,7 +3580,8 @@ referenced by:
 
 <div>
 
-         ::= 'DROP' 'USER' [NAME](#NAME "NAME") 'CASCADE'?
+         ::= 'DROP' 'USER' [identifier](#identifier "identifier")
+'CASCADE'?
 
 ````
 
@@ -4189,7 +4171,7 @@ referenced by:
 `                                `
 <div>
 
-[target](#target "target")   ::= [NAME](#NAME "NAME")
+[target](#target "target")   ::= [identifier](#identifier "identifier")
 
 ````
 
@@ -5364,6 +5346,7 @@ referenced by:
 -   [all\_or\_any\_predicate](#all_or_any_predicate "all_or_any_predicate")
 -   [comparison\_predicate](#comparison_predicate "comparison_predicate")
 -   [fun\_arg](#fun_arg "fun_arg")
+-   [identifier](#identifier "identifier")
 -   [scalar\_opt\_as\_exp\_1](#scalar_opt_as_exp_1 "scalar_opt_as_exp_1")
 
 
@@ -6073,8 +6056,10 @@ referenced by:
 
 <div>
 
-         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") ( '.'
-[NAME](#NAME "NAME") )? )? '(' ( [fun\_args](#fun_args "fun_args") |
+         ::= ( [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )? )? '(' (
+[fun\_args](#fun_args "fun_args") |
 [fun\_args\_named](#fun_args_named "fun_args_named") )? ')' | 'FUNS' (
 '(' ( [fun\_args](#fun_args "fun_args") |
 [fun\_args\_named](#fun_args_named "fun_args_named") | '\*' | 'DISTINCT'
@@ -6233,8 +6218,8 @@ referenced by:
 
 <div>
 
-         ::= [NAME](#NAME "NAME") '=&gt;' (
-[literal](#literal "literal") | [NAME](#NAME "NAME") |
+         ::= [identifier](#identifier "identifier") '=&gt;' (
+[identifier](#identifier "identifier") | [literal](#literal "literal") |
 [parameter](#parameter "parameter") )
 
 ````
@@ -6315,8 +6300,8 @@ referenced by:
 `                                `
 <div>
 
-[table](#table "table")    ::= [NAME](#NAME "NAME") ( '.'
-[NAME](#NAME "NAME") )?
+[table](#table "table")    ::= [identifier](#identifier "identifier") (
+'.' [identifier](#identifier "identifier") )?
 
 ````
 
@@ -6357,7 +6342,8 @@ referenced by:
 
 <div>
 
-         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )? |
+         ::= ( [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )? |
 [parameter](#parameter "parameter") ) [NAME](#NAME "NAME")
 
 ````
@@ -6391,7 +6377,8 @@ referenced by:
 
 <div>
 
-         ::= ( [NAME](#NAME "NAME") ( '.' [NAME](#NAME "NAME") )? |
+         ::= ( [identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )? |
 [parameter](#parameter "parameter") ) [DBLINK](#DBLINK "DBLINK")
 [NAME](#NAME "NAME")?
 
@@ -6437,15 +6424,11 @@ referenced by:
 
 <div>
 
-         ::= ( [NAME](#NAME "NAME") '.' ( [NAME](#NAME "NAME") '.' )? )?
-( 'FUNCTION' | [NAME](#NAME "NAME") | 'TYPE' ) ( [JSON](#JSON "JSON") |
-'(' '+' ')' )?
-
-````
-
-<div>
-
-           | [NAME](#NAME "NAME") '.' ( [NAME](#NAME "NAME") '.' )? '\*'
+         ::= [identifier](#identifier "identifier") ( ( '.'
+[identifier](#identifier "identifier") ( '.'
+[identifier](#identifier "identifier") )? )? ( [JSON](#JSON "JSON") |
+'(' '+' ')' )? | '.' ( [identifier](#identifier "identifier") '.' )?
+'\*' )
 
 ````
 
@@ -6475,14 +6458,122 @@ referenced by:
 
 <div>
 
-         ::= [STRING](#STRING "STRING")
+         ::= [BFILE](#BFILE "BFILE")
 
 ````
 
 <div>
 
-           | [NAME](#NAME "NAME") ( '(' [sgn\_num](#sgn_num "sgn_num") (
-',' [sgn\_num](#sgn_num "sgn_num") )? ')' )?
+           | [BINARY\_DOUBLE](#BINARY_DOUBLE "BINARY_DOUBLE")
+
+````
+
+<div>
+
+           | [BINARY\_FLOAT](#BINARY_FLOAT "BINARY_FLOAT")
+
+````
+
+<div>
+
+           | [BLOB](#BLOB "BLOB")
+
+````
+
+<div>
+
+           | [CHAR](#CHAR "CHAR")
+
+````
+
+<div>
+
+           | [CLOB](#CLOB "CLOB")
+
+````
+
+<div>
+
+           | [DATE](#DATE "DATE")
+
+````
+
+<div>
+
+           | [FLOAT](#FLOAT "FLOAT")
+
+````
+
+<div>
+
+           | [LONG](#LONG "LONG") [RAW](#RAW "RAW")?
+
+````
+
+<div>
+
+           | ( [identifier](#identifier "identifier") '.' )?
+[NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | [NCLOB](#NCLOB "NCLOB")
+
+````
+
+<div>
+
+           | [NUMBER](#NUMBER "NUMBER")
+
+````
+
+<div>
+
+           | [RAW](#RAW "RAW")
+
+````
+
+<div>
+
+           | [ROWID](#ROWID "ROWID")
+
+````
+
+<div>
+
+           | [TIMESTAMP](#TIMESTAMP "TIMESTAMP")
+
+````
+
+<div>
+
+           | [UROWID](#UROWID "UROWID")
+
+````
+
+<div>
+
+           | [VARCHAR2](#VARCHAR2 "VARCHAR2")
+
+````
+
+<div>
+
+           | [XMLTYPE](#XMLTYPE "XMLTYPE")
+
+````
+
+<div>
+
+           | ( ( [CHAR](#CHAR "CHAR") | [FLOAT](#FLOAT "FLOAT") |
+[NAME](#NAME "NAME") | [NCHAR](#NCHAR "NCHAR") |
+[NUMBER](#NUMBER "NUMBER") | [NVARCHAR2](#NVARCHAR2 "NVARCHAR2")
+[c](#c "c") | [RAW](#RAW "RAW") | [TIMESTAMP](#TIMESTAMP "TIMESTAMP") |
+[UROWID](#UROWID "UROWID") | [VARCHAR2](#VARCHAR2 "VARCHAR2") ) '(' | (
+[NAME](#NAME "NAME") | [NUMBER](#NUMBER "NUMBER") ) '('
+[sgn\_num](#sgn_num "sgn_num") ',' ) [sgn\_num](#sgn_num "sgn_num") ')'
 
 ````
 
@@ -6522,7 +6613,7 @@ referenced by:
 `                                `
 <div>
 
-[column](#column "column")   ::= [NAME](#NAME "NAME")
+[column](#column "column")   ::= [identifier](#identifier "identifier")
 
 ````
 
@@ -6544,7 +6635,7 @@ referenced by:
 `                                `
 <div>
 
-[cursor](#cursor "cursor")   ::= [NAME](#NAME "NAME")
+[cursor](#cursor "cursor")   ::= [identifier](#identifier "identifier")
 
 ````
 
@@ -6617,6 +6708,715 @@ referenced by:
 -   [parameter](#parameter "parameter")
 
 
+## identifier: ##
+
+![](diagram/identifier.png)
+
+````sql
+
+`                                `
+<div>
+
+[identifier](#identifier "identifier")
+
+````
+
+<div>
+
+         ::= [NAME](#NAME "NAME")
+
+````
+
+<div>
+
+           | [ADMIN](#ADMIN "ADMIN")
+
+````
+
+<div>
+
+           | [AUTHENTICATION](#AUTHENTICATION "AUTHENTICATION")
+
+````
+
+<div>
+
+           | [AUTHORIZATION](#AUTHORIZATION "AUTHORIZATION")
+
+````
+
+<div>
+
+           | [BAG](#BAG "BAG")
+
+````
+
+<div>
+
+           | [BEGIN](#BEGIN "BEGIN")
+
+````
+
+<div>
+
+           | [BFILE](#BFILE "BFILE")
+
+````
+
+<div>
+
+           | [BINARY\_DOUBLE](#BINARY_DOUBLE "BINARY_DOUBLE")
+
+````
+
+<div>
+
+           | [BINARY\_FLOAT](#BINARY_FLOAT "BINARY_FLOAT")
+
+````
+
+<div>
+
+           | [BITMAP](#BITMAP "BITMAP")
+
+````
+
+<div>
+
+           | [BLOB](#BLOB "BLOB")
+
+````
+
+<div>
+
+           | [BODY](#BODY "BODY")
+
+````
+
+<div>
+
+           | [CALL](#CALL "CALL")
+
+````
+
+<div>
+
+           | [CASCADE](#CASCADE "CASCADE")
+
+````
+
+<div>
+
+           | [CLOB](#CLOB "CLOB")
+
+````
+
+<div>
+
+           | [CLOSE](#CLOSE "CLOSE")
+
+````
+
+<div>
+
+           | [COMMIT](#COMMIT "COMMIT")
+
+````
+
+<div>
+
+           | [COMPARISON](#COMPARISON "COMPARISON")
+
+````
+
+<div>
+
+           | [CONSTRAINTS](#CONSTRAINTS "CONSTRAINTS")
+
+````
+
+<div>
+
+           | [CONTENTS](#CONTENTS "CONTENTS")
+
+````
+
+<div>
+
+           | [CONTEXT](#CONTEXT "CONTEXT")
+
+````
+
+<div>
+
+           | [CONTINUE](#CONTINUE "CONTINUE")
+
+````
+
+<div>
+
+           | [CROSS](#CROSS "CROSS")
+
+````
+
+<div>
+
+           | [CURRENT](#CURRENT "CURRENT")
+
+````
+
+<div>
+
+           | [CURSOR](#CURSOR "CURSOR")
+
+````
+
+<div>
+
+           | [DATABASE](#DATABASE "DATABASE")
+
+````
+
+<div>
+
+           | [DATAFILES](#DATAFILES "DATAFILES")
+
+````
+
+<div>
+
+           | [DBLINK](#DBLINK "DBLINK")
+
+````
+
+<div>
+
+           | [DEFERRED](#DEFERRED "DEFERRED")
+
+````
+
+<div>
+
+           | [DELEGATE](#DELEGATE "DELEGATE")
+
+````
+
+<div>
+
+           | [DIRECTORY](#DIRECTORY "DIRECTORY")
+
+````
+
+<div>
+
+           | [END](#END "END")
+
+````
+
+<div>
+
+           | [ENTERPRISE](#ENTERPRISE "ENTERPRISE")
+
+````
+
+<div>
+
+           | [ESCAPE](#ESCAPE "ESCAPE")
+
+````
+
+<div>
+
+           | [EXCEPT](#EXCEPT "EXCEPT")
+
+````
+
+<div>
+
+           | [EXECUTE](#EXECUTE "EXECUTE")
+
+````
+
+<div>
+
+           | [EXTERNALLY](#EXTERNALLY "EXTERNALLY")
+
+````
+
+<div>
+
+           | [FETCH](#FETCH "FETCH")
+
+````
+
+<div>
+
+           | [FILTER\_WITH](#FILTER_WITH "FILTER_WITH")
+
+````
+
+<div>
+
+           | [FORCE](#FORCE "FORCE")
+
+````
+
+<div>
+
+           | [FOREIGN](#FOREIGN "FOREIGN")
+
+````
+
+<div>
+
+           | [FOUND](#FOUND "FOUND")
+
+````
+
+<div>
+
+           | [FULL](#FULL "FULL")
+
+````
+
+<div>
+
+           | [FUNCTION](#FUNCTION "FUNCTION")
+
+````
+
+<div>
+
+           | [GLOBALLY](#GLOBALLY "GLOBALLY")
+
+````
+
+<div>
+
+           | [GOTO](#GOTO "GOTO")
+
+````
+
+<div>
+
+           | [HASHMAP](#HASHMAP "HASHMAP")
+
+````
+
+<div>
+
+           | [HIERARCHY](#HIERARCHY "HIERARCHY")
+
+````
+
+<div>
+
+           | [IF](#IF "IF")
+
+````
+
+<div>
+
+           | [IMMEDIATE](#IMMEDIATE "IMMEDIATE")
+
+````
+
+<div>
+
+           | [INCLUDING](#INCLUDING "INCLUDING")
+
+````
+
+<div>
+
+           | [INDICATOR](#INDICATOR "INDICATOR")
+
+````
+
+<div>
+
+           | [INNER](#INNER "INNER")
+
+````
+
+<div>
+
+           | [INVALIDATION](#INVALIDATION "INVALIDATION")
+
+````
+
+<div>
+
+           | [JOIN](#JOIN "JOIN")
+
+````
+
+<div>
+
+           | [JSON](#JSON "JSON")
+
+````
+
+<div>
+
+           | [KEEP](#KEEP "KEEP")
+
+````
+
+<div>
+
+           | [KEY](#KEY "KEY")
+
+````
+
+<div>
+
+           | [KEYLIST](#KEYLIST "KEYLIST")
+
+````
+
+<div>
+
+           | [LEFT](#LEFT "LEFT")
+
+````
+
+<div>
+
+           | [LINK](#LINK "LINK")
+
+````
+
+<div>
+
+           | [LOCAL](#LOCAL "LOCAL")
+
+````
+
+<div>
+
+           | [LOG](#LOG "LOG")
+
+````
+
+<div>
+
+           | [MATERIALIZED](#MATERIALIZED "MATERIALIZED")
+
+````
+
+<div>
+
+           | [NATURAL](#NATURAL "NATURAL")
+
+````
+
+<div>
+
+           | [NCHAR](#NCHAR "NCHAR")
+
+````
+
+<div>
+
+           | [NCLOB](#NCLOB "NCLOB")
+
+````
+
+<div>
+
+           | [NO](#NO "NO")
+
+````
+
+<div>
+
+           | [NONE](#NONE "NONE")
+
+````
+
+<div>
+
+           | [NORM\_WITH](#NORM_WITH "NORM_WITH")
+
+````
+
+<div>
+
+           | [NVARCHAR2](#NVARCHAR2 "NVARCHAR2")
+
+````
+
+<div>
+
+           | [ONLINE](#ONLINE "ONLINE")
+
+````
+
+<div>
+
+           | [OPEN](#OPEN "OPEN")
+
+````
+
+<div>
+
+           | [ORDERED\_SET](#ORDERED_SET "ORDERED_SET")
+
+````
+
+<div>
+
+           | [OUTER](#OUTER "OUTER")
+
+````
+
+<div>
+
+           | [PACKAGE](#PACKAGE "PACKAGE")
+
+````
+
+<div>
+
+           | [PARTITION](#PARTITION "PARTITION")
+
+````
+
+<div>
+
+           | [PRESERVE](#PRESERVE "PRESERVE")
+
+````
+
+<div>
+
+           | [PRIMARY](#PRIMARY "PRIMARY")
+
+````
+
+<div>
+
+           | [PRIVILEGES](#PRIVILEGES "PRIVILEGES")
+
+````
+
+<div>
+
+           | [PROCEDURE](#PROCEDURE "PROCEDURE")
+
+````
+
+<div>
+
+           | [PROFILE](#PROFILE "PROFILE")
+
+````
+
+<div>
+
+           | [PURGE](#PURGE "PURGE")
+
+````
+
+<div>
+
+           | [QUOTA](#QUOTA "QUOTA")
+
+````
+
+<div>
+
+           | [REFERENCES](#REFERENCES "REFERENCES")
+
+````
+
+<div>
+
+           | [REQUIRED](#REQUIRED "REQUIRED")
+
+````
+
+<div>
+
+           | [RETURN](#RETURN "RETURN")
+
+````
+
+<div>
+
+           | [RETURNING](#RETURNING "RETURNING")
+
+````
+
+<div>
+
+           | [REUSE](#REUSE "REUSE")
+
+````
+
+<div>
+
+           | [RIGHT](#RIGHT "RIGHT")
+
+````
+
+<div>
+
+           | [ROLE](#ROLE "ROLE")
+
+````
+
+<div>
+
+           | [ROLES](#ROLES "ROLES")
+
+````
+
+<div>
+
+           | [ROLLBACK](#ROLLBACK "ROLLBACK")
+
+````
+
+<div>
+
+           | [ROWID](#ROWID "ROWID")
+
+````
+
+<div>
+
+           | [SCHEMA](#SCHEMA "SCHEMA")
+
+````
+
+<div>
+
+           | [SEQUENCE](#SEQUENCE "SEQUENCE")
+
+````
+
+<div>
+
+           | [SQLERROR](#SQLERROR "SQLERROR")
+
+````
+
+<div>
+
+           | [STORAGE](#STORAGE "STORAGE")
+
+````
+
+<div>
+
+           | [TIMESTAMP](#TIMESTAMP "TIMESTAMP")
+
+````
+
+<div>
+
+           | [TYPE](#TYPE "TYPE")
+
+````
+
+<div>
+
+           | [UNLIMITED](#UNLIMITED "UNLIMITED")
+
+````
+
+<div>
+
+           | [UROWID](#UROWID "UROWID")
+
+````
+
+<div>
+
+           | [USERS](#USERS "USERS")
+
+````
+
+<div>
+
+           | [USING](#USING "USING")
+
+````
+
+<div>
+
+           | [VALIDATE](#VALIDATE "VALIDATE")
+
+````
+
+<div>
+
+           | [WHENEVER](#WHENEVER "WHENEVER")
+
+````
+
+<div>
+
+           | [WORK](#WORK "WORK")
+
+````
+
+<div>
+
+           | [XMLTYPE](#XMLTYPE "XMLTYPE")
+
+````
+
+````
+
+referenced by:
+
+-   [alter\_user\_def](#alter_user_def "alter_user_def")
+-   [cluster\_name](#cluster_name "cluster_name")
+-   [column](#column "column")
+-   [column\_def\_opt](#column_def_opt "column_def_opt")
+-   [column\_ref](#column_ref "column_ref")
+-   [create\_index\_spec\_column](#create_index_spec_column "create_index_spec_column")
+-   [create\_role\_def](#create_role_def "create_role_def")
+-   [create\_user\_def](#create_user_def "create_user_def")
+-   [cursor](#cursor "cursor")
+-   [data\_type](#data_type "data_type")
+-   [drop\_context\_def](#drop_context_def "drop_context_def")
+-   [drop\_directory\_def](#drop_directory_def "drop_directory_def")
+-   [drop\_profile\_def](#drop_profile_def "drop_profile_def")
+-   [drop\_role\_def](#drop_role_def "drop_role_def")
+-   [drop\_table\_def](#drop_table_def "drop_table_def")
+-   [drop\_tablespace\_def](#drop_tablespace_def "drop_tablespace_def")
+-   [drop\_user\_def](#drop_user_def "drop_user_def")
+-   [fun\_arg\_named](#fun_arg_named "fun_arg_named")
+-   [function\_name](#function_name "function_name")
+-   [function\_ref](#function_ref "function_ref")
+-   [grantee\_identified\_by](#grantee_identified_by "grantee_identified_by")
+-   [grantee\_revokee](#grantee_revokee "grantee_revokee")
+-   [identified](#identified "identified")
+-   [index\_name](#index_name "index_name")
+-   [materialized\_view\_name](#materialized_view_name "materialized_view_name")
+-   [on\_obj\_clause](#on_obj_clause "on_obj_clause")
+-   [package\_name](#package_name "package_name")
+-   [procedure\_name](#procedure_name "procedure_name")
+-   [quota](#quota "quota")
+-   [schema](#schema "schema")
+-   [sequence\_name](#sequence_name "sequence_name")
+-   [synonym\_name](#synonym_name "synonym_name")
+-   [table](#table "table")
+-   [table\_alias](#table_alias "table_alias")
+-   [table\_constraint\_def](#table_constraint_def "table_constraint_def")
+-   [table\_dblink](#table_dblink "table_dblink")
+-   [target](#target "target")
+-   [trigger\_name](#trigger_name "trigger_name")
+-   [type\_name](#type_name "type_name")
+-   [user\_list](#user_list "user_list")
+-   [user\_opt](#user_opt "user_opt")
+-   [when\_action](#when_action "when_action")
+
+
 ## when\_action: ##
 
 ![](diagram/when_action.png)
@@ -6632,7 +7432,7 @@ referenced by:
 
 <div>
 
-         ::= 'GOTO' [NAME](#NAME "NAME")
+         ::= 'GOTO' [identifier](#identifier "identifier")
 
 ````
 
