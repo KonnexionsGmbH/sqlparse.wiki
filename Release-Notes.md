@@ -1,3 +1,82 @@
+## Version 4.6.1
+
+Release Date: 11.04.2019
+
+### Grammar changes
+
+- **data_type**
+
+```
+New: data_type -> BFILE                                 : unwrap_bin('$1').
+     data_type -> BINARY_DOUBLE                         : unwrap_bin('$1').
+     data_type -> BINARY_FLOAT                          : unwrap_bin('$1').
+     data_type -> BLOB                                  : unwrap_bin('$1').
+     data_type -> CHAR                                  : unwrap_bin('$1').
+     data_type -> CLOB                                  : unwrap_bin('$1').
+     data_type -> DATE                                  : unwrap_bin('$1').
+     data_type -> FLOAT                                 : unwrap_bin('$1').
+     data_type -> LONG                                  : unwrap_bin('$1').
+     data_type -> LONG RAW                              : list_to_binary([unwrap_bin('$1')," ",unwrap_bin('$2')]).
+     data_type -> NAME                                  : unwrap_bin('$1').
+     data_type -> identifier '.' NAME                   : list_to_binary(['$1',".",unwrap_bin('$3')]).
+     data_type -> NCLOB                                 : unwrap_bin('$1').
+     data_type -> NUMBER                                : unwrap_bin('$1').
+     data_type -> RAW                                   : unwrap_bin('$1').
+     data_type -> ROWID                                 : unwrap_bin('$1').
+     data_type -> STRING                                : unwrap_bin('$1').
+     data_type -> TIMESTAMP                             : unwrap_bin('$1').
+     data_type -> UROWID                                : unwrap_bin('$1').
+     data_type -> VARCHAR2                              : unwrap_bin('$1').
+     data_type -> XMLTYPE                               : unwrap_bin('$1').
+     data_type -> CHAR      '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> FLOAT     '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME      '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NCHAR     '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NUMBER    '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NVARCHAR2 '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> RAW       '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> TIMESTAMP '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> UROWID    '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> VARCHAR2  '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME      '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+     data_type -> NUMBER    '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+
+Old: data_type -> BFILE                                 : unwrap_bin('$1').
+     data_type -> BINARY_DOUBLE                         : unwrap_bin('$1').
+     data_type -> BINARY_FLOAT                          : unwrap_bin('$1').
+     data_type -> BLOB                                  : unwrap_bin('$1').
+     data_type -> CHAR                                  : unwrap_bin('$1').
+     data_type -> CLOB                                  : unwrap_bin('$1').
+     data_type -> DATE                                  : unwrap_bin('$1').
+     data_type -> FLOAT                                 : unwrap_bin('$1').
+     data_type -> LONG                                  : unwrap_bin('$1').
+     data_type -> LONG RAW                              : list_to_binary([unwrap_bin('$1')," ",unwrap_bin('$2')]).
+     data_type -> NAME                                  : unwrap_bin('$1').
+     data_type -> identifier '.' NAME                   : list_to_binary(['$1',".",unwrap_bin('$3')]).
+     data_type -> NCLOB                                 : unwrap_bin('$1').
+     data_type -> NUMBER                                : unwrap_bin('$1').
+     data_type -> RAW                                   : unwrap_bin('$1').
+     data_type -> ROWID                                 : unwrap_bin('$1').
+     data_type -> TIMESTAMP                             : unwrap_bin('$1').
+     data_type -> UROWID                                : unwrap_bin('$1').
+     data_type -> VARCHAR2                              : unwrap_bin('$1').
+     data_type -> XMLTYPE                               : unwrap_bin('$1').
+     data_type -> CHAR      '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> FLOAT     '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME      '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NCHAR     '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NUMBER    '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NVARCHAR2 '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> RAW       '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> TIMESTAMP '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> UROWID    '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> VARCHAR2  '(' sgn_num ')'             : {unwrap_bin('$1'), '$3'}.
+     data_type -> NAME      '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+     data_type -> NUMBER    '(' sgn_num ',' sgn_num ')' : {unwrap_bin('$1'), '$3', '$5'}.
+```
+
+----------
+
 ## Version 4.6.0
 
 Release Date: 18.03.2019
