@@ -63,6 +63,6 @@ This function creates a flat SQL statement from a parse tree. This function igno
 
 #### `sqlparse_format_pretty` ####
 
-This function creates a formatted SQL statement from a parse tree. Details of the optional parameters can be found [here](https://github.com/K2InformaticsGmbH/sqlparse/wiki/Formatting-Features). 
+This function creates a formatted SQL statement from a parse tree. Details of the optional parameters can be found [here](https://github.com/KonnexionsGmbH/sqlparse/wiki/Formatting-Features). 
 
 ----------

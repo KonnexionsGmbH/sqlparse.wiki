@@ -56,7 +56,7 @@ sqlparse: function_ref -> FUNS '(' fun_args            ')'
 
 - **JSON**
 
-**sqlparse** supports JSONPath expressions that meet the conventions of [**jpparse**](https://github.com/K2InformaticsGmbH/jpparse) in the following grammar rules:
+**sqlparse** supports JSONPath expressions that meet the conventions of [**jpparse**](https://github.com/KonnexionsGmbH/jpparse) in the following grammar rules:
 
     column_ref -> NAME   JSON
     column_ref -> NAME '.' NAME  JSON
