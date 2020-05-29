@@ -1,3 +1,61 @@
+## Version 4.6.3
+
+Release Date: 01.06.2020
+
+### Grammar changes
+
+- **drop_table_def**
+
+```
+New: n/a
+
+Old: cluster_name ->                identifier : '$1'.
+     cluster_name -> identifier '.' identifier : list_to_binary(['$1',".",'$3']).
+```
+
+```
+New: n/a
+
+Old: drop_cluster_def -> DROP CLUSTER cluster_name                         : {'drop cluster', '$3', {}}.
+     drop_cluster_def -> DROP CLUSTER cluster_name drop_cluster_extensions : {'drop cluster', '$3', '$4'}.
+```
+
+```
+New: n/a
+
+Old: drop_cluster_extensions -> INCLUDING TABLES                     : {'including tables'}.
+     drop_cluster_extensions -> INCLUDING TABLES CASCADE CONSTRAINTS : {'including tables cascade constraints'}.
+```
+
+```
+New: drop_table_def -> DROP             TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},   {},   []}.
+     drop_table_def -> DROP             TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$3'}, {},   '$4', []}.
+     drop_table_def -> DROP             TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP             TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
+     drop_table_def -> DROP create_opts TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},   {},   '$2'}.
+     drop_table_def -> DROP create_opts TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$4'}, {},   '$5', '$2'}.
+     drop_table_def -> DROP create_opts TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4', {},   '$2'}.
+     drop_table_def -> DROP create_opts TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$5'}, '$4', '$6', '$2'}.
+
+Old: drop_table_def -> DROP            TABLE        table_list                       : {'drop table', {'tables', '$3'}, {},   {},   []}.
+     drop_table_def -> DROP            TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$3'}, {},   '$4', []}.
+     drop_table_def -> DROP            TABLE exists table_list                       : {'drop table', {'tables', '$4'}, '$3', {},   []}.
+     drop_table_def -> DROP            TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$4'}, '$3', '$5', []}.
+     drop_table_def -> DROP identifier TABLE        table_list                       : {'drop table', {'tables', '$4'}, {},   {},   binary_to_list('$2')}.
+     drop_table_def -> DROP identifier TABLE        table_list drop_table_extensions : {'drop table', {'tables', '$4'}, {},   '$5', binary_to_list('$2')}.
+     drop_table_def -> DROP identifier TABLE exists table_list                       : {'drop table', {'tables', '$5'}, '$4', {},   binary_to_list('$2')}.
+     drop_table_def -> DROP identifier TABLE exists table_list drop_table_extensions : {'drop table', {'tables', '$5'}, '$4', '$6', binary_to_list('$2')}.
+```
+
+```
+New: n/a
+
+Old: truncate_cluster -> TRUNCATE CLUSTER cluster_name         : {'truncate cluster', '$3', {}}.
+     truncate_cluster -> TRUNCATE CLUSTER cluster_name storage : {'truncate cluster', '$3', '$4'}. 
+```
+
+----------
+
 ## Version 4.6.1
 
 Release Date: 11.04.2019
