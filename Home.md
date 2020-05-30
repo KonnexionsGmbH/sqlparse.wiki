@@ -2,7 +2,6 @@
 
 ![Travis (.org)](https://img.shields.io/travis/KonnexionsGmbH/sqlparse.svg)
 ![Coveralls github](https://img.shields.io/coveralls/github/KonnexionsGmbH/sqlparse.svg)
-![GitHub](https://img.shields.io/github/license/KonnexionsGmbH/sqlparse.svg)
 ![GitHub release](https://img.shields.io/github/release/KonnexionsGmbH/sqlparse.svg)
 ![GitHub Release Date](https://img.shields.io/github/release-date/KonnexionsGmbH/sqlparse.svg)
 ![GitHub commits since latest release](https://img.shields.io/github/commits-since/KonnexionsGmbH/sqlparse/4.6.3.svg)
